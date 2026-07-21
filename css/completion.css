@@ -1,0 +1,305 @@
+.completion-body {
+  background:
+    radial-gradient(circle at 50% -12%, rgba(216, 197, 154, 0.30), transparent 34rem),
+    linear-gradient(180deg, #faf7f0 0%, var(--cream) 58%, #ece5d7 100%);
+}
+
+.completion-topbar { position: relative; }
+
+.completion-identity {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+  color: var(--navy);
+}
+
+.completion-identity span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+}
+
+.completion-identity small {
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.completion-main {
+  width: min(1100px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 6.4rem 0 0;
+}
+
+.completion-eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.completion-hero {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.completion-mark {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 2.2rem;
+}
+
+.completion-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.completion-mark circle {
+  fill: rgba(73, 109, 91, 0.08);
+  stroke: rgba(73, 109, 91, 0.42);
+  stroke-width: 1.4;
+}
+
+.completion-mark path {
+  fill: none;
+  stroke: var(--sage);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.completion-hero h1 {
+  margin: 1rem 0 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.7rem, 8vw, 6.8rem);
+  font-weight: 500;
+  letter-spacing: -0.048em;
+  line-height: 0.96;
+}
+
+.completion-opening {
+  margin: 2.6rem 0 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.72rem);
+  line-height: 1.55;
+}
+
+.completion-prayer {
+  max-width: 720px;
+  margin: 1rem auto 0;
+  color: #59646c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  line-height: 1.82;
+}
+
+.completion-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 5.4rem 0 0;
+  overflow: hidden;
+  background: rgba(255, 253, 248, 0.76);
+  border: 1px solid rgba(221, 212, 193, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 22px 55px rgba(20, 47, 73, 0.08);
+}
+
+.completion-summary article {
+  min-height: 148px;
+  display: grid;
+  align-content: center;
+  gap: 0.72rem;
+  padding: 2rem 2.4rem;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.completion-summary article:last-child { border-right: 0; }
+
+.completion-summary span {
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.completion-summary strong {
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.52rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.benediction {
+  max-width: 860px;
+  margin: 7.3rem auto 0;
+  padding: 5rem clamp(2rem, 8vw, 6.2rem);
+  position: relative;
+  background: var(--navy);
+  border: 1px solid rgba(169, 130, 53, 0.38);
+  border-radius: 26px;
+  box-shadow: 0 32px 78px rgba(13, 35, 54, 0.16);
+  text-align: center;
+}
+
+.benediction::before,
+.benediction::after {
+  content: "";
+  width: 1px;
+  height: 54px;
+  position: absolute;
+  left: 50%;
+  background: linear-gradient(transparent, rgba(216,197,154,0.58), transparent);
+}
+
+.benediction::before { top: -27px; }
+.benediction::after { bottom: -27px; }
+
+.benediction-ornament {
+  margin-bottom: 1.4rem;
+  color: var(--gold-soft);
+  font-size: 1rem;
+}
+
+.benediction .completion-eyebrow { color: var(--gold-soft); }
+
+.benediction h2 {
+  margin: 0.75rem 0 0;
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 4.5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.benediction blockquote {
+  max-width: 680px;
+  margin: 2.5rem auto 0;
+}
+
+.benediction blockquote p {
+  margin: 0;
+  color: rgba(255,255,255,0.88);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 2.3vw, 1.52rem);
+  font-style: italic;
+  line-height: 1.72;
+}
+
+.benediction cite {
+  display: block;
+  margin-top: 1.4rem;
+  color: var(--gold-soft);
+  font-size: 0.73rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.take-with-you {
+  max-width: 720px;
+  margin: 7.2rem auto 0;
+  text-align: center;
+}
+
+.take-with-you h2 {
+  margin: 0.75rem 0 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.35rem, 4.7vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.038em;
+  line-height: 1.06;
+}
+
+.take-with-you p {
+  margin: 1.55rem auto 0;
+  color: #5b656d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.14rem;
+  line-height: 1.8;
+}
+
+.closing-landscape {
+  margin-top: 6rem;
+  overflow: hidden;
+  background: #e9dcc2;
+  border: 1px solid rgba(177, 157, 118, 0.5);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 26px 65px rgba(20, 47, 73, 0.11);
+}
+
+.closing-scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.closing-trees rect { fill: #806d52; }
+.closing-trees circle { fill: #5d7863; }
+.closing-grass path {
+  fill: none;
+  stroke: #405d4d;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.closing-message {
+  display: grid;
+  grid-template-columns: minmax(30px, 1fr) auto minmax(30px, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.25rem clamp(1.5rem, 7vw, 5rem) 2.5rem;
+  background: #fffdf8;
+  color: var(--navy);
+}
+
+.closing-message span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(169,130,53,0.56));
+}
+
+.closing-message span:last-child {
+  background: linear-gradient(90deg, rgba(169,130,53,0.56), transparent);
+}
+
+.closing-message p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.3rem, 2.7vw, 1.72rem);
+  font-style: italic;
+  text-align: center;
+}
+
+.completion-footer {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .completion-topbar { height: auto; min-height: 78px; padding: 1rem 1.1rem; }
+  .completion-identity { display: none; }
+  .completion-main { width: min(100% - 1.2rem, 580px); padding-top: 4rem; }
+  .completion-hero h1 { font-size: clamp(3.25rem, 17vw, 5.1rem); }
+  .completion-opening { font-size: 1.24rem; }
+  .completion-summary { grid-template-columns: 1fr; }
+  .completion-summary article { min-height: 116px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .completion-summary article:last-child { border-bottom: 0; }
+  .benediction { margin-top: 5.2rem; padding: 4rem 1.35rem; border-radius: 20px; }
+  .take-with-you { margin-top: 5.2rem; padding: 0 0.8rem; }
+  .closing-landscape { margin-top: 4.5rem; border-radius: 20px 20px 0 0; }
+  .closing-scene { min-height: 250px; object-fit: cover; object-position: center; }
+  .closing-message { gap: 0.8rem; padding-inline: 1rem; }
+}

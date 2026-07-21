@@ -148,8 +148,7 @@ document.getElementById("submitLesson").addEventListener("click", () => {
   }
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  modalBackdrop.hidden = false;
-  document.body.style.overflow = "hidden";
+  window.location.href = "complete.html";
 });
 
 function closeModal() {
