@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Emmaus | Mentor View</title>
+  <link rel="stylesheet" href="css/platform.css">
+  <link rel="stylesheet" href="css/mentor.css">
+</head>
+<body class="mentor-body">
+  <div class="app-shell">
+    <header class="topbar mentor-topbar">
+      <a class="brand" href="index.html" aria-label="Setting Captives Free Academy">
+        <span class="brand-mark">SCF</span>
+        <span class="brand-copy">
+          <strong>Setting Captives Free Academy</strong>
+          <small>Project Emmaus</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="save-state" id="mentorSaveState" aria-live="polite"><span class="save-dot"></span>All changes saved</span>
+        <a class="quiet-button mentor-link" href="index.html">Student Reader</a>
+      </div>
+    </header>
+
+    <main class="mentor-main">
+      <section class="mentor-hero">
+        <span class="mentor-eyebrow">The Emmaus Conversation</span>
+        <p class="mentor-submission">Lesson 1 submitted today at 2:17 p.m.</p>
+        <h1>Sarah Johnson</h1>
+        <p class="mentor-course">40-Day Journey Into Gospel Growth and Freedom</p>
+        <div class="prayer-invitation">
+          <span class="prayer-leaf" aria-hidden="true">◆</span>
+          <p><strong>Before you begin</strong><br>Read slowly. Pray for wisdom. Listen carefully. Respond with truth and love.</p>
+        </div>
+      </section>
+
+      <div class="mentor-layout">
+        <aside class="mentor-sidebar" aria-label="Mentor review navigation">
+          <div class="student-card">
+            <div class="student-initials">SJ</div>
+            <div>
+              <strong>Sarah Johnson</strong>
+              <span>Student since July 2026</span>
+            </div>
+          </div>
+          <nav class="mentor-nav">
+            <a href="#read">1. Read Sarah's lesson</a>
+            <a href="#summary">2. What Sarah shared</a>
+            <a href="#discernment">3. Spiritual discernment</a>
+            <a href="#responses">4. Respond personally</a>
+            <a href="#audio">5. Record audio</a>
+            <a href="#review">6. Review and share</a>
+          </nav>
+          <div class="private-key"><span></span>Private mentor workspace</div>
+        </aside>
+
+        <article class="mentor-page">
+          <section id="read" class="mentor-section">
+            <span class="section-label">Read First</span>
+            <h2>Sarah's lesson responses</h2>
+            <p class="section-intro">Her words are presented as a personal journal, not an assignment to grade. Read all three before beginning your response.</p>
+
+            <div class="journal-response" data-response="1">
+              <div class="question-number">Reflection 1</div>
+              <h3>What do you hope God will do in your life through this course?</h3>
+              <blockquote>
+                I've struggled with pornography since I was about thirteen. I've prayed about it so many times that <button class="highlightable" type="button" data-highlight="God is tired of hearing me ask">I've honestly started wondering if God is tired of hearing me ask.</button> I don't want to keep making promises that I'll never do it again because I always fail. I guess what I hope is that this course will finally give me something that actually works.
+              </blockquote>
+              <div class="mentor-margin-composer" id="marginComposer" hidden>
+                <span class="margin-composer-label">Margin note beside Sarah's sentence</span>
+                <p class="selected-quote">“I've honestly started wondering if God is tired of hearing me ask.”</p>
+                <textarea id="marginNote" rows="4" placeholder="Reflect what you heard, then bring Scripture to bear..."></textarea>
+                <div class="composer-actions">
+                  <button class="draft-button" type="button" data-draft="margin">Help Me Draft This</button>
+                  <button class="small-primary" type="button" id="saveMarginNote">Save Margin Note</button>
+                </div>
+              </div>
+              <div class="saved-margin-note" id="savedMarginNote" hidden>
+                <span>Mike's Note</span>
+                <p id="savedMarginText"></p>
+              </div>
+            </div>
+
+            <div class="journal-response" data-response="2">
+              <div class="question-number">Reflection 2</div>
+              <h3>Which statement from today's lesson stood out most to you?</h3>
+              <blockquote>
+                “Confident in the Spirit's power, not human effort.” I liked that sentence, but I don't really know what it means. Every time I've tried to stop sinning, I've had to use a lot of effort. If I don't fight hard, I'll just give in. So I'm confused about what this is saying.
+              </blockquote>
+            </div>
+
+            <div class="journal-response" data-response="3">
+              <div class="question-number">Reflection 3</div>
+              <h3>How would you describe your relationship with God today?</h3>
+              <blockquote>
+                I know Jesus died for my sins, and I believe the Bible is true. But most days I feel like God is disappointed with me. Sometimes I even avoid praying after I've sinned because I feel embarrassed. I know that's probably wrong, but it's honestly how I feel.
+              </blockquote>
+            </div>
+          </section>
+
+          <section id="summary" class="mentor-section private-section">
+            <div class="private-heading"><span class="private-pill">Private</span><span class="section-label">AI-Assisted Summary</span></div>
+            <h2>What Sarah shared</h2>
+            <p class="section-intro">This summary helps you listen carefully. Edit anything that does not accurately reflect Sarah's words.</p>
+            <textarea id="aiSummary" class="large-editor" rows="8">Sarah fears that God may be tired of hearing her repeated prayers. She feels trapped in a cycle of failure and hopes this course will finally give her something that works. She is confused about the relationship between personal effort and the Holy Spirit's power. After sinning, she often feels God is disappointed with her and withdraws from prayer because she is ashamed.</textarea>
+            <div class="editor-foot"><span>Generated from Sarah's submitted responses</span><button class="text-button" type="button" id="restoreSummary">Restore original summary</button></div>
+          </section>
+
+          <section id="discernment" class="mentor-section private-section">
+            <div class="private-heading"><span class="private-pill">Private</span><span class="section-label">Prayerful Discernment</span></div>
+            <h2>What may be happening in Sarah's heart?</h2>
+            <p class="section-intro">AI may suggest themes, but you decide what is true, helpful, and biblically faithful.</p>
+            <div class="discernment-grid">
+              <label><input type="checkbox" checked><span>Fear of rejection</span></label>
+              <label><input type="checkbox" checked><span>Condemnation</span></label>
+              <label><input type="checkbox" checked><span>Self-reliance</span></label>
+              <label><input type="checkbox" checked><span>Weak assurance</span></label>
+              <label><input type="checkbox" checked><span>Confusion about sanctification</span></label>
+              <label><input type="checkbox"><span>Unwillingness to repent</span></label>
+            </div>
+            <label class="mentor-observation">Your private observation
+              <textarea id="privateObservation" rows="4" placeholder="What does Sarah most need to see about Christ and the gospel?"></textarea>
+            </label>
+          </section>
+
+          <section id="responses" class="mentor-section">
+            <span class="section-label">Respond Personally</span>
+            <h2>Reflect, then instruct from Scripture</h2>
+            <p class="section-intro">Each draft begins with Sarah's own words so she knows she has been heard. You remain responsible for every word shared.</p>
+
+            <div class="response-composer">
+              <div class="composer-heading"><span>Response to Reflection 1</span><span class="scripture-suggestion">Suggested: Hebrews 4:14–16; John 6:37</span></div>
+              <textarea id="response1" rows="8" placeholder="Respond to Sarah's first reflection..."></textarea>
+              <button class="draft-button" type="button" data-draft="1">Help Me Draft This</button>
+            </div>
+
+            <div class="response-composer">
+              <div class="composer-heading"><span>Response to Reflection 2</span><span class="scripture-suggestion">Suggested: Romans 6:1–14; Galatians 5:16</span></div>
+              <textarea id="response2" rows="8" placeholder="Respond to Sarah's second reflection..."></textarea>
+              <button class="draft-button" type="button" data-draft="2">Help Me Draft This</button>
+            </div>
+
+            <div class="response-composer">
+              <div class="composer-heading"><span>Response to Reflection 3</span><span class="scripture-suggestion">Suggested: Romans 8:1; 1 John 1:9</span></div>
+              <textarea id="response3" rows="8" placeholder="Respond to Sarah's third reflection..."></textarea>
+              <button class="draft-button" type="button" data-draft="3">Help Me Draft This</button>
+            </div>
+          </section>
+
+          <section id="audio" class="mentor-section">
+            <span class="section-label">A Personal Word</span>
+            <h2>Record an audio response</h2>
+            <p class="section-intro">A brief message can help Sarah hear the warmth, seriousness, and hope behind your written words.</p>
+            <div class="audio-recorder">
+              <button type="button" id="mentorRecordButton"><span class="record-pulse"></span><span id="recordLabel">Begin recording</span></button>
+              <div class="record-time" id="recordTime">00:00</div>
+              <p id="recordStatus">No audio recorded</p>
+            </div>
+          </section>
+
+          <section id="review" class="mentor-section review-section">
+            <span class="section-label">Final Review</span>
+            <h2>Review before sharing</h2>
+            <div class="review-checklist">
+              <label><input type="checkbox" id="reviewRead"><span>I have read Sarah's entire lesson.</span></label>
+              <label><input type="checkbox" id="reviewPrayed"><span>I have prayed for wisdom and for Sarah.</span></label>
+              <label><input type="checkbox" id="reviewTruth"><span>My response speaks truth in love and reflects what Sarah actually shared.</span></label>
+            </div>
+            <div class="review-summary">
+              <div><strong id="marginCount">0</strong><span>Margin notes</span></div>
+              <div><strong id="responseCount">0</strong><span>Written responses</span></div>
+              <div><strong id="audioCount">0</strong><span>Audio messages</span></div>
+            </div>
+            <button class="share-response" type="button" id="shareResponse">Share Response</button>
+            <p class="share-note">Sarah will receive an email and an Academy notification. Your responses will appear within her Emmaus Reader.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <div class="mentor-modal" id="mentorModal" hidden>
+    <div class="mentor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <span class="modal-mark">◆</span>
+      <h2 id="modalTitle">Response shared with Sarah</h2>
+      <p>Sarah will see your written responses, margin note, and audio message inside her lesson. She has also been notified by email and in the Academy.</p>
+      <button type="button" id="closeMentorModal">Return to Mentor View</button>
+    </div>
+  </div>
+
+  <script src="js/mentor.js"></script>
+</body>
+</html>
