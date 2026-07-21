@@ -192,6 +192,7 @@ function renderInteraction(interaction) {
     if (element.classList.contains('pastoral-anchor')) element.replaceWith(document.createTextNode(element.textContent));
     else element.remove();
   });
+  document.querySelectorAll('.journal-response.has-living-margin').forEach(response => response.classList.remove('has-living-margin'));
   selectablePassages.forEach(passage => passage.normalize());
   if (!interaction) return;
 
@@ -224,6 +225,7 @@ function renderInteraction(interaction) {
     <button type="button" class="remove-interaction">Remove and choose different text</button>
   `;
   passage.insertAdjacentElement('afterend', note);
+  passage.closest('.journal-response')?.classList.add('has-living-margin');
   note.querySelector('.remove-interaction').addEventListener('click', () => {
     localStorage.removeItem(INTERACTION_KEY);
     savedInteraction = null;

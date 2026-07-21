@@ -1331,3 +1331,94 @@ footer span {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Living Margin v2: student and mentor remain visually side by side */
+.returned-pastoral-interaction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.46fr);
+  column-gap: 2rem;
+  align-items: start;
+}
+
+.returned-pastoral-interaction[hidden] {
+  display: none !important;
+}
+
+.returned-interaction-intro {
+  grid-column: 1 / -1;
+}
+
+.returned-response-text {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+}
+
+.returned-note-marker {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  position: relative;
+  margin-top: 1.3rem;
+}
+
+.returned-note-marker::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 2rem;
+  border-top: 1px solid rgba(169, 130, 53, 0.48);
+}
+
+.returned-mentor-note {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border: 1px solid rgba(169, 130, 53, 0.34);
+  border-left: 2px solid rgba(169, 130, 53, 0.72);
+  box-shadow: 0 12px 28px rgba(35, 47, 56, 0.07);
+}
+
+.returned-mentor-note::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  right: 100%;
+  width: 2rem;
+  border-top: 1px solid rgba(169, 130, 53, 0.48);
+}
+
+.returned-mentor-note > p {
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+.returned-note-marker[aria-expanded="true"] {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .returned-pastoral-interaction {
+    grid-template-columns: 1fr;
+    row-gap: 0.9rem;
+  }
+
+  .returned-interaction-intro,
+  .returned-response-text,
+  .returned-note-marker,
+  .returned-mentor-note {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .returned-note-marker::before,
+  .returned-mentor-note::before {
+    display: none;
+  }
+
+  .returned-mentor-note {
+    margin-top: 0;
+  }
+}
