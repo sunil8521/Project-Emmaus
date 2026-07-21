@@ -64,38 +64,19 @@
             <div class="journal-response" data-response="1">
               <div class="question-number">Reflection 1</div>
               <h3>What do you hope God will do in your life through this course?</h3>
-              <blockquote>
-                I've struggled with pornography since I was about thirteen. I've prayed about it so many times that <button class="highlightable" type="button" data-highlight="God is tired of hearing me ask">I've honestly started wondering if God is tired of hearing me ask.</button> I don't want to keep making promises that I'll never do it again because I always fail. I guess what I hope is that this course will finally give me something that actually works.
-              </blockquote>
-              <div class="mentor-margin-composer" id="marginComposer" hidden>
-                <span class="margin-composer-label">Margin note beside Sarah's sentence</span>
-                <p class="selected-quote">“I've honestly started wondering if God is tired of hearing me ask.”</p>
-                <textarea id="marginNote" rows="4" placeholder="Reflect what you heard, then bring Scripture to bear..."></textarea>
-                <div class="composer-actions">
-                  <button class="draft-button" type="button" data-draft="margin">Help Me Draft This</button>
-                  <button class="small-primary" type="button" id="saveMarginNote">Save Margin Note</button>
-                </div>
-              </div>
-              <div class="saved-margin-note" id="savedMarginNote" hidden>
-                <span>Mike's Note</span>
-                <p id="savedMarginText"></p>
-              </div>
+              <blockquote class="selectable-passage" data-passage-id="reflection-1">I've struggled with pornography since I was about thirteen. I've prayed about it so many times that I've honestly started wondering if God is tired of hearing me ask. I don't want to keep making promises that I'll never do it again because I always fail. I guess what I hope is that this course will finally give me something that actually works.</blockquote>
             </div>
 
             <div class="journal-response" data-response="2">
               <div class="question-number">Reflection 2</div>
               <h3>Which statement from today's lesson stood out most to you?</h3>
-              <blockquote>
-                “Confident in the Spirit's power, not human effort.” I liked that sentence, but I don't really know what it means. Every time I've tried to stop sinning, I've had to use a lot of effort. If I don't fight hard, I'll just give in. So I'm confused about what this is saying.
-              </blockquote>
+              <blockquote class="selectable-passage" data-passage-id="reflection-2">“Confident in the Spirit's power, not human effort.” I liked that sentence, but I don't really know what it means. Every time I've tried to stop sinning, I've had to use a lot of effort. If I don't fight hard, I'll just give in. So I'm confused about what this is saying.</blockquote>
             </div>
 
             <div class="journal-response" data-response="3">
               <div class="question-number">Reflection 3</div>
               <h3>How would you describe your relationship with God today?</h3>
-              <blockquote>
-                I know Jesus died for my sins, and I believe the Bible is true. But most days I feel like God is disappointed with me. Sometimes I even avoid praying after I've sinned because I feel embarrassed. I know that's probably wrong, but it's honestly how I feel.
-              </blockquote>
+              <blockquote class="selectable-passage" data-passage-id="reflection-3">I know Jesus died for my sins, and I believe the Bible is true. But most days I feel like God is disappointed with me. Sometimes I even avoid praying after I've sinned because I feel embarrassed. I know that's probably wrong, but it's honestly how I feel.</blockquote>
             </div>
           </section>
 
@@ -174,6 +155,30 @@
             </div>
             <button class="share-response" type="button" id="shareResponse">Share Response</button>
             <p class="share-note">Sarah will receive an email and an Academy notification. Your responses will appear within her Emmaus Reader.</p>
+          </section>
+
+
+          <div class="selection-action" id="selectionAction" hidden>
+            <button type="button" id="beginPastoralNote">
+              <span aria-hidden="true">◆</span> Write beside this
+            </button>
+          </div>
+
+          <section class="pastoral-composer" id="pastoralComposer" hidden aria-labelledby="pastoralComposerTitle">
+            <div class="pastoral-composer-heading">
+              <div>
+                <span class="margin-composer-label">Pastoral Interaction</span>
+                <h3 id="pastoralComposerTitle">Write beside Sarah's words</h3>
+              </div>
+              <button class="composer-close" type="button" id="cancelPastoralNote" aria-label="Close without saving">×</button>
+            </div>
+            <p class="selected-quote" id="selectedPastoralQuote"></p>
+            <textarea id="marginNote" rows="5" placeholder="Reflect what you heard, then bring Scripture to bear..."></textarea>
+            <div class="composer-actions">
+              <button class="draft-button" type="button" data-draft="margin">Help Me Draft This</button>
+              <button class="small-primary" type="button" id="saveMarginNote">Publish Beside This Passage</button>
+            </div>
+            <p class="composer-assurance">Nothing is shared until you intentionally publish it.</p>
           </section>
         </article>
       </div>

@@ -220,3 +220,73 @@ document.querySelectorAll(".margin-note-close").forEach(button => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") marginNotes.forEach(closeMarginNote);
 });
+
+// Published Pastoral Interaction from the mentor review prototype
+const PASTORAL_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
+const STUDENT_REPLY_KEY = 'project-emmaus-pastoral-reply-v1';
+const returnedInteraction = document.getElementById('returnedPastoralInteraction');
+const returnedResponseText = document.getElementById('returnedResponseText');
+const returnedNoteMarker = document.getElementById('returnedNoteMarker');
+const returnedMentorNote = document.getElementById('returnedMentorNote');
+const returnedMentorNoteText = document.getElementById('returnedMentorNoteText');
+const studentPastoralReply = document.getElementById('studentPastoralReply');
+
+const submittedResponses = {
+  'reflection-1': "I've struggled with pornography since I was about thirteen. I've prayed about it so many times that I've honestly started wondering if God is tired of hearing me ask. I don't want to keep making promises that I'll never do it again because I always fail. I guess what I hope is that this course will finally give me something that actually works.",
+  'reflection-2': "“Confident in the Spirit's power, not human effort.” I liked that sentence, but I don't really know what it means. Every time I've tried to stop sinning, I've had to use a lot of effort. If I don't fight hard, I'll just give in. So I'm confused about what this is saying.",
+  'reflection-3': "I know Jesus died for my sins, and I believe the Bible is true. But most days I feel like God is disappointed with me. Sometimes I even avoid praying after I've sinned because I feel embarrassed. I know that's probably wrong, but it's honestly how I feel."
+};
+
+function escapePastoralHtml(value) {
+  return value.replace(/[&<>'"]/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  })[character]);
+}
+
+function renderStudentPastoralInteraction() {
+  if (!returnedInteraction) return;
+  let interaction;
+  try {
+    interaction = JSON.parse(localStorage.getItem(PASTORAL_INTERACTION_KEY));
+  } catch {
+    interaction = null;
+  }
+  if (!interaction || !submittedResponses[interaction.passageId]) {
+    returnedInteraction.hidden = true;
+    return;
+  }
+
+  const fullText = submittedResponses[interaction.passageId];
+  const start = Math.max(0, Math.min(interaction.start, fullText.length));
+  const end = Math.max(start, Math.min(interaction.end, fullText.length));
+  returnedResponseText.innerHTML = [
+    escapePastoralHtml(fullText.slice(0, start)),
+    `<mark class="returned-pastoral-anchor">${escapePastoralHtml(fullText.slice(start, end))}</mark>`,
+    escapePastoralHtml(fullText.slice(end))
+  ].join('');
+  returnedMentorNoteText.textContent = interaction.note;
+  studentPastoralReply.value = localStorage.getItem(STUDENT_REPLY_KEY) || '';
+  returnedInteraction.hidden = false;
+}
+
+function closeReturnedNote() {
+  returnedMentorNote.hidden = true;
+  returnedNoteMarker.setAttribute('aria-expanded', 'false');
+}
+
+if (returnedNoteMarker) {
+  returnedNoteMarker.addEventListener('click', () => {
+    const willOpen = returnedMentorNote.hidden;
+    returnedMentorNote.hidden = !willOpen;
+    returnedNoteMarker.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) returnedMentorNote.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('closeReturnedMentorNote').addEventListener('click', closeReturnedNote);
+  document.getElementById('savePastoralReply').addEventListener('click', () => {
+    localStorage.setItem(STUDENT_REPLY_KEY, studentPastoralReply.value.trim());
+    showSaved();
+  });
+}
+
+renderStudentPastoralInteraction();

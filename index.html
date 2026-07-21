@@ -303,6 +303,35 @@
             </button>
             <span class="response-note">You may use writing, audio, or both.</span>
           </div>
+
+          <div class="returned-pastoral-interaction" id="returnedPastoralInteraction" hidden>
+            <div class="returned-interaction-intro">
+              <span class="mentor-presence-mark" aria-hidden="true">◆</span>
+              <div>
+                <span class="section-label">Your Mentor Wrote Beside Your Words</span>
+                <p>Mike left a pastoral note at the exact place that prompted his response.</p>
+              </div>
+            </div>
+            <div class="returned-response-text" id="returnedResponseText"></div>
+            <button class="returned-note-marker" type="button" id="returnedNoteMarker" aria-expanded="false" aria-controls="returnedMentorNote">
+              <span aria-hidden="true">◆</span>
+              <span>Read Mike's note</span>
+            </button>
+            <aside class="returned-mentor-note" id="returnedMentorNote" hidden>
+              <div class="returned-note-heading">
+                <div>
+                  <span class="margin-note-label">Pastoral Interaction</span>
+                  <strong>Mike Cleveland</strong>
+                </div>
+                <button type="button" id="closeReturnedMentorNote" aria-label="Close mentor note">×</button>
+              </div>
+              <p id="returnedMentorNoteText"></p>
+              <label class="student-reply-label">Continue the conversation
+                <textarea id="studentPastoralReply" rows="4" placeholder="Write a response to Mike..."></textarea>
+              </label>
+              <button class="small-pastoral-reply" type="button" id="savePastoralReply">Save Reply</button>
+            </aside>
+          </div>
         </section>
 
         <aside class="video-card">

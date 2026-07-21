@@ -1173,3 +1173,161 @@ footer span {
     padding: 2rem 1.5rem;
   }
 }
+
+/* Student-facing Pastoral Interaction */
+.returned-pastoral-interaction {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #fffdf8;
+  border: 1px solid rgba(169, 130, 53, 0.35);
+  box-shadow: 0 16px 38px rgba(29, 42, 52, 0.08);
+}
+
+.returned-pastoral-interaction[hidden],
+.returned-mentor-note[hidden] {
+  display: none !important;
+}
+
+.returned-interaction-intro {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8e0d2;
+}
+
+.returned-interaction-intro p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.mentor-presence-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  color: var(--gold);
+  border: 1px solid rgba(169, 130, 53, 0.38);
+  border-radius: 50%;
+  transform: rotate(45deg) scaleX(0.72);
+}
+
+.returned-response-text {
+  position: relative;
+  margin: 1.25rem 0 0;
+  color: #354148;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.returned-pastoral-anchor {
+  padding: 0 0.03em;
+  color: inherit;
+  background: linear-gradient(transparent 66%, rgba(190, 151, 66, 0.32) 66%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.returned-note-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid rgba(169, 130, 53, 0.38);
+  border-radius: 999px;
+  background: #fffaf0;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.returned-note-marker > span:first-child {
+  color: var(--gold);
+  font-size: 0.7rem;
+  transform: rotate(45deg) scaleX(0.72);
+}
+
+.returned-mentor-note {
+  margin-top: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: #fffaf0;
+  border-left: 3px solid rgba(169, 130, 53, 0.72);
+  box-shadow: 0 14px 34px rgba(35, 47, 56, 0.08);
+  animation: returnedNoteIn 220ms ease both;
+}
+
+@keyframes returnedNoteIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.returned-note-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.returned-note-heading strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.returned-note-heading button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1eadc;
+  color: #5d666c;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.returned-mentor-note > p {
+  margin: 1rem 0 0;
+  color: #3c474e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.student-reply-label {
+  display: block;
+  margin-top: 1.1rem;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.student-reply-label textarea {
+  width: 100%;
+  margin-top: 0.45rem;
+  padding: 0.85rem;
+  border: 1px solid #d8cfbf;
+  background: #fffdf9;
+  color: #24313a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.small-pastoral-reply {
+  margin-top: 0.7rem;
+  padding: 0.68rem 0.95rem;
+  border: 0;
+  border-radius: 5px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
