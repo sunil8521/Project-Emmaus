@@ -3,430 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Emmaus | Introduction</title>
+  <title>Project Emmaus | Welcome Back</title>
   <link rel="stylesheet" href="css/platform.css">
+  <link rel="stylesheet" href="css/journey.css">
 </head>
-<body>
+<body class="journey-body">
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Setting Captives Free Academy">
+    <header class="topbar journey-topbar">
+      <a class="brand" href="index.html" aria-label="Setting Captives Free Academy">
         <span class="brand-mark">SCF</span>
         <span class="brand-copy">
           <strong>Setting Captives Free Academy</strong>
           <small>Project Emmaus</small>
         </span>
       </a>
-
-      <div class="topbar-actions">
-        <span class="save-state" id="saveState" aria-live="polite">
-          <span class="save-dot"></span>
-          All changes saved
-        </span>
-        <button class="quiet-button" type="button" id="continueLaterTop">Save &amp; Continue Later</button>
+      <div class="journey-identity" aria-label="Current course">
+        <span>Freedom Through the Gospel</span>
+        <small>40-Day Journey</small>
       </div>
     </header>
 
-    <div class="reading-progress" aria-hidden="true">
-      <div class="reading-progress-fill" id="readingProgressFill"></div>
-    </div>
-
-    <main>
-      <section class="lesson-hero">
-        <div class="lesson-kicker">40-Day Journey Into Gospel Growth and Freedom</div>
-        <p class="lesson-number">Introduction</p>
-        <h1>You Grow by Going Deeper,<br>Not Moving Beyond</h1>
-        <p class="lesson-deck">
-          Before the journey begins, settle into the central truth that will guide every lesson:
-          the gospel is not something you leave behind. It is the life-giving stream into which
-          your roots grow deeper.
+    <main class="journey-main">
+      <section class="welcome-hero" aria-labelledby="welcomeTitle">
+        <span class="journey-eyebrow">Freedom Through the Gospel</span>
+        <p class="welcome-kicker">Welcome Back</p>
+        <h1 id="welcomeTitle">Continue your journey.</h1>
+        <p class="welcome-copy">
+          You have completed eleven days of your study. Today you will continue learning how
+          your union with Christ changes the way you fight sin and walk in freedom.
         </p>
+      </section>
 
-        <div class="course-progress" aria-label="Course progress">
-          <div class="course-progress-line">
-            <span style="width: 2.4%"></span>
-          </div>
-          <div class="course-progress-labels">
-            <span>Introduction</span>
-            <span>40 days ahead</span>
+      <section class="today-card" aria-labelledby="todayHeading">
+        <div class="today-card-copy">
+          <span class="journey-eyebrow">Today’s Reading</span>
+          <p class="today-day">Day 12</p>
+          <h2 id="todayHeading">Freedom Through Death with Christ</h2>
+          <p>
+            Continue into Romans 6 and discover why lasting freedom begins not with stronger
+            resolve, but with the new reality of your death and resurrection with Christ.
+          </p>
+          <a class="journey-primary" href="lesson.html">Continue Day 12</a>
+        </div>
+        <div class="today-art" aria-hidden="true">
+          <div class="book-shape">
+            <span class="book-ribbon"></span>
+            <div class="book-page-lines"></div>
           </div>
         </div>
       </section>
 
-      <article class="book-page" id="lessonContent">
-        <section class="opening-note mentor-anchored">
-          <button class="margin-marker" type="button" aria-expanded="false" aria-controls="mentorNoteTree" data-note-target="mentorNoteTree" title="Open Mike's note">
-            <span class="margin-leaf" aria-hidden="true">◆</span>
-            <span class="sr-only">Open Mike's note beside this paragraph</span>
-          </button>
-          <aside class="margin-note" id="mentorNoteTree" hidden>
-            <button class="margin-note-close" type="button" aria-label="Close Mike's note">×</button>
-            <span class="margin-note-label">Mike's Note</span>
-            <p>Don't hurry through this paragraph. The tree is one of the most important illustrations in this entire course. Read it slowly before moving on.</p>
-          </aside>
-          <p class="drop-cap">
-            Picture a tree planted by streams of water. Its roots don’t search for new soil every
-            spring. They don’t abandon last year’s water source. Instead, season after season,
-            those roots go deeper into the same life-giving stream, drawing what they need to bear
-            fruit in its time.
-          </p>
-          <p class="emphasis-line">This is how you grow as a Christian.</p>
-        </section>
-
-        <section class="content-section">
-          <p>
-            Most believers know what they’re supposed to do. Trust God. Obey His commands. Walk by
-            the Spirit. Put sin to death. The commands are clear. The struggle is real. And for too
-            many of us, the Christian life feels less like bearing fruit and more like endlessly
-            rearranging branches, working harder, trying new methods, resolving to do better, only
-            to find the same patterns reappearing.
-          </p>
-          <p>There’s a reason effort keeps failing. And there’s a better way forward.</p>
-          <p>
-            The apostle Paul understood this. In <span class="scripture-reference">Romans 6, 7, and 8</span>, he doesn’t give us techniques
-            for trying harder. He gives us something far more powerful: theological bedrock. These
-            three chapters explain why believers struggle, why willpower alone never produces
-            freedom, and where lasting transformation actually comes from.
-          </p>
-          <p>
-            This 40-day journey will take you verse by verse through Paul’s argument in <span class="scripture-reference">Romans 6, 7, and 8</span>, not as an academic exercise, but as a life-shaping encounter with the gospel
-            of Jesus Christ.
-          </p>
-        </section>
-
-        <aside class="media-card audio-card">
-          <div class="media-icon" aria-hidden="true">▶</div>
-          <div class="media-copy">
-            <span class="media-eyebrow">A WORD FROM YOUR MENTOR</span>
-            <h2>Before We Begin</h2>
-            <p>
-              A short welcome introducing the purpose of the journey and inviting you to read
-              slowly, prayerfully, and expectantly.
-            </p>
-          </div>
-          <button class="media-button" type="button" id="audioButton">
-            Play audio <span>2:14</span>
-          </button>
-        </aside>
-
-        <section class="reflection-block" data-question="q1">
-          <span class="section-label">Pause &amp; Reflect</span>
-          <h2>What picture best describes your Christian life right now?</h2>
-          <p class="question-help">Choose the answer that comes closest. There is no “correct” response.</p>
-          <div class="choice-grid">
-            <label class="choice-card">
-              <input type="radio" name="q1" value="bearing-fruit">
-              <span>Bearing steady fruit</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="rearranging-branches">
-              <span>Rearranging the branches</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="dry-season">
-              <span>Walking through a dry season</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="unsure">
-              <span>I am not sure yet</span>
-            </label>
-          </div>
-        </section>
-
-        <div class="ornament" aria-hidden="true"><span></span></div>
-
-        <section class="content-section">
-          <span class="section-label">What You’ll Discover in These 40 Days</span>
-          <h2 class="section-title">A deeper understanding of how the gospel transforms you</h2>
-          <div class="discovery-list">
-            <div>
-              <strong>What the gospel actually is</strong>
-              <p>And why confusing it with good advice keeps you stuck.</p>
-            </div>
-            <div>
-              <strong>Why you grow by believing more deeply, not trying harder</strong>
-              <p>And what that looks like in practice.</p>
-            </div>
-            <div>
-              <strong>How freedom from sin comes through death with Christ</strong>
-              <p>Not through stronger resolve or better strategies.</p>
-            </div>
-            <div>
-              <strong>Why ongoing struggle doesn’t mean the gospel has failed</strong>
-              <p>And how to fight from a position of victory.</p>
-            </div>
-            <div>
-              <strong>What the law can and cannot do</strong>
-              <p>Why it exposes sin but cannot produce the life you’re longing for.</p>
-            </div>
-            <div>
-              <strong>How the Spirit empowers what effort never could</strong>
-              <p>Real transformation that starts from the inside.</p>
-            </div>
-            <div>
-              <strong>Why assurance, not anxiety, fuels genuine obedience</strong>
-              <p>And how knowing you’re loved changes everything.</p>
-            </div>
-            <div>
-              <strong>Why nothing can separate you from God’s love in Christ</strong>
-              <p>The unshakable foundation for every battle you face.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="reflection-block warm" data-question="q2">
-          <span class="section-label">Check Your Understanding</span>
-          <h2>True or false</h2>
-          <p class="question-prompt">
-            The central message of this course is that lasting spiritual growth comes through
-            developing stronger willpower and better techniques.
-          </p>
-          <div class="inline-choices">
-            <label>
-              <input type="radio" name="q2" value="true">
-              <span>True</span>
-            </label>
-            <label>
-              <input type="radio" name="q2" value="false">
-              <span>False</span>
-            </label>
-          </div>
-          <div class="answer-feedback" id="q2Feedback" hidden></div>
-        </section>
-
-        <section class="content-section">
-          <span class="section-label">This Study Offers No Shortcuts, But Something Better</span>
-          <h2 class="section-title">Not self-improvement dressed in Christian language</h2>
-          <p>You won’t find spiritual life hacks here. No self-improvement plans dressed up in Christian language.</p>
-          <p>Instead, you’ll discover how Paul saw the Christian life:</p>
-
-          <ul class="foundation-list">
-            <li><strong>Grounded in justification,</strong> not performance</li>
-            <li><strong>Shaped by union with Christ,</strong> not self-management</li>
-            <li><strong>Honest about inner conflict,</strong> without falling into despair</li>
-            <li><strong>Confident in the Spirit’s power,</strong> not human effort</li>
-            <li><strong>Anchored in unshakable assurance,</strong> not anxious striving</li>
-          </ul>
-
-          <div class="spiritual-pacing mentor-anchored">
-            <button class="margin-marker pacing-marker" type="button" aria-expanded="false" aria-controls="pacingNote" data-note-target="pacingNote" title="Open a quiet reading prompt">
-              <span class="margin-leaf" aria-hidden="true">◆</span>
-              <span class="sr-only">Open a quiet reading prompt</span>
-            </button>
-            <aside class="margin-note pacing-note" id="pacingNote" hidden>
-              <button class="margin-note-close" type="button" aria-label="Close reading prompt">×</button>
-              <span class="margin-note-label">Consider This</span>
-              <p>Before moving on, look again at the picture of the tree. What part of that image feels most true of your own life right now?</p>
-            </aside>
-            <p>
-              Each day is designed to be read slowly and prayerfully. Scripture will do the
-              reshaping work, changing how you think about sin, holiness, growth, struggle, and hope.
-            </p>
-          </div>
-        </section>
-
-        <aside class="scripture-card">
-          <span class="scripture-rule" aria-hidden="true"></span>
-          <span class="section-label">The Image to Carry With You</span>
-          <span class="scripture-quote-mark" aria-hidden="true">“</span>
-          <blockquote>
-            He is like a tree planted by streams of water that yields its fruit in its season,
-            and its leaf does not wither.
-          </blockquote>
-          <cite><span class="scripture-reference">Psalm 1:3</span></cite>
-          <span class="scripture-rule" aria-hidden="true"></span>
-        </aside>
-
-        <section class="reflection-block" data-question="q3">
-          <span class="section-label">Complete the Thought</span>
-          <h2>Fill in the blank</h2>
-          <p class="question-prompt">
-            You do not grow in Christ by moving
-            <input class="inline-input" type="text" id="q3" autocomplete="off" aria-label="Fill in the blank">
-            the gospel. You grow by going deeper into it.
-          </p>
-          <p class="question-help">One word completes the sentence.</p>
-        </section>
-
-        <section class="content-section">
-          <span class="section-label">Is This Journey for You?</span>
-          <h2 class="section-title">This journey is for the believer who knows the struggle is real</h2>
-          <div class="invitation-lines">
-            <p>If you’ve ever wondered why spiritual effort hasn’t produced the freedom you long for...</p>
-            <p>If grace sometimes feels dangerous, like it might lead to carelessness...</p>
-            <p>If obedience feels harder than it should, and you’re not sure why...</p>
-            <p>If <span class="scripture-reference">Romans 7</span> sounds uncomfortably familiar, like Paul is describing your own inner battle...</p>
-          </div>
-          <p class="emphasis-line">This journey is for you.</p>
-          <p>
-            You don’t grow in Christ by moving beyond the gospel. You grow by going deeper into it.
-            The same good news that saved you is the same good news that sanctifies you. And these
-            forty days show you how.
-          </p>
-        </section>
-
-        <section class="reflection-block" data-question="q4">
-          <span class="section-label">Your Story</span>
-          <h2>Which of these statements feels most personal to you?</h2>
-          <p class="question-help">Select one. You will have an opportunity to explain below.</p>
-          <div class="stacked-choices">
-            <label>
-              <input type="radio" name="q4" value="effort">
-              <span>Spiritual effort has not produced the freedom I long for.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="grace">
-              <span>Grace can feel dangerous to me, as though it might lead to carelessness.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="obedience">
-              <span>Obedience often feels harder than I believe it should.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="romans7">
-              <span>Romans 7 sounds uncomfortably familiar to my own inner battle.</span>
-            </label>
-          </div>
-        </section>
-
-        <section class="reflection-block spacious" data-question="q5">
-          <span class="section-label">Share With Your Mentor</span>
-          <h2>What are you hoping Christ will do in your life through this journey?</h2>
-          <p class="question-help">
-            Write honestly. Your response will help your mentor understand how to walk beside you.
-          </p>
-          <textarea id="q5" rows="8" placeholder="Begin writing here..."></textarea>
-
-          <div class="response-options">
-            <button class="record-button" type="button" id="recordButton">
-              <span class="record-icon"></span>
-              Leave an audio response
-            </button>
-            <span class="response-note">You may use writing, audio, or both.</span>
-          </div>
-
-          <div class="returned-pastoral-interaction" id="returnedPastoralInteraction" hidden>
-            <div class="returned-interaction-intro">
-              <span class="mentor-presence-mark" aria-hidden="true">◆</span>
-              <div>
-                <span class="section-label">Your Mentor Wrote Beside Your Words</span>
-                <p>Mike left a pastoral note at the exact place that prompted his response.</p>
-              </div>
-            </div>
-            <div class="returned-response-text" id="returnedResponseText"></div>
-            <button class="returned-note-marker" type="button" id="returnedNoteMarker" aria-expanded="false" aria-controls="returnedMentorNote">
-              <span aria-hidden="true">◆</span>
-              <span>Read Mike's note</span>
-            </button>
-            <aside class="returned-mentor-note" id="returnedMentorNote" hidden>
-              <div class="returned-note-heading">
-                <div>
-                  <span class="margin-note-label">Pastoral Interaction</span>
-                  <strong>Mike Cleveland</strong>
-                </div>
-                <button type="button" id="closeReturnedMentorNote" aria-label="Close mentor note">×</button>
-              </div>
-              <p id="returnedMentorNoteText"></p>
-              <label class="student-reply-label">Continue the conversation
-                <textarea id="studentPastoralReply" rows="4" placeholder="Write a response to Mike..."></textarea>
-              </label>
-              <button class="small-pastoral-reply" type="button" id="savePastoralReply">Save Reply</button>
-            </aside>
-          </div>
-        </section>
-
-        <aside class="video-card">
-          <div class="video-preview">
-            <button type="button" aria-label="Play welcome video">▶</button>
-          </div>
-          <div class="video-copy">
-            <span class="section-label">Welcome Video</span>
-            <h2>A 40-Day Walk Through the Heart of the Christian Life</h2>
-            <p>
-              A brief welcome from Mike and Jody before you begin the first day of the journey.
-            </p>
-            <span class="media-duration">3:48</span>
-          </div>
-        </aside>
-
-        <section class="welcome-section">
-          <span class="section-label">Welcome</span>
-          <h2>Let’s begin.</h2>
-          <p>
-            Welcome to a 40-day walk through the theological heart of the Christian life. May the
-            Spirit use these truths to set you free, truly free, to live the life Christ died and
-            rose to give you, and to grow you into Christ-likeness.
-          </p>
-          <p>
-            The gospel of Jesus Christ, His death for your sins and His resurrection from the dead,
-            is not just where you began. It’s the stream your roots return to, going deeper every
-            season, drawing the life that makes you bear fruit.
-          </p>
-        </section>
-
-        <section class="what-happens-next">
-          <span class="section-label">What Happens Next</span>
-          <h2>Your responses will be received personally.</h2>
-          <div class="next-steps-list">
-            <p><span aria-hidden="true">✓</span>Your mentor will prayerfully read every response.</p>
-            <p><span aria-hidden="true">✓</span>Your mentor will respond personally.</p>
-            <p><span aria-hidden="true">✓</span>You will receive encouragement, Scripture, and practical guidance.</p>
-            <p><span aria-hidden="true">✓</span>You will receive an email and an Academy notification when your mentor responds.</p>
-          </div>
-        </section>
-
-        <section class="completion-card" id="completionCard">
-          <div>
-            <span class="section-label">Introduction Complete</span>
-            <h2>Review your responses, then begin Day 1.</h2>
-            <p>
-              Your work is saved automatically on this device. Once submitted, your mentor will be
-              able to read your responses.
-            </p>
-          </div>
-          <div class="completion-meter">
-            <div class="meter-ring" id="meterRing">
-              <span id="completionPercent">0%</span>
-            </div>
-            <small>Responses complete</small>
-          </div>
-        </section>
-
-        <div class="lesson-actions">
-          <button class="secondary-button" type="button" id="continueLaterBottom">
-            Save &amp; Continue Later
-          </button>
-          <button class="primary-button" type="button" id="submitLesson">
-            Submit Introduction
-          </button>
+      <section class="journey-summary" aria-labelledby="summaryHeading">
+        <div class="section-heading summary-heading">
+          <span class="journey-eyebrow" id="summaryHeading">Your Journey</span>
         </div>
-        <p class="submission-note">
-          You can review and change your responses until you submit.
+        <div class="summary-grid">
+          <article>
+            <span class="summary-label">Last Completed</span>
+            <strong>Day 11</strong>
+          </article>
+          <article>
+            <span class="summary-label">Days Remaining</span>
+            <strong>28</strong>
+          </article>
+          <article>
+            <span class="summary-label">Estimated Completion</span>
+            <strong id="estimatedCompletion">August 18, 2026</strong>
+          </article>
+          <article>
+            <span class="summary-label">Study Pace</span>
+            <strong>One lesson each day</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="pilgrimage" aria-labelledby="timelineHeading">
+        <div class="section-heading centered-heading">
+          <span class="journey-eyebrow">The Road Ahead</span>
+          <h2 id="timelineHeading">Your 40-day pilgrimage</h2>
+        </div>
+
+        <div class="timeline-wrap" role="img" aria-label="A winding 40-day pilgrimage path. Days 1 through 11 completed, Day 12 current, Days 13 through 40 upcoming.">
+          <svg class="pilgrimage-map" id="pilgrimageMap" viewBox="0 0 1000 540" aria-hidden="true"></svg>
+        </div>
+        <div class="timeline-legend" aria-hidden="true">
+          <span><i class="legend-complete"></i>Completed</span>
+          <span><i class="legend-current"></i>Today</span>
+          <span><i class="legend-upcoming"></i>Upcoming</span>
+        </div>
+      </section>
+
+      <section class="prayer-preparation" aria-labelledby="prayerHeading">
+        <div class="prayer-ornament" aria-hidden="true">✦</div>
+        <span class="journey-eyebrow">Before You Begin</span>
+        <h2 id="prayerHeading">Prepare Your Heart</h2>
+        <p class="prayer-invitation" id="prayerInvitation">
+          Ask the Lord to open your heart as He opened Lydia’s, so that you receive His Word,
+          respond to it, and walk in its truth today.
         </p>
-      </article>
+        <blockquote>
+          <p id="prayerVerse">“The Lord opened her heart to respond to Paul’s message.”</p>
+          <cite id="prayerReference">Acts 16:14 (NIV)</cite>
+        </blockquote>
+        <p class="prayer-note">Take a quiet moment to pray. When you are ready, continue into today’s reading.</p>
+        <a class="journey-primary journey-primary-bottom" href="lesson.html">Continue Day 12</a>
+      </section>
     </main>
 
-    <footer>
+    <footer class="journey-footer">
       <p>Setting Captives Free Academy</p>
       <span>Learning to live in the power of the gospel every day.</span>
     </footer>
   </div>
-
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-mark">✓</div>
-      <span class="section-label">Introduction Submitted</span>
-      <h2 id="modalTitle">Your 40-day journey has begun.</h2>
-      <p>
-        Your responses have been saved and shared with your mentor. Day 1 is now ready whenever
-        you are.
-      </p>
-      <div class="modal-actions">
-        <button class="secondary-button" type="button" id="closeModal">Return to introduction</button>
-        <button class="primary-button" type="button" id="beginDayOne">Begin Day 1</button>
-      </div>
-    </section>
-  </div>
-
-  <script src="js/platform.js"></script>
+  <script src="js/journey.js"></script>
 </body>
 </html>

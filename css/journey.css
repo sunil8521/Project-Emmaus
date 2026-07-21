@@ -1,0 +1,573 @@
+.journey-body {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(216, 197, 154, 0.28), transparent 34rem),
+    linear-gradient(180deg, #f8f4eb 0%, var(--cream) 55%, #efe8da 100%);
+}
+
+.journey-topbar {
+  position: relative;
+}
+
+.journey-identity {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+  color: var(--navy);
+}
+
+.journey-identity span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+}
+
+.journey-identity small {
+  color: var(--gold);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.journey-main {
+  width: min(1180px, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 5.8rem 0 7rem;
+}
+
+.journey-eyebrow {
+  display: block;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.welcome-hero {
+  max-width: 800px;
+  margin: 0 auto 4.5rem;
+  text-align: center;
+}
+
+.welcome-kicker {
+  margin: 1.1rem 0 0.5rem;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.welcome-hero h1 {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.welcome-copy {
+  max-width: 690px;
+  margin: 1.8rem auto 0;
+  color: #59646c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.18rem;
+  line-height: 1.85;
+}
+
+.today-card {
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  overflow: hidden;
+  background: var(--navy);
+  border: 1px solid rgba(169, 130, 53, 0.35);
+  border-radius: 26px;
+  box-shadow: 0 34px 80px rgba(13, 35, 54, 0.18);
+}
+
+.today-card-copy {
+  padding: clamp(3.3rem, 7vw, 6.2rem);
+  color: white;
+}
+
+.today-card .journey-eyebrow {
+  color: var(--gold-soft);
+}
+
+.today-day {
+  margin: 1.25rem 0 0.65rem;
+  color: rgba(255,255,255,0.68);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.today-card h2 {
+  max-width: 640px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.today-card-copy > p:last-of-type {
+  max-width: 620px;
+  margin: 1.5rem 0 2.4rem;
+  color: rgba(255,255,255,0.76);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.journey-primary {
+  min-width: 220px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.05rem 1.8rem;
+  background: #c59a43;
+  border: 1px solid #d9b866;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.16);
+  color: #10283d;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.journey-primary:hover,
+.journey-primary:focus-visible {
+  transform: translateY(-2px);
+  background: #d0a74f;
+  box-shadow: 0 16px 35px rgba(0,0,0,0.2);
+}
+
+.today-art {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 35% 42%, rgba(216,197,154,0.26), transparent 16rem),
+    linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.16));
+}
+
+.today-art::before {
+  content: "";
+  width: 1px;
+  height: 70%;
+  position: absolute;
+  left: 0;
+  background: linear-gradient(transparent, rgba(216,197,154,0.36), transparent);
+}
+
+.book-shape {
+  width: min(270px, 70%);
+  aspect-ratio: 0.72;
+  position: relative;
+  transform: rotate(4deg);
+  background: linear-gradient(135deg, #fdfaf1, #e8ddc5);
+  border: 7px solid #b88c3c;
+  border-left-width: 18px;
+  border-radius: 5px 13px 13px 5px;
+  box-shadow: -28px 32px 40px rgba(0,0,0,0.26), inset 7px 0 0 rgba(255,255,255,0.55);
+}
+
+.book-shape::after {
+  content: "ROMANS 6–8";
+  position: absolute;
+  top: 24%;
+  left: 12%;
+  right: 12%;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(169,130,53,0.55);
+  border-bottom: 1px solid rgba(169,130,53,0.55);
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.8rem, 1.8vw, 1.08rem);
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.book-ribbon {
+  width: 20px;
+  height: 42%;
+  position: absolute;
+  top: -7px;
+  right: 15%;
+  background: #8f2734;
+  box-shadow: 0 5px 8px rgba(0,0,0,0.16);
+}
+
+.book-page-lines {
+  width: 58%;
+  height: 18%;
+  position: absolute;
+  left: 21%;
+  bottom: 18%;
+  opacity: 0.35;
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px 12px);
+}
+
+.journey-summary,
+.pilgrimage,
+.prayer-preparation {
+  margin-top: 7rem;
+}
+
+.section-heading h2 {
+  margin: 0.55rem 0 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.summary-grid {
+  margin-top: 2.4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-grid article {
+  min-height: 150px;
+  padding: 2rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  border-right: 1px solid var(--line);
+}
+
+.summary-grid article:last-child {
+  border-right: 0;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.summary-grid strong {
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.centered-heading {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.summary-heading {
+  padding-bottom: 1.1rem;
+}
+
+.timeline-wrap {
+  max-width: 1060px;
+  margin: 3.2rem auto 0;
+  padding: 1.5rem;
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(216,197,154,0.22), transparent 15rem),
+    radial-gradient(circle at 78% 70%, rgba(75,111,92,0.10), transparent 18rem),
+    rgba(255,253,248,0.7);
+  border: 1px solid rgba(221,212,193,0.9);
+  border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+
+.pilgrimage-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.path-shadow,
+.path-road,
+.path-center {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path-shadow {
+  stroke: rgba(68, 57, 40, 0.12);
+  stroke-width: 30;
+  transform: translateY(6px);
+}
+
+.path-road {
+  stroke: #e4d8bd;
+  stroke-width: 27;
+}
+
+.path-center {
+  stroke: rgba(255, 252, 244, 0.9);
+  stroke-width: 3;
+  stroke-dasharray: 2 15;
+}
+
+.path-day .day-halo {
+  fill: rgba(255,253,248,0.9);
+}
+
+.path-day .day-stone {
+  stroke-width: 2;
+}
+
+.path-day.complete .day-stone {
+  fill: var(--sage);
+  stroke: #f7f2e7;
+}
+
+.path-day.current .day-halo {
+  fill: rgba(197,154,67,0.18);
+  stroke: rgba(197,154,67,0.34);
+  stroke-width: 1;
+}
+
+.path-day.current .day-stone {
+  fill: var(--gold);
+  stroke: #fffaf0;
+  stroke-width: 4;
+}
+
+.path-day.upcoming .day-stone {
+  fill: #fffdf8;
+  stroke: rgba(169,130,53,0.52);
+}
+
+.day-number {
+  fill: white;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.path-day.current .day-number {
+  fill: var(--navy);
+  font-size: 10px;
+}
+
+.path-day.upcoming .day-number {
+  fill: #8b806d;
+}
+
+.today-label {
+  fill: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-anchor: middle;
+}
+
+.footprints {
+  opacity: 0.48;
+}
+
+.footprints ellipse {
+  fill: #8d7957;
+}
+
+.footprints.complete ellipse {
+  fill: var(--sage);
+}
+
+.footprints.current ellipse {
+  fill: var(--gold);
+  opacity: 0.9;
+}
+
+.footprints.upcoming {
+  opacity: 0.25;
+}
+
+.timeline-legend {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.timeline-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-legend i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.legend-complete { background: var(--sage); }
+.legend-current { background: var(--gold); }
+.legend-upcoming { border: 1px solid var(--gold); background: var(--paper); }
+
+.prayer-preparation {
+  padding: clamp(3.6rem, 8vw, 6.7rem) clamp(2rem, 8vw, 8rem);
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid rgba(169,130,53,0.36);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.prayer-preparation::before,
+.prayer-preparation::after {
+  content: "";
+  width: 190px;
+  height: 190px;
+  position: absolute;
+  border: 1px solid rgba(169,130,53,0.2);
+  border-radius: 50%;
+}
+
+.prayer-preparation::before { top: -95px; left: -95px; }
+.prayer-preparation::after { right: -95px; bottom: -95px; }
+
+.prayer-ornament {
+  margin-bottom: 1.25rem;
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.prayer-preparation h2 {
+  max-width: 760px;
+  margin: 0.7rem auto 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.3rem, 4.5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.prayer-invitation {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+  color: #55616a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+.prayer-preparation blockquote {
+  max-width: 720px;
+  margin: 2.4rem auto 0;
+  padding: 2.2rem 2rem;
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.prayer-preparation blockquote p {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.prayer-preparation cite {
+  display: block;
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.73rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.prayer-note {
+  max-width: 620px;
+  margin: 1.65rem auto 1.8rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.journey-primary-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.journey-footer {
+  padding: 2.3rem 2rem 3rem;
+  text-align: center;
+  border-top: 1px solid rgba(221,212,193,0.7);
+}
+
+.journey-footer p {
+  margin: 0;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.journey-footer span {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+@media (max-width: 900px) {
+  .journey-main { width: min(100% - 2rem, 760px); padding-top: 4rem; }
+  .today-card { grid-template-columns: 1fr; }
+  .today-art { min-height: 360px; }
+  .today-art::before { width: 70%; height: 1px; top: 0; left: 15%; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .summary-grid article:nth-child(2) { border-right: 0; }
+  .summary-grid article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 620px) {
+  .journey-topbar { height: auto; min-height: 78px; padding: 0.85rem 1rem; }
+  .journey-identity { display: none; }
+  .brand-copy strong { font-size: 0.88rem; }
+  .journey-main { width: min(100% - 1.2rem, 560px); padding-top: 3.3rem; }
+  .welcome-hero { margin-bottom: 3rem; }
+  .welcome-hero h1 { font-size: clamp(3rem, 16vw, 4.6rem); }
+  .welcome-copy { font-size: 1.04rem; }
+  .today-card-copy { padding: 2.5rem 1.55rem 3rem; }
+  .today-art { min-height: 280px; }
+  .book-shape { width: 180px; }
+  .journey-primary { width: 100%; }
+  .journey-summary, .pilgrimage, .prayer-preparation { margin-top: 4.5rem; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .summary-grid article { min-height: 116px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .summary-grid article:last-child { border-bottom: 0; }
+  .timeline-wrap { padding: 0.55rem; border-radius: 18px; }
+  .timeline-days { grid-template-columns: repeat(5, 1fr); gap: 1.6rem 0.2rem; }
+  .timeline-legend { flex-wrap: wrap; gap: 0.8rem 1.2rem; }
+  .prayer-preparation { padding: 3.2rem 1.25rem; }
+  .prayer-preparation blockquote { padding: 1.8rem 0.4rem; }
+}
