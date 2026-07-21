@@ -52,50 +52,121 @@ function buildPilgrimagePath() {
   const svg = document.getElementById("pilgrimageMap");
   if (!svg) return;
 
+  const defs = svgElement("defs");
+  const meadowGlow = svgElement("radialGradient", { id: "meadowGlow", cx: "50%", cy: "45%", r: "70%" });
+  meadowGlow.append(
+    svgElement("stop", { offset: "0%", "stop-color": "#fbfaf4" }),
+    svgElement("stop", { offset: "100%", "stop-color": "#eef1e5" })
+  );
+  defs.appendChild(meadowGlow);
+  svg.appendChild(defs);
+
+  svg.appendChild(svgElement("rect", { x: "0", y: "0", width: "1000", height: "540", rx: "28", class: "meadow-base" }));
+
+  const meadowShapes = [
+    [80, 80, 180, 86], [340, 70, 245, 92], [760, 92, 210, 104],
+    [175, 270, 220, 92], [520, 270, 250, 100], [865, 275, 160, 90],
+    [120, 455, 185, 74], [430, 450, 250, 82], [800, 455, 220, 88]
+  ];
+  meadowShapes.forEach(([cx, cy, rx, ry], i) => {
+    svg.appendChild(svgElement("ellipse", {
+      cx, cy, rx, ry,
+      class: i % 2 ? "meadow-patch meadow-patch-soft" : "meadow-patch"
+    }));
+  });
+
   const pathData = [
-    "M 70 82",
-    "C 260 30, 730 28, 920 92",
-    "C 1030 130, 1015 205, 880 220",
-    "C 670 244, 315 180, 105 242",
-    "C -10 278, 5 355, 145 372",
-    "C 355 398, 690 338, 900 395",
-    "C 1010 425, 985 500, 850 500"
+    "M 64 92",
+    "C 245 42, 690 38, 905 100",
+    "C 1018 134, 1010 204, 878 224",
+    "C 650 258, 305 186, 108 250",
+    "C -5 287, 12 353, 150 374",
+    "C 360 405, 685 345, 900 402",
+    "C 1015 433, 980 500, 842 505"
   ].join(" ");
 
-  const shadow = svgElement("path", { d: pathData, class: "path-shadow" });
-  const road = svgElement("path", { d: pathData, class: "path-road" });
-  const center = svgElement("path", { d: pathData, class: "path-center" });
-  svg.append(shadow, road, center);
+  const woodland = svgElement("g", { class: "woodland-details" });
+  const treeLocations = [
+    [65, 34, .85], [150, 35, .65], [870, 35, .75], [950, 42, .9],
+    [70, 185, .72], [510, 160, .65], [930, 292, .75],
+    [52, 420, .85], [280, 480, .65], [610, 455, .78], [950, 470, .9]
+  ];
+  treeLocations.forEach(([x, y, scale], i) => {
+    const tree = svgElement("g", { class: `meadow-tree tree-${i % 3}`, transform: `translate(${x} ${y}) scale(${scale})` });
+    tree.append(
+      svgElement("rect", { x: "-3", y: "10", width: "6", height: "20", rx: "2", class: "tree-trunk" }),
+      svgElement("circle", { cx: "-8", cy: "7", r: "14", class: "tree-crown" }),
+      svgElement("circle", { cx: "8", cy: "5", r: "16", class: "tree-crown" }),
+      svgElement("circle", { cx: "0", cy: "-5", r: "17", class: "tree-crown tree-crown-light" })
+    );
+    woodland.appendChild(tree);
+  });
 
-  const length = road.getTotalLength();
+  const flowers = [[225,128],[410,125],[720,135],[820,185],[245,315],[470,320],[735,310],[180,445],[520,472],[780,458]];
+  flowers.forEach(([x,y], i) => {
+    const flower = svgElement("g", { class: `wildflower flower-${i%3}`, transform: `translate(${x} ${y})` });
+    flower.append(
+      svgElement("line", { x1:"0", y1:"2", x2:"0", y2:"13", class:"flower-stem" }),
+      svgElement("circle", { cx:"0", cy:"0", r:"2.8", class:"flower-head" })
+    );
+    woodland.appendChild(flower);
+  });
+  svg.appendChild(woodland);
+
+  const shadow = svgElement("path", { d: pathData, class: "path-shadow" });
+  const edge = svgElement("path", { d: pathData, class: "path-edge" });
+  const trail = svgElement("path", { d: pathData, class: "path-road" });
+  svg.append(shadow, edge, trail);
+
+  const length = trail.getTotalLength();
+
+  for (let i = 0; i < 74; i += 1) {
+    const distance = ((i + 0.35) / 74) * length;
+    const point = trail.getPointAtLength(distance);
+    const before = trail.getPointAtLength(Math.max(0, distance - 2));
+    const after = trail.getPointAtLength(Math.min(length, distance + 2));
+    const angle = Math.atan2(after.y - before.y, after.x - before.x);
+    const normalX = -Math.sin(angle);
+    const normalY = Math.cos(angle);
+    const offset = ((i % 5) - 2) * 3.2;
+    const stone = svgElement("ellipse", {
+      cx: point.x + normalX * offset,
+      cy: point.y + normalY * offset,
+      rx: 2.2 + (i % 3) * .8,
+      ry: 1.5 + ((i + 1) % 3) * .55,
+      transform: `rotate(${angle * 180 / Math.PI} ${point.x + normalX * offset} ${point.y + normalY * offset})`,
+      class: "trail-pebble"
+    });
+    svg.appendChild(stone);
+  }
 
   for (let day = 1; day <= TOTAL_DAYS; day += 1) {
     const distance = ((day - 1) / (TOTAL_DAYS - 1)) * length;
-    const point = road.getPointAtLength(distance);
-    const before = road.getPointAtLength(Math.max(0, distance - 2));
-    const after = road.getPointAtLength(Math.min(length, distance + 2));
+    const point = trail.getPointAtLength(distance);
+    const before = trail.getPointAtLength(Math.max(0, distance - 2));
+    const after = trail.getPointAtLength(Math.min(length, distance + 2));
     const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
     const state = day < CURRENT_DAY ? "complete" : day === CURRENT_DAY ? "current" : "upcoming";
 
     if (day > 1 && day < TOTAL_DAYS && day % 2 === 0) {
       const footprint = svgElement("g", {
         class: `footprints ${state}`,
-        transform: `translate(${point.x - 11} ${point.y - 20}) rotate(${angle})`
+        transform: `translate(${point.x - 11} ${point.y - 24}) rotate(${angle})`
       });
       footprint.append(
-        svgElement("ellipse", { cx: "0", cy: "0", rx: "3.2", ry: "7" }),
-        svgElement("ellipse", { cx: "11", cy: "8", rx: "3.2", ry: "7" })
+        svgElement("ellipse", { cx: "0", cy: "0", rx: "3", ry: "6.3" }),
+        svgElement("ellipse", { cx: "11", cy: "8", rx: "3", ry: "6.3" })
       );
       svg.appendChild(footprint);
     }
 
     const group = svgElement("g", {
       class: `path-day ${state}`,
-      transform: `translate(${point.x} ${point.y})`
+      transform: `translate(${point.x} ${point.y}) rotate(${(day % 5 - 2) * 2})`
     });
 
-    const halo = svgElement("circle", { class: "day-halo", r: state === "current" ? "25" : "17" });
-    const stone = svgElement("circle", { class: "day-stone", r: state === "current" ? "15" : "10" });
+    const halo = svgElement("ellipse", { class: "day-halo", rx: state === "current" ? "26" : "18", ry: state === "current" ? "23" : "16" });
+    const stone = svgElement("ellipse", { class: "day-stone", rx: state === "current" ? "16" : "11", ry: state === "current" ? "14" : "9.5" });
     const number = svgElement("text", { class: "day-number", x: "0", y: state === "current" ? "4" : "3.5" });
     number.textContent = day;
 
