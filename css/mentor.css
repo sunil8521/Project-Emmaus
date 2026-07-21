@@ -280,3 +280,61 @@
     display: none;
   }
 }
+
+/* Living Margin v3: multiple anchored conversations, stable width, vertical growth */
+.journal-response.has-living-margin > .living-margin-stack {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.journal-response.has-living-margin .living-margin-stack > .published-pastoral-note {
+  position: relative;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.2rem;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(169, 130, 53, 0.34);
+  border-left: 2px solid rgba(169, 130, 53, 0.72);
+  box-shadow: 0 12px 28px rgba(35, 47, 56, 0.07);
+}
+
+.journal-response.has-living-margin .living-margin-stack > .published-pastoral-note::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  right: 100%;
+  width: 2rem;
+  border-top: 1px solid rgba(169, 130, 53, 0.48);
+}
+
+.journal-response.has-living-margin .living-margin-stack .published-note-heading {
+  align-items: flex-start;
+}
+
+.journal-response.has-living-margin .living-margin-stack .published-note-heading > div > span {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.journal-response.has-living-margin .living-margin-stack .published-note-heading strong {
+  font-size: 1rem;
+}
+
+.journal-response.has-living-margin .living-margin-stack .published-pastoral-note p {
+  font-size: 0.92rem !important;
+  line-height: 1.66 !important;
+}
+
+@media (max-width: 1080px) {
+  .journal-response.has-living-margin > .living-margin-stack {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .journal-response.has-living-margin .living-margin-stack > .published-pastoral-note::before {
+    display: none;
+  }
+}

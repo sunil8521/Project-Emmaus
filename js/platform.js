@@ -221,15 +221,11 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") marginNotes.forEach(closeMarginNote);
 });
 
-// Published Pastoral Interaction from the mentor review prototype
-const PASTORAL_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
-const STUDENT_REPLY_KEY = 'project-emmaus-pastoral-reply-v1';
+// Published Pastoral Interactions from the mentor review prototype
+const PASTORAL_INTERACTIONS_KEY = 'project-emmaus-pastoral-interactions-v2';
+const LEGACY_PASTORAL_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
+const STUDENT_REPLIES_KEY = 'project-emmaus-pastoral-replies-v2';
 const returnedInteraction = document.getElementById('returnedPastoralInteraction');
-const returnedResponseText = document.getElementById('returnedResponseText');
-const returnedNoteMarker = document.getElementById('returnedNoteMarker');
-const returnedMentorNote = document.getElementById('returnedMentorNote');
-const returnedMentorNoteText = document.getElementById('returnedMentorNoteText');
-const studentPastoralReply = document.getElementById('studentPastoralReply');
 
 const submittedResponses = {
   'reflection-1': "I've struggled with pornography since I was about thirteen. I've prayed about it so many times that I've honestly started wondering if God is tired of hearing me ask. I don't want to keep making promises that I'll never do it again because I always fail. I guess what I hope is that this course will finally give me something that actually works.",
@@ -237,56 +233,129 @@ const submittedResponses = {
   'reflection-3': "I know Jesus died for my sins, and I believe the Bible is true. But most days I feel like God is disappointed with me. Sometimes I even avoid praying after I've sinned because I feel embarrassed. I know that's probably wrong, but it's honestly how I feel."
 };
 
+const reflectionLabels = {
+  'reflection-1': 'Your first reflection',
+  'reflection-2': 'Your second reflection',
+  'reflection-3': 'Your third reflection'
+};
+
 function escapePastoralHtml(value) {
-  return value.replace(/[&<>'"]/g, character => ({
+  return String(value).replace(/[&<>'"]/g, character => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
   })[character]);
 }
 
-function renderStudentPastoralInteraction() {
-  if (!returnedInteraction) return;
-  let interaction;
+function readPastoralInteractions() {
   try {
-    interaction = JSON.parse(localStorage.getItem(PASTORAL_INTERACTION_KEY));
+    const saved = JSON.parse(localStorage.getItem(PASTORAL_INTERACTIONS_KEY));
+    if (Array.isArray(saved)) return saved;
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_PASTORAL_INTERACTION_KEY));
+    return legacy?.passageId ? [{ ...legacy, id: legacy.id || `legacy-${Date.now()}` }] : [];
   } catch {
-    interaction = null;
+    return [];
   }
-  if (!interaction || !submittedResponses[interaction.passageId]) {
+}
+
+function readStudentReplies() {
+  try {
+    const replies = JSON.parse(localStorage.getItem(STUDENT_REPLIES_KEY));
+    return replies && typeof replies === 'object' ? replies : {};
+  } catch {
+    return {};
+  }
+}
+
+function highlightedResponseHtml(fullText, interactions) {
+  const ordered = interactions
+    .map(item => ({
+      ...item,
+      start: Math.max(0, Math.min(item.start, fullText.length)),
+      end: Math.max(0, Math.min(item.end, fullText.length))
+    }))
+    .filter(item => item.end > item.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+
+  let cursor = 0;
+  const pieces = [];
+  ordered.forEach((item, index) => {
+    if (item.start < cursor) return;
+    pieces.push(escapePastoralHtml(fullText.slice(cursor, item.start)));
+    pieces.push(`<mark class="returned-pastoral-anchor" data-interaction-id="${escapePastoralHtml(item.id)}" title="Pastoral interaction ${index + 1}">${escapePastoralHtml(fullText.slice(item.start, item.end))}</mark>`);
+    cursor = item.end;
+  });
+  pieces.push(escapePastoralHtml(fullText.slice(cursor)));
+  return pieces.join('');
+}
+
+function pastoralNoteHtml(interaction, number, reply) {
+  return `
+    <article class="returned-mentor-note" data-interaction-id="${escapePastoralHtml(interaction.id)}">
+      <div class="returned-note-heading">
+        <div>
+          <span class="margin-note-label">Pastoral Interaction ${number}</span>
+          <strong>${escapePastoralHtml(interaction.mentor || 'Mike Cleveland')}</strong>
+        </div>
+      </div>
+      <p>${escapePastoralHtml(interaction.note)}</p>
+      <label class="student-reply-label">Continue this conversation
+        <textarea rows="4" data-pastoral-reply="${escapePastoralHtml(interaction.id)}" placeholder="Write a response to Mike...">${escapePastoralHtml(reply || '')}</textarea>
+      </label>
+      <button class="small-pastoral-reply" type="button" data-save-pastoral-reply="${escapePastoralHtml(interaction.id)}">Save Reply</button>
+    </article>`;
+}
+
+function renderStudentPastoralInteractions() {
+  if (!returnedInteraction) return;
+  const interactions = readPastoralInteractions().filter(item => submittedResponses[item.passageId]);
+  if (!interactions.length) {
     returnedInteraction.hidden = true;
     return;
   }
 
-  const fullText = submittedResponses[interaction.passageId];
-  const start = Math.max(0, Math.min(interaction.start, fullText.length));
-  const end = Math.max(start, Math.min(interaction.end, fullText.length));
-  returnedResponseText.innerHTML = [
-    escapePastoralHtml(fullText.slice(0, start)),
-    `<mark class="returned-pastoral-anchor">${escapePastoralHtml(fullText.slice(start, end))}</mark>`,
-    escapePastoralHtml(fullText.slice(end))
-  ].join('');
-  returnedMentorNoteText.textContent = interaction.note;
-  studentPastoralReply.value = localStorage.getItem(STUDENT_REPLY_KEY) || '';
+  const replies = readStudentReplies();
+  const passageOrder = ['reflection-1', 'reflection-2', 'reflection-3'];
+  const groups = passageOrder.map(passageId => ({
+    passageId,
+    interactions: interactions
+      .filter(item => item.passageId === passageId)
+      .sort((a, b) => a.start - b.start || String(a.createdAt).localeCompare(String(b.createdAt)))
+  })).filter(group => group.interactions.length);
+
+  returnedInteraction.innerHTML = `
+    <div class="returned-interaction-intro">
+      <span class="mentor-presence-mark" aria-hidden="true">◆</span>
+      <div>
+        <span class="section-label">Your Mentor Wrote Beside Your Words</span>
+        <p>Mike's notes remain beside the exact words that prompted each conversation.</p>
+      </div>
+    </div>
+    <div class="returned-interaction-groups">
+      ${groups.map(group => `
+        <section class="returned-interaction-group">
+          <div class="returned-response-column">
+            <span class="returned-reflection-label">${escapePastoralHtml(reflectionLabels[group.passageId])}</span>
+            <div class="returned-response-text">${highlightedResponseHtml(submittedResponses[group.passageId], group.interactions)}</div>
+          </div>
+          <aside class="returned-living-margin" aria-label="Living Margin conversations">
+            ${group.interactions.map((item, index) => pastoralNoteHtml(item, index + 1, replies[item.id])).join('')}
+          </aside>
+        </section>`).join('')}
+    </div>`;
+
   returnedInteraction.hidden = false;
-}
 
-function closeReturnedNote() {
-  returnedMentorNote.hidden = true;
-  returnedNoteMarker.setAttribute('aria-expanded', 'false');
-}
-
-if (returnedNoteMarker) {
-  returnedNoteMarker.addEventListener('click', () => {
-    const willOpen = returnedMentorNote.hidden;
-    returnedMentorNote.hidden = !willOpen;
-    returnedNoteMarker.setAttribute('aria-expanded', String(willOpen));
-    if (willOpen) returnedMentorNote.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-
-  document.getElementById('closeReturnedMentorNote').addEventListener('click', closeReturnedNote);
-  document.getElementById('savePastoralReply').addEventListener('click', () => {
-    localStorage.setItem(STUDENT_REPLY_KEY, studentPastoralReply.value.trim());
-    showSaved();
+  returnedInteraction.querySelectorAll('[data-save-pastoral-reply]').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.savePastoralReply;
+      const textarea = returnedInteraction.querySelector(`[data-pastoral-reply="${CSS.escape(id)}"]`);
+      const nextReplies = readStudentReplies();
+      nextReplies[id] = textarea.value.trim();
+      localStorage.setItem(STUDENT_REPLIES_KEY, JSON.stringify(nextReplies));
+      showSaved();
+      button.textContent = 'Reply Saved';
+      setTimeout(() => button.textContent = 'Save Reply', 1400);
+    });
   });
 }
 
-renderStudentPastoralInteraction();
+renderStudentPastoralInteractions();

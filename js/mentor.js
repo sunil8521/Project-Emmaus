@@ -1,5 +1,6 @@
 const MENTOR_KEY = 'project-emmaus-mentor-view-v2';
-const INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
+const INTERACTION_KEY = 'project-emmaus-pastoral-interactions-v2';
+const LEGACY_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
 const originalSummary = document.getElementById('aiSummary').value;
 const saveState = document.getElementById('mentorSaveState');
 const textFields = ['aiSummary', 'privateObservation', 'response1', 'response2', 'response3'];
@@ -16,15 +17,29 @@ let recorded = false;
 let seconds = 0;
 let recordingInterval;
 let pendingSelection = null;
-let savedInteraction = readInteraction();
+let savedInteractions = readInteractions();
 
-function readInteraction() {
+function readInteractions() {
   try {
-    return JSON.parse(localStorage.getItem(INTERACTION_KEY));
+    const saved = JSON.parse(localStorage.getItem(INTERACTION_KEY));
+    if (Array.isArray(saved)) return saved;
+
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_INTERACTION_KEY));
+    if (legacy && legacy.passageId) {
+      const migrated = [{ ...legacy, id: legacy.id || createInteractionId() }];
+      localStorage.setItem(INTERACTION_KEY, JSON.stringify(migrated));
+      localStorage.removeItem(LEGACY_INTERACTION_KEY);
+      return migrated;
+    }
   } catch {
     localStorage.removeItem(INTERACTION_KEY);
-    return null;
   }
+  return [];
+}
+
+function createInteractionId() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return `pastoral-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
 function collectState() {
@@ -82,7 +97,7 @@ function updateReview() {
   const responses = ['response1', 'response2', 'response3']
     .filter(id => document.getElementById(id).value.trim().length > 20).length;
   document.getElementById('responseCount').textContent = responses;
-  document.getElementById('marginCount').textContent = savedInteraction ? '1' : '0';
+  document.getElementById('marginCount').textContent = String(savedInteractions.length);
   document.getElementById('audioCount').textContent = recorded ? '1' : '0';
 }
 
@@ -175,63 +190,75 @@ function closeComposer() {
   clearBrowserSelection();
 }
 
-function textPosition(root, targetOffset) {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let consumed = 0;
-  let node;
-  while ((node = walker.nextNode())) {
-    const next = consumed + node.nodeValue.length;
-    if (targetOffset <= next) return { node, offset: Math.max(0, targetOffset - consumed) };
-    consumed = next;
-  }
-  return null;
+function renderPassageWithAnchors(passage, interactions) {
+  const originalText = passage.dataset.originalText || passage.textContent;
+  passage.dataset.originalText = originalText;
+  passage.textContent = '';
+
+  const valid = interactions
+    .map(item => ({
+      ...item,
+      start: Math.max(0, Math.min(item.start, originalText.length)),
+      end: Math.max(0, Math.min(item.end, originalText.length))
+    }))
+    .filter(item => item.end > item.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+
+  let cursor = 0;
+  valid.forEach((item, index) => {
+    if (item.start < cursor) return;
+    passage.append(document.createTextNode(originalText.slice(cursor, item.start)));
+    const mark = document.createElement('mark');
+    mark.className = 'pastoral-anchor';
+    mark.dataset.interactionId = item.id;
+    mark.title = `Pastoral interaction ${index + 1} attached here`;
+    mark.textContent = originalText.slice(item.start, item.end);
+    passage.append(mark);
+    cursor = item.end;
+  });
+  passage.append(document.createTextNode(originalText.slice(cursor)));
 }
 
-function renderInteraction(interaction) {
-  document.querySelectorAll('.pastoral-anchor, .published-pastoral-note').forEach(element => {
-    if (element.classList.contains('pastoral-anchor')) element.replaceWith(document.createTextNode(element.textContent));
-    else element.remove();
-  });
-  document.querySelectorAll('.journal-response.has-living-margin').forEach(response => response.classList.remove('has-living-margin'));
-  selectablePassages.forEach(passage => passage.normalize());
-  if (!interaction) return;
-
-  const passage = document.querySelector(`[data-passage-id="${interaction.passageId}"]`);
-  if (!passage) return;
-  const start = textPosition(passage, interaction.start);
-  const end = textPosition(passage, interaction.end);
-  if (!start || !end) return;
-
-  const range = document.createRange();
-  range.setStart(start.node, start.offset);
-  range.setEnd(end.node, end.offset);
-  const mark = document.createElement('mark');
-  mark.className = 'pastoral-anchor';
-  mark.title = 'Pastoral interaction attached here';
-  try {
-    range.surroundContents(mark);
-  } catch {
-    return;
-  }
-
-  const note = document.createElement('div');
+function makePastoralNote(interaction, number) {
+  const note = document.createElement('article');
   note.className = 'published-pastoral-note';
+  note.dataset.interactionId = interaction.id;
   note.innerHTML = `
     <div class="published-note-heading">
       <span class="published-note-mark" aria-hidden="true">◆</span>
-      <div><span>Published Pastoral Interaction</span><strong>Mike Cleveland</strong></div>
+      <div><span>Pastoral Interaction ${number}</span><strong>${escapeHtml(interaction.mentor || 'Mike Cleveland')}</strong></div>
     </div>
     <p>${escapeHtml(interaction.note)}</p>
-    <button type="button" class="remove-interaction">Remove and choose different text</button>
+    <button type="button" class="remove-interaction">Remove this note</button>
   `;
-  passage.insertAdjacentElement('afterend', note);
-  passage.closest('.journal-response')?.classList.add('has-living-margin');
   note.querySelector('.remove-interaction').addEventListener('click', () => {
-    localStorage.removeItem(INTERACTION_KEY);
-    savedInteraction = null;
-    renderInteraction(null);
+    savedInteractions = savedInteractions.filter(item => item.id !== interaction.id);
+    localStorage.setItem(INTERACTION_KEY, JSON.stringify(savedInteractions));
+    renderInteractions(savedInteractions);
     updateReview();
     showSaved();
+  });
+  return note;
+}
+
+function renderInteractions(interactions) {
+  document.querySelectorAll('.living-margin-stack').forEach(stack => stack.remove());
+  document.querySelectorAll('.journal-response.has-living-margin').forEach(response => response.classList.remove('has-living-margin'));
+
+  selectablePassages.forEach(passage => {
+    const passageInteractions = interactions
+      .filter(item => item.passageId === passage.dataset.passageId)
+      .sort((a, b) => a.start - b.start || a.createdAt.localeCompare(b.createdAt));
+
+    renderPassageWithAnchors(passage, passageInteractions);
+    if (!passageInteractions.length) return;
+
+    const stack = document.createElement('aside');
+    stack.className = 'living-margin-stack';
+    stack.setAttribute('aria-label', 'Living Margin pastoral conversations');
+    passageInteractions.forEach((interaction, index) => stack.append(makePastoralNote(interaction, index + 1)));
+    passage.insertAdjacentElement('afterend', stack);
+    passage.closest('.journal-response')?.classList.add('has-living-margin');
   });
 }
 
@@ -247,14 +274,26 @@ function publishPastoralNote() {
     alert('Please write a thoughtful note before publishing.');
     return;
   }
-  savedInteraction = {
+
+  const overlapsExisting = savedInteractions.some(item =>
+    item.passageId === pendingSelection.passageId &&
+    pendingSelection.start < item.end &&
+    pendingSelection.end > item.start
+  );
+  if (overlapsExisting) {
+    alert('That selection overlaps an existing pastoral interaction. Please choose a different portion of Sarah’s words.');
+    return;
+  }
+
+  savedInteractions.push({
     ...pendingSelection,
+    id: createInteractionId(),
     note,
     mentor: 'Mike Cleveland',
     createdAt: new Date().toISOString()
-  };
-  localStorage.setItem(INTERACTION_KEY, JSON.stringify(savedInteraction));
-  renderInteraction(savedInteraction);
+  });
+  localStorage.setItem(INTERACTION_KEY, JSON.stringify(savedInteractions));
+  renderInteractions(savedInteractions);
   pastoralComposer.hidden = true;
   document.body.classList.remove('composer-open');
   pendingSelection = null;
@@ -349,5 +388,5 @@ document.addEventListener('keydown', event => {
 });
 
 restore();
-renderInteraction(savedInteraction);
+renderInteractions(savedInteractions);
 updateReview();
