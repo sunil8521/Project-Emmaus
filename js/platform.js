@@ -288,19 +288,29 @@ function highlightedResponseHtml(fullText, interactions) {
 }
 
 function pastoralNoteHtml(interaction, number, reply) {
+  const safeId = escapePastoralHtml(interaction.id);
+  const panelId = `pastoral-response-${safeId}`;
   return `
-    <article class="returned-mentor-note" data-interaction-id="${escapePastoralHtml(interaction.id)}">
-      <div class="returned-note-heading">
-        <div>
-          <span class="margin-note-label">Pastoral Interaction ${number}</span>
-          <strong>${escapePastoralHtml(interaction.mentor || 'Mike Cleveland')}</strong>
+    <article class="returned-mentor-note is-collapsed" data-interaction-id="${safeId}">
+      <button class="returned-note-invitation" type="button" aria-expanded="false" aria-controls="${panelId}" data-toggle-pastoral-note="${safeId}">
+        <span class="returned-invitation-leaf" aria-hidden="true">◆</span>
+        <span>Mike's response</span>
+        <span class="returned-invitation-caret" aria-hidden="true">⌄</span>
+      </button>
+      <div class="returned-note-letter" id="${panelId}" hidden>
+        <div class="returned-note-heading">
+          <div>
+            <span class="margin-note-label">Pastoral Interaction ${number}</span>
+            <strong>${escapePastoralHtml(interaction.mentor || 'Mike Cleveland')}</strong>
+          </div>
+          <button class="returned-note-fold" type="button" aria-label="Fold Mike's response" data-fold-pastoral-note="${safeId}">×</button>
         </div>
+        <p>${escapePastoralHtml(interaction.note)}</p>
+        <label class="student-reply-label">Continue this conversation
+          <textarea rows="4" data-pastoral-reply="${safeId}" placeholder="Write a response to Mike...">${escapePastoralHtml(reply || '')}</textarea>
+        </label>
+        <button class="small-pastoral-reply" type="button" data-save-pastoral-reply="${safeId}">Save Reply</button>
       </div>
-      <p>${escapePastoralHtml(interaction.note)}</p>
-      <label class="student-reply-label">Continue this conversation
-        <textarea rows="4" data-pastoral-reply="${escapePastoralHtml(interaction.id)}" placeholder="Write a response to Mike...">${escapePastoralHtml(reply || '')}</textarea>
-      </label>
-      <button class="small-pastoral-reply" type="button" data-save-pastoral-reply="${escapePastoralHtml(interaction.id)}">Save Reply</button>
     </article>`;
 }
 
@@ -343,6 +353,69 @@ function renderStudentPastoralInteractions() {
     </div>`;
 
   returnedInteraction.hidden = false;
+
+  function foldStudentPastoralNote(article) {
+    if (!article) return;
+    const invitation = article.querySelector('[data-toggle-pastoral-note]');
+    const letter = article.querySelector('.returned-note-letter');
+    article.classList.remove('is-open');
+    article.classList.add('is-collapsed');
+    invitation?.setAttribute('aria-expanded', 'false');
+    if (letter) {
+      letter.classList.remove('is-unfolding');
+      letter.hidden = true;
+    }
+  }
+
+  function unfoldStudentPastoralNote(article) {
+    if (!article) return;
+    returnedInteraction.querySelectorAll('.returned-mentor-note.is-open').forEach(other => {
+      if (other !== article) foldStudentPastoralNote(other);
+    });
+    const invitation = article.querySelector('[data-toggle-pastoral-note]');
+    const letter = article.querySelector('.returned-note-letter');
+    article.classList.remove('is-collapsed');
+    article.classList.add('is-open');
+    invitation?.setAttribute('aria-expanded', 'true');
+    if (letter) {
+      letter.hidden = false;
+      letter.classList.remove('is-unfolding');
+      requestAnimationFrame(() => letter.classList.add('is-unfolding'));
+    }
+  }
+
+  returnedInteraction.querySelectorAll('[data-toggle-pastoral-note]').forEach(button => {
+    button.addEventListener('click', () => {
+      const article = button.closest('.returned-mentor-note');
+      if (button.getAttribute('aria-expanded') === 'true') {
+        foldStudentPastoralNote(article);
+      } else {
+        unfoldStudentPastoralNote(article);
+      }
+    });
+  });
+
+  returnedInteraction.querySelectorAll('[data-fold-pastoral-note]').forEach(button => {
+    button.addEventListener('click', () => foldStudentPastoralNote(button.closest('.returned-mentor-note')));
+  });
+
+  returnedInteraction.querySelectorAll('.returned-pastoral-anchor').forEach(anchor => {
+    anchor.addEventListener('click', () => {
+      const id = anchor.dataset.interactionId;
+      const article = returnedInteraction.querySelector(`.returned-mentor-note[data-interaction-id="${CSS.escape(id)}"]`);
+      unfoldStudentPastoralNote(article);
+      article?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    anchor.setAttribute('role', 'button');
+    anchor.setAttribute('tabindex', '0');
+    anchor.setAttribute('aria-label', 'Open Mike\'s response to these words');
+    anchor.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        anchor.click();
+      }
+    });
+  });
 
   returnedInteraction.querySelectorAll('[data-save-pastoral-reply]').forEach(button => {
     button.addEventListener('click', () => {

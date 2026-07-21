@@ -1502,3 +1502,150 @@ footer span {
     display: none;
   }
 }
+
+/* Living Margin v4: folded mentor responses open like a quiet letter */
+.returned-pastoral-anchor {
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.returned-pastoral-anchor:hover,
+.returned-pastoral-anchor:focus-visible {
+  background: linear-gradient(transparent 56%, rgba(190, 151, 66, 0.42) 56%);
+  outline: none;
+}
+
+.returned-living-margin .returned-mentor-note {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-left: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.returned-living-margin .returned-mentor-note::before {
+  top: 1.45rem;
+}
+
+.returned-note-invitation {
+  width: 100%;
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.72rem 0.9rem;
+  color: var(--navy);
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid rgba(169, 130, 53, 0.34);
+  border-left: 2px solid rgba(169, 130, 53, 0.72);
+  box-shadow: 0 8px 20px rgba(35, 47, 56, 0.05);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.returned-note-invitation:hover,
+.returned-note-invitation:focus-visible {
+  transform: translateY(-1px);
+  background: #fff8e8;
+  box-shadow: 0 12px 26px rgba(35, 47, 56, 0.09);
+  outline: none;
+}
+
+.returned-invitation-leaf {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 0.62rem;
+  transform: rotate(45deg) scaleX(0.72);
+}
+
+.returned-invitation-caret {
+  color: var(--gold);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 220ms ease;
+}
+
+.returned-mentor-note.is-open .returned-invitation-caret {
+  transform: rotate(180deg);
+}
+
+.returned-mentor-note.is-open .returned-note-invitation {
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.returned-note-letter {
+  overflow: hidden;
+  padding: 1.05rem 1.1rem 1.15rem;
+  background: #fffaf0;
+  border: 1px solid rgba(169, 130, 53, 0.34);
+  border-top: 0;
+  border-left: 2px solid rgba(169, 130, 53, 0.72);
+  box-shadow: 0 14px 30px rgba(35, 47, 56, 0.08);
+  transform-origin: top center;
+}
+
+.returned-note-letter[hidden] {
+  display: none !important;
+}
+
+.returned-note-letter.is-unfolding {
+  animation: unfoldPastoralLetter 340ms cubic-bezier(.2,.72,.25,1) both;
+}
+
+@keyframes unfoldPastoralLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.82);
+    clip-path: inset(0 0 88% 0);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.returned-note-letter > p {
+  margin: 1rem 0 0;
+  color: #3c474e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  line-height: 1.66;
+}
+
+.returned-note-fold {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #6b706e;
+  background: #f1eadc;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.returned-note-fold:hover,
+.returned-note-fold:focus-visible {
+  background: #e8deca;
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .returned-note-letter.is-unfolding,
+  .returned-note-invitation,
+  .returned-invitation-caret {
+    animation: none;
+    transition: none;
+  }
+}
