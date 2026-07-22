@@ -32,6 +32,7 @@ function writeFormState(data) {
   document.getElementById("q3").value = data.q3 || "";
   document.getElementById("q5").value = data.q5 || "";
   updateFeedback();
+  updateFillFeedback();
   updateCompletion();
 }
 
@@ -70,12 +71,62 @@ function updateFeedback() {
     : "Look again at the distinction above. The gospel is not a plan for earning acceptance with God, but the good news of Christ's finished work.";
 }
 
+function normalizeFillAnswer(value) {
+  return value.trim().toLowerCase().replace(/[.!?,;:]+$/g, "");
+}
+
+function isFillAnswerCorrect(value) {
+  return normalizeFillAnswer(value) === "news";
+}
+
+function updateFillFeedback() {
+  const input = document.getElementById("q3");
+  const feedback = document.getElementById("q3Feedback");
+  const value = input.value.trim();
+
+  if (!value) {
+    feedback.hidden = true;
+    input.removeAttribute("aria-invalid");
+    return;
+  }
+
+  feedback.hidden = false;
+  if (isFillAnswerCorrect(value)) {
+    input.removeAttribute("aria-invalid");
+    feedback.classList.remove("needs-review");
+    feedback.classList.add("is-correct");
+    feedback.textContent = "Correct. The gospel is good news about what Jesus Christ has done.";
+    return;
+  }
+
+  input.setAttribute("aria-invalid", "true");
+  feedback.classList.remove("is-correct");
+  feedback.classList.add("needs-review");
+  feedback.textContent = "Take another look at the paragraph above. The answer is stated there in the opening sentence.";
+}
+
+function guideToFillAnswer() {
+  const source = document.getElementById("gospelGoodNewsParagraph");
+  if (!source) return;
+
+  updateFillFeedback();
+  source.classList.remove("answer-source-highlight");
+  void source.offsetWidth;
+  source.classList.add("answer-source-highlight");
+  source.scrollIntoView({ behavior: "smooth", block: "center" });
+  source.focus({ preventScroll: true });
+
+  window.setTimeout(() => {
+    source.classList.remove("answer-source-highlight");
+  }, 6500);
+}
+
 function updateCompletion() {
   const state = readFormState();
   const completed = [
     Boolean(state.q1),
     Boolean(state.q2),
-    state.q3.trim().toLowerCase() === "news",
+    Boolean(state.q3.trim()),
     Boolean(state.q4),
     state.q5.trim().length >= 10
   ].filter(Boolean).length;
@@ -96,11 +147,31 @@ inputs.forEach(input => {
   input.addEventListener("input", () => {
     saveForm();
     updateFeedback();
+    if (input.id === "q3") updateFillFeedback();
   });
   input.addEventListener("change", () => {
     saveForm();
     updateFeedback();
+    if (input.id === "q3") updateFillFeedback();
   });
+});
+
+const fillInput = document.getElementById("q3");
+fillInput.addEventListener("blur", () => {
+  if (fillInput.value.trim() && !isFillAnswerCorrect(fillInput.value)) {
+    guideToFillAnswer();
+  }
+});
+fillInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    if (isFillAnswerCorrect(fillInput.value)) {
+      updateFillFeedback();
+      fillInput.blur();
+    } else if (fillInput.value.trim()) {
+      guideToFillAnswer();
+    }
+  }
 });
 
 document.getElementById("audioButton").addEventListener("click", event => {
@@ -136,12 +207,17 @@ document.getElementById("submitLesson").addEventListener("click", () => {
 
   if (!state.q1) missing.push("your opening reflection");
   if (!state.q2) missing.push("the true or false question");
-  if (state.q3.trim().toLowerCase() !== "news") missing.push("the fill-in-the-blank response");
+  if (!state.q3.trim()) missing.push("the fill-in-the-blank response");
   if (!state.q4) missing.push("the truth you most need to remember");
   if (state.q5.trim().length < 10) missing.push("a response for your mentor");
 
   if (missing.length) {
     alert(`Before submitting, please complete ${missing.join(", ")}.`);
+    return;
+  }
+
+  if (!isFillAnswerCorrect(state.q3)) {
+    guideToFillAnswer();
     return;
   }
 

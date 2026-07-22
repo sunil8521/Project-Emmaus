@@ -1,4 +1,65 @@
-const MENTOR_KEY = 'project-emmaus-mentor-view-v2';
+const DAY1_KEY = 'project-emmaus-day-1-v1';
+
+const day1ChoiceLabels = {
+  q1: {
+    'try-harder': 'What I need to do better',
+    'christ-done': 'What Christ has done for me',
+    'both': 'A mixture of both',
+    'unsure': 'I am not sure yet'
+  },
+  q2: {
+    true: 'True',
+    false: 'False'
+  },
+  q4: {
+    news: "The gospel is news about Christ's finished work, not advice for improving myself.",
+    substitution: 'Jesus stood in my place and bore the judgment my sins deserved.',
+    resurrection: 'The risen Christ gives new life, not merely a second chance to try harder.',
+    obedience: 'Obedience is the fruit of grace, not the price I pay to receive it.'
+  }
+};
+
+function readDay1Submission() {
+  try {
+    return JSON.parse(localStorage.getItem(DAY1_KEY)) || null;
+  } catch {
+    return null;
+  }
+}
+
+function displayDay1Submission() {
+  const submission = readDay1Submission();
+  const answers = {
+    q1: submission?.q1 ? day1ChoiceLabels.q1[submission.q1] : '',
+    q2: submission?.q2 ? day1ChoiceLabels.q2[submission.q2] : '',
+    q3: submission?.q3?.trim() || '',
+    q4: submission?.q4 ? day1ChoiceLabels.q4[submission.q4] : '',
+    q5: submission?.q5?.trim() || ''
+  };
+
+  Object.entries(answers).forEach(([key, value]) => {
+    const target = document.getElementById(`studentAnswer${key.toUpperCase()}`);
+    if (target) target.textContent = value || 'No Day One response has been submitted yet.';
+  });
+
+  const summary = document.getElementById('aiSummary');
+  if (!summary) return;
+  if (!submission) {
+    summary.value = "Complete Day 1 as the student, and Sarah's actual submitted responses will be summarized here.";
+    return;
+  }
+
+  summary.value = [
+    `Sarah says her mind first goes to: ${answers.q1}.`,
+    `She answered the gospel-understanding question: ${answers.q2}, and completed the statement with “${answers.q3}.”`,
+    `The truth she most needs to remember is: ${answers.q4}`,
+    `In her personal reflection, Sarah wrote: ${answers.q5}`
+  ].join(' ');
+}
+
+displayDay1Submission();
+
+const MENTOR_KEY = 'project-emmaus-mentor-view-v3';
 const INTERACTION_KEY = 'project-emmaus-pastoral-interactions-v2';
 const LEGACY_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
 const originalSummary = document.getElementById('aiSummary').value;
@@ -102,11 +163,15 @@ function updateReview() {
 }
 
 function draft(type) {
+  const submission = readDay1Submission() || {};
+  const q1 = day1ChoiceLabels.q1[submission.q1] || 'the answer you selected';
+  const q4 = day1ChoiceLabels.q4[submission.q4] || 'the truth you selected';
+  const q5 = submission.q5?.trim() || 'what you shared in your personal reflection';
   const drafts = {
-    margin: "Sarah, I hear that repeated failure has led you to wonder whether God is tired of hearing you. Hebrews 4:16 does not tell struggling believers to stay away in shame, but to draw near to the throne of grace for mercy and timely help. Your need does not exhaust His grace.",
-    1: "Sarah, thank you for being so honest. I hear both the weariness of years of struggle and your fear that God may be tired of hearing you. Scripture gives us a very different picture. Hebrews 4:14–16 invites us to draw near to the throne of grace precisely because we are weak and in need of mercy. Jesus also says in John 6:37 that the one who comes to Him He will never cast out. This course will not give you a technique that replaces Christ. My prayer is that you will learn to come to Him with your failure, believe the good news of His finished work, and fight sin from the security of being received by Him.",
-    2: "You are right that the Christian life is not passive, Sarah. Scripture does call us to fight sin. But Romans 6 teaches us that we do not fight as people trying to create a new identity by effort. We fight as those who have been united with Christ in His death and resurrection. The Spirit's power does not eliminate effort; He changes its source and direction. Instead of striving to earn freedom, we act in faith because Christ has already broken sin's claim over us.",
-    3: "I hear how shame has been pulling you away from prayer after you sin. Romans 8:1 says there is now no condemnation for those who are in Christ Jesus. That does not make sin unimportant, but it means condemnation is no longer your master. First John 1:9 calls us to confess and come into the light because God is faithful and just to forgive and cleanse us. When you fail, the gospel does not tell you to hide until you feel worthy. It calls you to return to Christ at once."
+    margin: "Sarah, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the grace He supplies.",
+    1: `Sarah, thank you for your honest opening response. You said your mind first goes to “${q1}.” Day 1 invites us to begin with the announcement of what Christ has done before considering our response. First Corinthians 15:3–4 places His death and resurrection at the center. My prayer is that this order will increasingly shape how you understand growth.`,
+    2: `Sarah, the truth you selected was: “${q4}” This is an important truth to carry forward. Grace does not make obedience unnecessary; it gives obedience its source. We do not work toward acceptance with God. In Christ, we learn to obey from the acceptance He has already secured.`,
+    3: `Sarah, thank you for sharing this personally: “${q5}” I hear the specific place where good advice can begin to eclipse the good news for you. We will not ignore the need for action, but we will keep beginning with Jesus: His cross, His resurrection, and the gift of His Spirit. From there, we can consider together what faithful obedience looks like.`
   };
   const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
   target.value = drafts[type];
