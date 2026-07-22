@@ -1,4 +1,5 @@
 const DAY1_KEY = 'project-emmaus-day-1-v1';
+const DAY1_SUBMISSION_KEY = 'project-emmaus-day-1-submission-v1';
 
 const day1ChoiceLabels = {
   q1: {
@@ -21,7 +22,7 @@ const day1ChoiceLabels = {
 
 function readDay1Submission() {
   try {
-    return JSON.parse(localStorage.getItem(DAY1_KEY)) || null;
+    return JSON.parse(localStorage.getItem(DAY1_SUBMISSION_KEY)) || JSON.parse(localStorage.getItem(DAY1_KEY)) || null;
   } catch {
     return null;
   }

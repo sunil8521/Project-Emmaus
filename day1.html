@@ -23,6 +23,7 @@
           All changes saved
         </span>
         <button class="quiet-button" type="button" id="continueLaterTop">Continue Later</button>
+        <button class="quiet-button" type="button" id="resetLesson">Reset Lesson</button>
       </div>
     </header>
 
@@ -73,7 +74,7 @@
         </section>
 
         <section class="content-section">
-          <p>
+          <p id="gospelGoodNewsParagraph" tabindex="-1">
             Advice tells you what you should do. News tells you what has been done. Advice may be
             wise, useful, and even necessary, but it places the decisive action in your hands. The
             gospel does something entirely different. It announces the saving action of God in the
@@ -85,7 +86,7 @@
             spouse, parent, friend, or church member. These are good and important responses to
             grace, but they are not the gospel itself.
           </p>
-          <p id="gospelGoodNewsParagraph" class="answer-source" tabindex="-1">
+          <p>
             The gospel is the good news that Jesus Christ died for our sins, was buried, and rose
             again. He took our guilt, bore the judgment we deserved, defeated death, and now gives
             new life to all who trust in Him. Christianity does not begin with our movement toward
@@ -232,7 +233,7 @@
             about what Jesus Christ has done.
           </p>
           <p class="question-help">One word completes the sentence.</p>
-          <p class="answer-feedback" id="q3Feedback" hidden aria-live="polite"></p>
+          <div class="answer-feedback" id="q3Feedback" hidden></div>
         </section>
 
         <section class="content-section mentor-anchored">
@@ -381,13 +382,9 @@
       <div class="modal-mark">✓</div>
       <span class="section-label">Day 1 Submitted</span>
       <h2 id="modalTitle">Today's study is complete.</h2>
-      <p>
-        Your responses have been saved and shared with your mentor. Take a moment to receive a
-        final word of Scripture before you leave today's study.
-      </p>
+      <p>Your responses have been saved and shared with your mentor.</p>
       <div class="modal-actions">
-        <button class="secondary-button" type="button" id="closeModal">Return to Day 1</button>
-        <button class="primary-button" type="button" id="viewCompletion">Continue</button>
+        <button class="primary-button" type="button" id="continueToJourney">Continue</button>
       </div>
     </section>
   </div>

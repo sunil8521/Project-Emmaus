@@ -1,5 +1,9 @@
-const CURRENT_DAY = 12;
 const TOTAL_DAYS = 40;
+const JOURNEY_STATUS_KEY = "project-emmaus-journey-status-v1";
+const SUBMISSION_KEY = "project-emmaus-day-1-submission-v1";
+const journeyStatus = localStorage.getItem(JOURNEY_STATUS_KEY);
+const waitingForMentor = journeyStatus === "waiting-for-mentor" || Boolean(localStorage.getItem(SUBMISSION_KEY));
+const CURRENT_DAY = waitingForMentor ? 1 : 12;
 
 const heroMessages = [
   "Begin again at the cross.",
@@ -209,7 +213,39 @@ function setDailyHero() {
   heading.textContent = heroMessages[(CURRENT_DAY - 1) % heroMessages.length];
 }
 
+
+function applyJourneyState() {
+  if (!waitingForMentor) return;
+
+  const welcomeKicker = document.getElementById("welcomeKicker");
+  const prayerPreparation = document.getElementById("prayerPreparation");
+
+  if (welcomeKicker) welcomeKicker.hidden = true;
+  if (prayerPreparation) prayerPreparation.hidden = true;
+
+  document.getElementById("welcomeTitle").textContent = "Your study has been received.";
+  document.getElementById("welcomeCopy").textContent =
+    "You have completed Day 1. Your responses are now with your mentor, and your next study will remain closed until your mentor responds.";
+  document.getElementById("todayEyebrow").textContent = "Day 1 Submitted";
+  document.getElementById("todayDay").textContent = "Day 1";
+  document.getElementById("todayHeading").textContent = "Waiting for your mentor’s response";
+  document.getElementById("todayDescription").textContent =
+    "Your mentor will prayerfully read what you shared and respond inside your course. We'll send you an email when their response is ready to read.";
+
+  [document.getElementById("todayAction"), document.getElementById("bottomAction")].forEach(action => {
+    action.textContent = "Waiting for Your Mentor";
+    action.removeAttribute("href");
+    action.setAttribute("aria-disabled", "true");
+    action.style.pointerEvents = "none";
+    action.style.opacity = "0.62";
+  });
+
+  document.getElementById("lastCompleted").textContent = "Day 1";
+  document.getElementById("daysRemaining").textContent = "39";
+  document.getElementById("studyPace").textContent = "One study each day";
+}
+applyJourneyState();
 buildPilgrimagePath();
 setEstimatedCompletion();
 setPrayerPrompt();
-setDailyHero();
+if (!waitingForMentor) setDailyHero();

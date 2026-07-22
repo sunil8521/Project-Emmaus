@@ -1,4 +1,7 @@
-const STORAGE_KEY = "project-emmaus-day-1-v1";
+const DRAFT_KEY = "project-emmaus-day-1-v1";
+const SUBMISSION_KEY = "project-emmaus-day-1-submission-v1";
+const JOURNEY_STATUS_KEY = "project-emmaus-journey-status-v1";
+const LEGACY_COMPLETION_KEY = "project-emmaus-current-completion";
 
 const saveState = document.getElementById("saveState");
 const readingProgressFill = document.getElementById("readingProgressFill");
@@ -52,7 +55,7 @@ function saveForm() {
   showSaving();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormState()));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(readFormState()));
     showSaved();
     updateCompletion();
   }, 450);
@@ -193,13 +196,32 @@ document.getElementById("recordButton").addEventListener("click", event => {
 });
 
 function continueLater() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormState()));
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(readFormState()));
   showSaved();
   alert("Your work has been saved on this device. You can close the page and return later.");
 }
 
 document.getElementById("continueLaterTop").addEventListener("click", continueLater);
 document.getElementById("continueLaterBottom").addEventListener("click", continueLater);
+
+function resetLesson() {
+  const shouldReset = window.confirm(
+    "Reset Day 1?\n\nThis will erase all saved answers and submission data for Day 1 so you can begin again."
+  );
+
+  if (!shouldReset) return;
+
+  localStorage.removeItem(DRAFT_KEY);
+  localStorage.removeItem(SUBMISSION_KEY);
+  localStorage.removeItem(JOURNEY_STATUS_KEY);
+  localStorage.removeItem(LEGACY_COMPLETION_KEY);
+  window.location.reload();
+}
+
+const resetLessonButton = document.getElementById("resetLesson");
+if (resetLessonButton) {
+  resetLessonButton.addEventListener("click", resetLesson);
+}
 
 document.getElementById("submitLesson").addEventListener("click", () => {
   const state = readFormState();
@@ -221,24 +243,39 @@ document.getElementById("submitLesson").addEventListener("click", () => {
     return;
   }
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  localStorage.setItem("project-emmaus-current-completion", "day1");
+  localStorage.setItem(SUBMISSION_KEY, JSON.stringify({
+    ...state,
+    submittedAt: new Date().toISOString(),
+    day: 1,
+    status: "waiting-for-mentor"
+  }));
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+  localStorage.setItem(JOURNEY_STATUS_KEY, "waiting-for-mentor");
+  localStorage.setItem(LEGACY_COMPLETION_KEY, "day1");
   modalBackdrop.hidden = false;
   document.body.style.overflow = "hidden";
 });
 
-function closeModal() {
-  modalBackdrop.hidden = true;
-  document.body.style.overflow = "";
+const continueToJourneyButton =
+  document.getElementById("continueToJourney") ||
+  document.getElementById("viewCompletion");
+
+if (continueToJourneyButton) {
+  continueToJourneyButton.addEventListener("click", () => {
+    // The submitted copy remains available to the mentor. The editable draft is cleared
+    // so Day 1 does not reopen with answers already filled in.
+    localStorage.removeItem(DRAFT_KEY);
+    window.location.href = "index.html";
+  });
 }
 
-document.getElementById("closeModal").addEventListener("click", closeModal);
-document.getElementById("viewCompletion").addEventListener("click", () => {
-  window.location.href = "day1-complete.html";
-});
-modalBackdrop.addEventListener("click", event => {
-  if (event.target === modalBackdrop) closeModal();
-});
+const closeModalButton = document.getElementById("closeModal");
+if (closeModalButton) {
+  closeModalButton.addEventListener("click", () => {
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+  });
+}
 
 window.addEventListener("scroll", updateReadingProgress, { passive: true });
 
@@ -281,10 +318,29 @@ document.addEventListener("keydown", event => {
 });
 
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  writeFormState(saved);
+  // Migrate a submission made with the earlier prototype so the mentor does not lose it.
+  const legacyCompleted = localStorage.getItem(LEGACY_COMPLETION_KEY) === "day1";
+  const existingSubmission = localStorage.getItem(SUBMISSION_KEY);
+  const legacyDraft = localStorage.getItem(DRAFT_KEY);
+
+  if (legacyCompleted && !existingSubmission && legacyDraft) {
+    const migrated = JSON.parse(legacyDraft);
+    localStorage.setItem(SUBMISSION_KEY, JSON.stringify({
+      ...migrated,
+      submittedAt: new Date().toISOString(),
+      day: 1,
+      status: "waiting-for-mentor"
+    }));
+    localStorage.setItem(JOURNEY_STATUS_KEY, "waiting-for-mentor");
+  }
+
+  const savedDraftRaw = localStorage.getItem(DRAFT_KEY);
+  if (savedDraftRaw) {
+    const savedDraft = JSON.parse(savedDraftRaw);
+    writeFormState(savedDraft);
+  }
 } catch {
-  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(DRAFT_KEY);
 }
 
 updateReadingProgress();
