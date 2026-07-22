@@ -338,3 +338,111 @@
     display: none;
   }
 }
+
+.optional-label {
+  display: inline-block;
+  margin-left: .45rem;
+  color: var(--muted, #6d747b);
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.mentor-modal-card p + p {
+  margin-top: .65rem;
+}
+
+.mentor-dashboard-main {
+  min-height: calc(100vh - 96px);
+  padding: 5.5rem 1.5rem;
+  background: #f3efe6;
+}
+
+.mentor-dashboard-wrap {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.mentor-dashboard-heading {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.mentor-dashboard-heading h1 {
+  margin: .45rem 0 .75rem;
+  color: #123451;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
+  font-weight: 500;
+}
+
+.mentor-dashboard-heading p {
+  color: #66717a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+}
+
+.mentor-student-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem;
+  border: 1px solid #d9c79f;
+  background: #fffdf8;
+  box-shadow: 0 18px 45px rgba(22, 43, 59, .08);
+}
+
+.mentor-student-panel .student-initials {
+  width: 58px;
+  height: 58px;
+}
+
+.mentor-student-details strong {
+  display: block;
+  color: #173650;
+  font-size: 1.3rem;
+}
+
+.mentor-student-details span {
+  display: block;
+  margin-top: .3rem;
+  color: #6a747d;
+}
+
+.mentor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .7rem;
+  color: #47705f;
+  font-weight: 700;
+}
+
+.mentor-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mentor-dashboard-button {
+  display: inline-block;
+  padding: .9rem 1.25rem;
+  background: #173a58;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .mentor-student-panel {
+    grid-template-columns: auto 1fr;
+  }
+  .mentor-dashboard-button {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}

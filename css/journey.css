@@ -68,6 +68,16 @@
   line-height: 0.98;
 }
 
+/* Keep the mentor-replied hero balanced so the final word never sits alone. */
+.mentor-replied-state .welcome-hero {
+  max-width: 1080px;
+}
+
+.mentor-replied-state .welcome-hero h1 {
+  font-size: clamp(3.4rem, 6.2vw, 5.75rem);
+  text-wrap: balance;
+}
+
 .welcome-copy {
   max-width: 690px;
   margin: 1.8rem auto 0;

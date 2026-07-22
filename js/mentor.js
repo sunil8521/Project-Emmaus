@@ -110,7 +110,6 @@ function collectState() {
   const state = {};
   textFields.forEach(id => state[id] = document.getElementById(id)?.value || '');
   state.discernment = [...document.querySelectorAll('.discernment-grid input')].map(input => input.checked);
-  state.review = [...document.querySelectorAll('.review-checklist input')].map(input => input.checked);
   state.recorded = recorded;
   state.seconds = seconds;
   return state;
@@ -146,9 +145,6 @@ function restore() {
     [...document.querySelectorAll('.discernment-grid input')].forEach((input, index) => {
       if (state.discernment) input.checked = state.discernment[index];
     });
-    [...document.querySelectorAll('.review-checklist input')].forEach((input, index) => {
-      if (state.review) input.checked = state.review[index];
-    });
     recorded = Boolean(state.recorded);
     seconds = state.seconds || 0;
     updateRecordingDisplay();
@@ -165,6 +161,29 @@ function updateReview() {
   document.getElementById('audioCount').textContent = recorded ? '1' : '0';
 }
 
+const discernmentGuidance = {
+  'fear-rejection': 'You do not have to earn a welcome from God. In Christ, you are received and brought near by grace.',
+  condemnation: 'When condemnation speaks, return to this promise: there is now no condemnation for those who are in Christ Jesus.',
+  'self-reliance': 'Growth will not come by carrying this in your own strength. Christ has finished the work that secures your acceptance, and His Spirit supplies what He calls you to do.',
+  'weak-assurance': 'Your assurance rests most securely in God’s promises and Christ’s completed work, not in how strong or successful you feel today.',
+  sanctification: 'Obedience matters deeply, but it grows from grace and life in Christ. It is never the price you pay to make God receive you.',
+  repentance: 'Where the Lord exposes sin, His invitation is not to hide but to turn toward Him, trusting both His mercy and His power to change us.'
+};
+
+function selectedDiscernmentGuidance() {
+  return [...document.querySelectorAll('.discernment-grid input:checked')]
+    .map(input => discernmentGuidance[input.dataset.theme])
+    .filter(Boolean);
+}
+
+function applyDiscernmentGuidance(baseDraft) {
+  const guidance = selectedDiscernmentGuidance();
+  if (!guidance.length) return baseDraft;
+  return `${baseDraft}
+
+${guidance.slice(0, 2).join(' ')}`;
+}
+
 function draft(type) {
   const submission = readDay1Submission() || {};
   const q1 = day1ChoiceLabels.q1[submission.q1] || 'the answer you selected';
@@ -177,7 +196,7 @@ function draft(type) {
     3: `Sarah, thank you for sharing this personally: “${q5}” I hear the specific place where good advice can begin to eclipse the good news for you. We will not ignore the need for action, but we will keep beginning with Jesus: His cross, His resurrection, and the gift of His Spirit. From there, we can consider together what faithful obedience looks like.`
   };
   const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
-  target.value = drafts[type];
+  target.value = type === 'margin' ? drafts[type] : applyDiscernmentGuidance(drafts[type]);
   target.focus();
   persist();
 }
@@ -460,8 +479,7 @@ document.getElementById('shareResponse').addEventListener('click', () => {
 });
 
 document.getElementById('closeMentorModal').addEventListener('click', () => {
-  document.getElementById('mentorModal').hidden = true;
-  document.body.style.overflow = '';
+  window.location.href = 'mentor-dashboard.html';
 });
 
 document.addEventListener('keydown', event => {
@@ -472,5 +490,7 @@ document.addEventListener('keydown', event => {
 });
 
 restore();
+document.querySelectorAll('.discernment-grid input').forEach(input => { input.checked = false; });
+document.querySelectorAll('.review-checklist input').forEach(input => { input.checked = false; });
 renderInteractions(savedInteractions);
 updateReview();

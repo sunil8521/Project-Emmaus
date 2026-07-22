@@ -1772,3 +1772,11 @@ footer span {
   color: var(--navy);
   font-weight: 700;
 }
+
+
+/* Mentor response review mode: remove the original submission controls and stale completion panel. */
+.mentor-review-mode #completionCard,
+.mentor-review-mode .lesson-actions,
+.mentor-review-mode .submission-note {
+  display: none !important;
+}

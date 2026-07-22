@@ -58,7 +58,7 @@
         <article class="mentor-page">
           <section id="read" class="mentor-section">
             <span class="section-label">Read First</span>
-            <h2>Sarah's lesson responses</h2>
+            <h2>What Sarah Shared Today</h2>
             <p class="section-intro">Her words are presented as a personal journal, not an assignment to grade. Read all five before beginning your response.</p>
 
             <div class="journal-response" data-response="1">
@@ -102,18 +102,18 @@
 
           <section id="discernment" class="mentor-section private-section">
             <div class="private-heading"><span class="private-pill">Private</span><span class="section-label">Prayerful Discernment</span></div>
-            <h2>What may be happening in Sarah's heart?</h2>
+            <h2>As you pray, what may the Lord be showing you about Sarah's heart?</h2>
             <p class="section-intro">AI may suggest themes, but you decide what is true, helpful, and biblically faithful.</p>
             <div class="discernment-grid">
-              <label><input type="checkbox" checked><span>Fear of rejection</span></label>
-              <label><input type="checkbox" checked><span>Condemnation</span></label>
-              <label><input type="checkbox" checked><span>Self-reliance</span></label>
-              <label><input type="checkbox" checked><span>Weak assurance</span></label>
-              <label><input type="checkbox" checked><span>Confusion about sanctification</span></label>
-              <label><input type="checkbox"><span>Unwillingness to repent</span></label>
+              <label><input type="checkbox" data-theme="fear-rejection"><span>Fear of rejection</span></label>
+              <label><input type="checkbox" data-theme="condemnation"><span>Condemnation</span></label>
+              <label><input type="checkbox" data-theme="self-reliance"><span>Self-reliance</span></label>
+              <label><input type="checkbox" data-theme="weak-assurance"><span>Weak assurance</span></label>
+              <label><input type="checkbox" data-theme="sanctification"><span>Confusion about sanctification</span></label>
+              <label><input type="checkbox" data-theme="repentance"><span>Unwillingness to repent</span></label>
             </div>
-            <label class="mentor-observation">Your private observation
-              <textarea id="privateObservation" rows="4" placeholder="What does Sarah most need to see about Christ and the gospel?"></textarea>
+            <label class="mentor-observation">Private Notes <span class="optional-label">Optional</span>
+              <textarea id="privateObservation" rows="4" placeholder="Record anything you'd like to remember before responding. These notes are never shared with the student."></textarea>
             </label>
           </section>
 
@@ -201,8 +201,9 @@
   <div class="mentor-modal" id="mentorModal" hidden>
     <div class="mentor-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <span class="modal-mark">◆</span>
-      <h2 id="modalTitle">Response shared with Sarah</h2>
-      <p>Sarah will see your written responses, margin note, and audio message inside her lesson. She has also been notified by email and in the Academy.</p>
+      <h2 id="modalTitle">Your response has been shared with Sarah</h2>
+      <p>She will now see your Living Margin notes, written encouragement, and audio message woven into today's lesson.</p>
+      <p>We've also sent her an email and an Academy notification letting her know you've replied.</p>
       <button type="button" id="closeMentorModal">Return to Mentor Dashboard</button>
     </div>
   </div>

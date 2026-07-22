@@ -1,21 +1,28 @@
 const TOTAL_DAYS = 40;
 const JOURNEY_STATUS_KEY = "project-emmaus-journey-status-v1";
 const SUBMISSION_KEY = "project-emmaus-day-1-submission-v1";
+const DRAFT_KEY = "project-emmaus-day-1-v1";
+const ORIENTATION_KEY = "project-emmaus-path-orientation-complete-v1";
+
 const journeyStatus = localStorage.getItem(JOURNEY_STATUS_KEY);
 const hasSubmission = Boolean(localStorage.getItem(SUBMISSION_KEY));
+const hasDraft = Boolean(localStorage.getItem(DRAFT_KEY));
+const hasOrientation = Boolean(localStorage.getItem(ORIENTATION_KEY));
+
 const waitingForMentor = journeyStatus === "waiting-for-mentor" || (!journeyStatus && hasSubmission);
 const mentorReplied = journeyStatus === "mentor-replied";
 const feedbackViewed = journeyStatus === "mentor-feedback-viewed";
-const CURRENT_DAY = waitingForMentor || mentorReplied ? 1 : feedbackViewed ? 2 : 12;
+const brandNewStudent = !journeyStatus && !hasSubmission && !hasDraft && !hasOrientation;
+const returningDayOneStudent = !brandNewStudent && !waitingForMentor && !mentorReplied && !feedbackViewed;
+const CURRENT_DAY = feedbackViewed ? 2 : 1;
 
 const heroMessages = [
-  "Begin again at the cross.",
-  "Come and see Christ more clearly.",
+  "Open your study and walk with Jesus.",
+  "Come and see Jesus more clearly.",
   "Continue your journey.",
-  "Open the Word and walk with Him.",
   "Turn your eyes again to Jesus.",
   "Receive today’s truth with an open heart.",
-  "Take the next quiet step with Christ.",
+  "Take the next quiet step with Jesus.",
   "Return to what is true."
 ];
 
@@ -213,7 +220,9 @@ function setPrayerPrompt() {
 function setDailyHero() {
   const heading = document.getElementById("welcomeTitle");
   if (!heading) return;
-  heading.textContent = heroMessages[(CURRENT_DAY - 1) % heroMessages.length];
+  heading.textContent = brandNewStudent
+    ? "Open your study and walk with Jesus."
+    : heroMessages[(CURRENT_DAY - 1) % heroMessages.length];
 }
 
 
@@ -234,14 +243,51 @@ function setJourneyAction(action, text, href) {
 }
 
 function applyJourneyState() {
-  if (!waitingForMentor && !mentorReplied && !feedbackViewed) return;
+  document.body.classList.remove("mentor-replied-state");
 
-  const welcomeKicker = document.getElementById("welcomeKicker");
   const prayerPreparation = document.getElementById("prayerPreparation");
+  const actions = [document.getElementById("todayAction"), document.getElementById("bottomAction")];
+
+  if (brandNewStudent) {
+    if (welcomeKicker) {
+      welcomeKicker.hidden = false;
+      welcomeKicker.textContent = "Welcome";
+    }
+    document.getElementById("welcomeTitle").textContent = "Open your study and walk with Jesus.";
+    document.getElementById("welcomeCopy").textContent = "Your first study is ready. Begin by opening God’s Word and receiving what Jesus Christ has done for you.";
+    document.getElementById("todayEyebrow").textContent = "Begin the Journey";
+    document.getElementById("todayDay").textContent = "Day 1";
+    document.getElementById("todayHeading").textContent = "The Gospel Is Good News, Not Good Advice";
+    document.getElementById("todayDescription").textContent = "Begin Day 1 by learning why the Christian life starts with the good news of what Jesus Christ has done, not with advice about what you must do.";
+    actions.forEach(action => setJourneyAction(action, "Begin Day 1", "day1.html"));
+    document.getElementById("lastCompleted").textContent = "Not yet begun";
+    document.getElementById("daysRemaining").textContent = "40";
+    document.getElementById("studyPace").textContent = "One study each day";
+    if (prayerPreparation) prayerPreparation.hidden = false;
+    return;
+  }
+
+  if (returningDayOneStudent) {
+    if (welcomeKicker) {
+      welcomeKicker.hidden = false;
+      welcomeKicker.textContent = "Welcome Back";
+    }
+    document.getElementById("welcomeTitle").textContent = "Open your study and walk with Jesus.";
+    document.getElementById("welcomeCopy").textContent = "Your Day 1 work is saved. Continue where you left off when you are ready.";
+    document.getElementById("todayEyebrow").textContent = "Continue Your Study";
+    document.getElementById("todayDay").textContent = "Day 1";
+    document.getElementById("todayHeading").textContent = "The Gospel Is Good News, Not Good Advice";
+    document.getElementById("todayDescription").textContent = "Return to Day 1 and continue from your saved place.";
+    actions.forEach(action => setJourneyAction(action, "Continue Day 1", "day1.html"));
+    document.getElementById("lastCompleted").textContent = "Not yet completed";
+    document.getElementById("daysRemaining").textContent = "40";
+    document.getElementById("studyPace").textContent = "One study each day";
+    if (prayerPreparation) prayerPreparation.hidden = false;
+    return;
+  }
+
   if (welcomeKicker) welcomeKicker.hidden = true;
   if (prayerPreparation && !feedbackViewed) prayerPreparation.hidden = true;
-
-  const actions = [document.getElementById("todayAction"), document.getElementById("bottomAction")];
 
   if (waitingForMentor) {
     document.getElementById("welcomeTitle").textContent = "Your study has been received.";
@@ -254,12 +300,13 @@ function applyJourneyState() {
     document.getElementById("lastCompleted").textContent = "Day 1";
     document.getElementById("daysRemaining").textContent = "39";
   } else if (mentorReplied) {
-    document.getElementById("welcomeTitle").textContent = "Your mentor has replied.";
-    document.getElementById("welcomeCopy").textContent = "Mike has responded to what you shared. Open your study to walk through it again with his responses and notes beside your words.";
-    document.getElementById("todayEyebrow").textContent = "Mentor Response Ready";
+    document.body.classList.add("mentor-replied-state");
+    document.getElementById("welcomeTitle").textContent = "Your Mentor Has Replied";
+    document.getElementById("welcomeCopy").textContent = "Mike has responded to what you shared in Day 1.";
+    document.getElementById("todayEyebrow").textContent = "Your Mentor Has Replied";
     document.getElementById("todayDay").textContent = "Day 1";
     document.getElementById("todayHeading").textContent = "Read your mentor’s response";
-    document.getElementById("todayDescription").textContent = "Open your completed study and read through it with Mike beside you. Your next study will unlock when you finish.";
+    document.getElementById("todayDescription").textContent = "Click the button below to read your mentor’s response alongside what you shared in Day 1. Day 2 will unlock after you have finished reading your mentor’s response.";
     actions.forEach(action => setJourneyAction(action, "Read Your Mentor’s Response", "day1.html"));
     document.getElementById("lastCompleted").textContent = "Day 1";
     document.getElementById("daysRemaining").textContent = "39";
@@ -269,7 +316,7 @@ function applyJourneyState() {
     document.getElementById("todayEyebrow").textContent = "Continue the Journey";
     document.getElementById("todayDay").textContent = "Day 2";
     document.getElementById("todayHeading").textContent = "Day 2 Unlocked";
-    document.getElementById("todayDescription").textContent = "Your mentor interaction has been viewed, so you may now continue into Day 2.";
+    document.getElementById("todayDescription").textContent = "You have finished reading your mentor’s response. Day 2 is now open.";
     actions.forEach(action => setJourneyAction(action, "Begin Day 2", "day2.html"));
     document.getElementById("lastCompleted").textContent = "Day 1";
     document.getElementById("daysRemaining").textContent = "39";
@@ -280,4 +327,4 @@ applyJourneyState();
 buildPilgrimagePath();
 setEstimatedCompletion();
 setPrayerPrompt();
-if (!waitingForMentor) setDailyHero();
+if (!brandNewStudent && !returningDayOneStudent && !waitingForMentor && !mentorReplied && !feedbackViewed) setDailyHero();
