@@ -1,5 +1,7 @@
 const DAY1_KEY = 'project-emmaus-day-1-v1';
 const DAY1_SUBMISSION_KEY = 'project-emmaus-day-1-submission-v1';
+const MENTOR_RESPONSE_KEY = 'project-emmaus-day-1-mentor-response-v1';
+const JOURNEY_STATUS_KEY = 'project-emmaus-journey-status-v1';
 
 const day1ChoiceLabels = {
   q1: {
@@ -430,13 +432,29 @@ document.getElementById('mentorRecordButton').addEventListener('click', () => {
 document.getElementById('shareResponse').addEventListener('click', () => {
   const checks = [...document.querySelectorAll('.review-checklist input')];
   if (!checks.every(input => input.checked)) {
-    alert('Before sharing, please complete the three final review confirmations.');
+    alert('Before sharing, please complete all four final review confirmations.');
     return;
   }
   if (['response1', 'response2', 'response3'].some(id => document.getElementById(id).value.trim().length < 20)) {
     alert('Please prepare a personal response to all three reflections before sharing.');
     return;
   }
+
+  clearTimeout(timer);
+  localStorage.setItem(MENTOR_KEY, JSON.stringify(collectState()));
+  localStorage.setItem(MENTOR_RESPONSE_KEY, JSON.stringify({
+    mentor: 'Mike Cleveland',
+    sharedAt: new Date().toISOString(),
+    responses: {
+      response1: document.getElementById('response1').value.trim(),
+      response2: document.getElementById('response2').value.trim(),
+      response3: document.getElementById('response3').value.trim()
+    },
+    interactions: savedInteractions,
+    audio: recorded ? { available: true, seconds } : { available: false, seconds: 0 }
+  }));
+  localStorage.setItem(JOURNEY_STATUS_KEY, 'mentor-replied');
+  showSaved();
   document.getElementById('mentorModal').hidden = false;
   document.body.style.overflow = 'hidden';
 });

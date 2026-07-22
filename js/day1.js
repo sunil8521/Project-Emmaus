@@ -2,6 +2,8 @@ const DRAFT_KEY = "project-emmaus-day-1-v1";
 const SUBMISSION_KEY = "project-emmaus-day-1-submission-v1";
 const JOURNEY_STATUS_KEY = "project-emmaus-journey-status-v1";
 const LEGACY_COMPLETION_KEY = "project-emmaus-current-completion";
+const MENTOR_RESPONSE_KEY = "project-emmaus-day-1-mentor-response-v1";
+const INTERACTION_KEY = "project-emmaus-pastoral-interactions-v2";
 
 const saveState = document.getElementById("saveState");
 const readingProgressFill = document.getElementById("readingProgressFill");
@@ -215,6 +217,8 @@ function resetLesson() {
   localStorage.removeItem(SUBMISSION_KEY);
   localStorage.removeItem(JOURNEY_STATUS_KEY);
   localStorage.removeItem(LEGACY_COMPLETION_KEY);
+  localStorage.removeItem(MENTOR_RESPONSE_KEY);
+  localStorage.removeItem(INTERACTION_KEY);
   window.location.reload();
 }
 
@@ -342,6 +346,157 @@ try {
 } catch {
   localStorage.removeItem(DRAFT_KEY);
 }
+
+
+const day1ChoiceLabels = {
+  q1: { 'try-harder': 'What I need to do better', 'christ-done': 'What Christ has done for me', 'both': 'A mixture of both', 'unsure': 'I am not sure yet' },
+  q2: { true: 'True', false: 'False' },
+  q4: {
+    news: "The gospel is news about Christ's finished work, not advice for improving myself.",
+    substitution: 'Jesus stood in my place and bore the judgment my sins deserved.',
+    resurrection: 'The risen Christ gives new life, not merely a second chance to try harder.',
+    obedience: 'Obedience is the fruit of grace, not the price I pay to receive it.'
+  }
+};
+
+function escapeReturnHtml(value) {
+  return String(value || '').replace(/[&<>'"]/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  })[character]);
+}
+
+function renderHighlightedAnswer(text, interactions) {
+  const ordered = interactions
+    .map(item => ({
+      ...item,
+      start: Math.max(0, Math.min(Number(item.start) || 0, text.length)),
+      end: Math.max(0, Math.min(Number(item.end) || 0, text.length))
+    }))
+    .filter(item => item.end > item.start)
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+
+  let cursor = 0;
+  const pieces = [];
+  ordered.forEach(item => {
+    if (item.start < cursor) return;
+    pieces.push(escapeReturnHtml(text.slice(cursor, item.start)));
+    pieces.push(`<mark class="returned-pastoral-anchor">${escapeReturnHtml(text.slice(item.start, item.end))}</mark>`);
+    cursor = item.end;
+  });
+  pieces.push(escapeReturnHtml(text.slice(cursor)));
+  return pieces.join('');
+}
+
+function buildLivingMargin(answer, notes, label) {
+  if (!notes.length) return '';
+  return `
+    <section class="embedded-living-margin">
+      <div class="embedded-student-words">
+        <span class="embedded-response-label">${escapeReturnHtml(label)}</span>
+        <p>${renderHighlightedAnswer(answer, notes)}</p>
+      </div>
+      <aside class="embedded-margin-column" aria-label="Living Margin notes">
+        ${notes.map((note, index) => `
+          <article class="embedded-margin-note">
+            <button class="embedded-note-toggle" type="button" aria-expanded="false">
+              <span class="returned-invitation-leaf" aria-hidden="true">◆</span>
+              <span>${notes.length > 1 ? `Read Mike’s note ${index + 1}` : 'Read Mike’s note'}</span>
+              <span class="returned-invitation-caret" aria-hidden="true">⌄</span>
+            </button>
+            <div class="embedded-note-letter" hidden>
+              <span class="margin-note-label">Living Margin</span>
+              <strong>${escapeReturnHtml(note.mentor || 'Mike Cleveland')}</strong>
+              <p>${escapeReturnHtml(note.note)}</p>
+            </div>
+          </article>
+        `).join('')}
+      </aside>
+    </section>`;
+}
+
+function renderEmbeddedResponse(targetId, responseText, answer, notes, answerLabel) {
+  const target = document.getElementById(targetId);
+  if (!target || (!responseText && !notes.length)) return;
+  target.hidden = false;
+  target.innerHTML = `
+    ${responseText ? `<div class="embedded-mentor-heading"><span class="section-label">Mike Wrote This After Reading What You Shared</span></div><div class="embedded-written-response"><p>${escapeReturnHtml(responseText)}</p></div>` : ''}
+    ${buildLivingMargin(answer, notes, answerLabel)}`;
+}
+
+function activateEmbeddedNotes() {
+  document.querySelectorAll('.embedded-note-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const note = button.closest('.embedded-margin-note');
+      const letter = note?.querySelector('.embedded-note-letter');
+      if (!letter) return;
+      const opening = letter.hidden;
+      letter.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      note.classList.toggle('is-open', opening);
+      if (opening) {
+        letter.classList.remove('is-unfolding');
+        void letter.offsetWidth;
+        letter.classList.add('is-unfolding');
+      }
+    });
+  });
+}
+
+function showReturnedMentorFeedback() {
+  const status = localStorage.getItem(JOURNEY_STATUS_KEY);
+  let responsePackage;
+  let submission;
+  try {
+    responsePackage = JSON.parse(localStorage.getItem(MENTOR_RESPONSE_KEY));
+    submission = JSON.parse(localStorage.getItem(SUBMISSION_KEY));
+  } catch {
+    return;
+  }
+  if (!responsePackage || !submission || !['mentor-replied', 'mentor-feedback-viewed'].includes(status)) return;
+
+  document.body.classList.add('mentor-review-mode');
+  writeFormState(submission);
+  inputs.forEach(input => input.disabled = true);
+
+  ['submitLesson', 'continueLaterBottom', 'continueLaterTop', 'resetLesson', 'completionCard'].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.hidden = true;
+  });
+  const lessonActions = document.querySelector('.lesson-actions');
+  if (lessonActions) lessonActions.hidden = true;
+  const submissionNote = document.querySelector('.submission-note');
+  if (submissionNote) submissionNote.hidden = true;
+  const whatHappensNext = document.querySelector('.what-happens-next');
+  if (whatHappensNext) whatHappensNext.hidden = true;
+
+  const intro = document.getElementById('mentorWalkIntro');
+  const reviewComplete = document.getElementById('mentorReviewComplete');
+  if (intro) intro.hidden = false;
+  if (reviewComplete) reviewComplete.hidden = false;
+
+  const responses = responsePackage.responses || {};
+  const interactions = Array.isArray(responsePackage.interactions) ? responsePackage.interactions : [];
+  const notesFor = passageId => interactions.filter(item => item.passageId === passageId);
+
+  renderEmbeddedResponse('mentorResponseQ1', responses.response1, day1ChoiceLabels.q1[submission.q1] || '', notesFor('day1-q1'), 'What you selected');
+  renderEmbeddedResponse('mentorResponseQ2', '', day1ChoiceLabels.q2[submission.q2] || '', notesFor('day1-q2'), 'Your answer');
+  renderEmbeddedResponse('mentorResponseQ3', '', submission.q3 || '', notesFor('day1-q3'), 'Your answer');
+  renderEmbeddedResponse('mentorResponseQ4', responses.response2, day1ChoiceLabels.q4[submission.q4] || '', notesFor('day1-q4'), 'The truth you chose');
+  renderEmbeddedResponse('mentorResponseQ5', responses.response3, submission.q5 || '', notesFor('day1-q5'), 'What you shared');
+  activateEmbeddedNotes();
+
+  const completeButton = document.getElementById('completeMentorReview');
+  if (completeButton) {
+    completeButton.addEventListener('click', () => {
+      localStorage.setItem(JOURNEY_STATUS_KEY, 'mentor-feedback-viewed');
+      window.location.href = 'index.html';
+    });
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+showReturnedMentorFeedback();
 
 updateReadingProgress();
 updateCompletion();

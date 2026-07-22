@@ -1688,3 +1688,87 @@ footer span {
   background: linear-gradient(90deg, rgba(241, 220, 166, 0.56), rgba(241, 220, 166, 0.2));
   box-shadow: 0 0 0 10px rgba(241, 220, 166, 0.18);
 }
+
+
+/* Embedded mentor feedback inside the completed study */
+.embedded-mentor-response{margin-top:2rem;padding-top:1.8rem;border-top:1px solid rgba(169,130,53,.28)}
+.embedded-mentor-response[hidden]{display:none!important}
+.embedded-mentor-heading h3{margin:.45rem 0 0;color:var(--navy);font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:500;line-height:1.3}
+.embedded-written-response{margin-top:1.15rem;padding:1.25rem 1.35rem;background:#fffdf8;border:1px solid rgba(169,130,53,.34);border-left:3px solid rgba(169,130,53,.72);border-radius:10px;box-shadow:0 12px 28px rgba(35,47,56,.06)}
+.embedded-written-response>span,.embedded-response-label{display:block;color:var(--gold);font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.embedded-written-response p{margin:.55rem 0 0;color:#34414a;font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.75}
+.embedded-living-margin{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.46fr);gap:1.5rem;align-items:start;margin-top:1.4rem}
+.embedded-student-words{min-width:0;padding:1rem 1.1rem;background:rgba(244,239,228,.48);border-radius:10px}
+.embedded-student-words p{margin:.45rem 0 0;color:#34414a;font-family:Georgia,"Times New Roman",serif;font-size:.98rem;line-height:1.72}
+.embedded-margin-column{display:flex;flex-direction:column;gap:.9rem}.embedded-margin-note{position:relative}.embedded-margin-note:before{content:"";position:absolute;top:1.45rem;right:100%;width:1.5rem;border-top:1px solid rgba(169,130,53,.48)}
+.embedded-note-toggle{width:100%;min-height:44px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.65rem;padding:.68rem .85rem;color:var(--navy);background:#fffaf0;border:1px solid rgba(169,130,53,.34);border-left:2px solid rgba(169,130,53,.72);font-size:.76rem;font-weight:700;text-align:left}
+.embedded-note-toggle:hover,.embedded-note-toggle:focus-visible{background:#fff7e4;outline:none}.embedded-note-letter{padding:1rem 1.05rem 1.1rem;background:#fffaf0;border:1px solid rgba(169,130,53,.34);border-top:0;border-left:2px solid rgba(169,130,53,.72);box-shadow:0 12px 26px rgba(35,47,56,.07)}
+.embedded-note-letter[hidden]{display:none!important}.embedded-note-letter.is-unfolding{animation:unfoldPastoralLetter 340ms cubic-bezier(.2,.72,.25,1) both}.embedded-note-letter strong{display:block;margin-top:.25rem;color:var(--navy);font-family:Georgia,"Times New Roman",serif;font-weight:500}.embedded-note-letter p{margin:.8rem 0 0;color:#3c474e;font-family:Georgia,"Times New Roman",serif;font-size:.92rem;line-height:1.66}.embedded-margin-note.is-open .returned-invitation-caret{transform:rotate(180deg)}
+@media(max-width:900px){.embedded-living-margin{grid-template-columns:1fr}.embedded-margin-note:before{display:none}}
+
+
+/* Mentor return: the completed study becomes a shared walk-through */
+.mentor-walk-intro,
+.mentor-review-complete {
+  max-width: 720px;
+  margin: 0 auto 4.4rem;
+  padding: 2.2rem 2.4rem;
+  background: #fffaf0;
+  border: 1px solid rgba(169, 130, 53, 0.32);
+  border-radius: 14px;
+}
+
+.mentor-walk-intro[hidden],
+.mentor-review-complete[hidden] {
+  display: none !important;
+}
+
+.mentor-walk-intro h2,
+.mentor-review-complete h2 {
+  margin: 0.55rem 0 1rem;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.mentor-walk-intro p,
+.mentor-review-complete p {
+  margin: 0;
+  color: #4f5d66;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.mentor-review-complete {
+  margin-top: 4.4rem;
+  text-align: center;
+}
+
+.mentor-review-complete .primary-button {
+  margin-top: 1.5rem;
+}
+
+.mentor-review-mode input:disabled,
+.mentor-review-mode textarea:disabled {
+  opacity: 1;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+.mentor-review-mode .choice-card:has(input:disabled),
+.mentor-review-mode .stacked-choices label:has(input:disabled),
+.mentor-review-mode .inline-choices label:has(input:disabled) {
+  cursor: default;
+}
+
+.gospel-review-confirmation {
+  border-color: rgba(169, 130, 53, 0.62) !important;
+  background: #fff8e8;
+}
+
+.gospel-review-confirmation span {
+  color: var(--navy);
+  font-weight: 700;
+}

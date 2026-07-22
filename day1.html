@@ -54,6 +54,12 @@
       </section>
 
       <article class="book-page" id="lessonContent">
+        <section class="mentor-walk-intro" id="mentorWalkIntro" hidden>
+          <span class="section-label">Your Mentor Has Replied</span>
+          <h2>Walk through today’s study again with Mike beside you.</h2>
+          <p>Your answers remain where you left them. As you reach each reflection, you will find Mike’s response and any notes he wrote beside your words.</p>
+        </section>
+
         <section class="opening-note mentor-anchored">
           <button class="margin-marker" type="button" aria-expanded="false" aria-controls="mentorNoteOpening" data-note-target="mentorNoteOpening" title="Open Mike's note">
             <span class="margin-leaf" aria-hidden="true">◆</span>
@@ -131,6 +137,7 @@
               <span>I am not sure yet</span>
             </label>
           </div>
+          <div class="embedded-mentor-response" id="mentorResponseQ1" hidden></div>
         </section>
 
         <div class="ornament" aria-hidden="true"><span></span></div>
@@ -196,6 +203,7 @@
             </label>
           </div>
           <div class="answer-feedback" id="q2Feedback" hidden></div>
+          <div class="embedded-mentor-response" id="mentorResponseQ2" hidden></div>
         </section>
 
         <section class="content-section">
@@ -234,6 +242,7 @@
           </p>
           <p class="question-help">One word completes the sentence.</p>
           <div class="answer-feedback" id="q3Feedback" hidden></div>
+          <div class="embedded-mentor-response" id="mentorResponseQ3" hidden></div>
         </section>
 
         <section class="content-section mentor-anchored">
@@ -285,6 +294,7 @@
               <span>Obedience is the fruit of grace, not the price I pay to receive it.</span>
             </label>
           </div>
+          <div class="embedded-mentor-response" id="mentorResponseQ4" hidden></div>
         </section>
 
         <section class="reflection-block spacious" data-question="q5">
@@ -304,6 +314,7 @@
             </button>
             <span class="response-note">You may use writing, audio, or both.</span>
           </div>
+          <div class="embedded-mentor-response" id="mentorResponseQ5" hidden></div>
         </section>
 
         <aside class="video-card">
@@ -344,6 +355,13 @@
             <p><span aria-hidden="true">✓</span>You will receive Scripture-centered encouragement and guidance.</p>
             <p><span aria-hidden="true">✓</span>You will be notified when your mentor replies.</p>
           </div>
+        </section>
+
+        <section class="mentor-review-complete" id="mentorReviewComplete" hidden>
+          <span class="section-label">You Have Walked Through Mike’s Response</span>
+          <h2>Continue your journey.</h2>
+          <p>You have returned to your study, read Mike’s responses, and seen his notes beside your words. Your next study will open when you continue.</p>
+          <button class="primary-button" type="button" id="completeMentorReview">Continue Your Journey</button>
         </section>
 
         <section class="completion-card" id="completionCard">

@@ -2,8 +2,11 @@ const TOTAL_DAYS = 40;
 const JOURNEY_STATUS_KEY = "project-emmaus-journey-status-v1";
 const SUBMISSION_KEY = "project-emmaus-day-1-submission-v1";
 const journeyStatus = localStorage.getItem(JOURNEY_STATUS_KEY);
-const waitingForMentor = journeyStatus === "waiting-for-mentor" || Boolean(localStorage.getItem(SUBMISSION_KEY));
-const CURRENT_DAY = waitingForMentor ? 1 : 12;
+const hasSubmission = Boolean(localStorage.getItem(SUBMISSION_KEY));
+const waitingForMentor = journeyStatus === "waiting-for-mentor" || (!journeyStatus && hasSubmission);
+const mentorReplied = journeyStatus === "mentor-replied";
+const feedbackViewed = journeyStatus === "mentor-feedback-viewed";
+const CURRENT_DAY = waitingForMentor || mentorReplied ? 1 : feedbackViewed ? 2 : 12;
 
 const heroMessages = [
   "Begin again at the cross.",
@@ -214,34 +217,63 @@ function setDailyHero() {
 }
 
 
-function applyJourneyState() {
-  if (!waitingForMentor) return;
-
-  const welcomeKicker = document.getElementById("welcomeKicker");
-  const prayerPreparation = document.getElementById("prayerPreparation");
-
-  if (welcomeKicker) welcomeKicker.hidden = true;
-  if (prayerPreparation) prayerPreparation.hidden = true;
-
-  document.getElementById("welcomeTitle").textContent = "Your study has been received.";
-  document.getElementById("welcomeCopy").textContent =
-    "You have completed Day 1. Your responses are now with your mentor, and your next study will remain closed until your mentor responds.";
-  document.getElementById("todayEyebrow").textContent = "Day 1 Submitted";
-  document.getElementById("todayDay").textContent = "Day 1";
-  document.getElementById("todayHeading").textContent = "Waiting for your mentor’s response";
-  document.getElementById("todayDescription").textContent =
-    "Your mentor will prayerfully read what you shared and respond inside your course. We'll send you an email when their response is ready to read.";
-
-  [document.getElementById("todayAction"), document.getElementById("bottomAction")].forEach(action => {
-    action.textContent = "Waiting for Your Mentor";
+function setJourneyAction(action, text, href) {
+  if (!action) return;
+  action.textContent = text;
+  if (href) {
+    action.setAttribute("href", href);
+    action.removeAttribute("aria-disabled");
+    action.style.pointerEvents = "";
+    action.style.opacity = "";
+  } else {
     action.removeAttribute("href");
     action.setAttribute("aria-disabled", "true");
     action.style.pointerEvents = "none";
     action.style.opacity = "0.62";
-  });
+  }
+}
 
-  document.getElementById("lastCompleted").textContent = "Day 1";
-  document.getElementById("daysRemaining").textContent = "39";
+function applyJourneyState() {
+  if (!waitingForMentor && !mentorReplied && !feedbackViewed) return;
+
+  const welcomeKicker = document.getElementById("welcomeKicker");
+  const prayerPreparation = document.getElementById("prayerPreparation");
+  if (welcomeKicker) welcomeKicker.hidden = true;
+  if (prayerPreparation && !feedbackViewed) prayerPreparation.hidden = true;
+
+  const actions = [document.getElementById("todayAction"), document.getElementById("bottomAction")];
+
+  if (waitingForMentor) {
+    document.getElementById("welcomeTitle").textContent = "Your study has been received.";
+    document.getElementById("welcomeCopy").textContent = "You have completed Day 1. Your responses are now with your mentor, and your next study will remain closed until your mentor responds.";
+    document.getElementById("todayEyebrow").textContent = "Day 1 Submitted";
+    document.getElementById("todayDay").textContent = "Day 1";
+    document.getElementById("todayHeading").textContent = "Waiting for your mentor’s response";
+    document.getElementById("todayDescription").textContent = "Your mentor will prayerfully read what you shared and respond inside your course. We'll send you an email when their response is ready to read.";
+    actions.forEach(action => setJourneyAction(action, "Waiting for Your Mentor", null));
+    document.getElementById("lastCompleted").textContent = "Day 1";
+    document.getElementById("daysRemaining").textContent = "39";
+  } else if (mentorReplied) {
+    document.getElementById("welcomeTitle").textContent = "Your mentor has replied.";
+    document.getElementById("welcomeCopy").textContent = "Mike has responded to what you shared. Open your study to walk through it again with his responses and notes beside your words.";
+    document.getElementById("todayEyebrow").textContent = "Mentor Response Ready";
+    document.getElementById("todayDay").textContent = "Day 1";
+    document.getElementById("todayHeading").textContent = "Read your mentor’s response";
+    document.getElementById("todayDescription").textContent = "Open your completed study and read through it with Mike beside you. Your next study will unlock when you finish.";
+    actions.forEach(action => setJourneyAction(action, "Read Your Mentor’s Response", "day1.html"));
+    document.getElementById("lastCompleted").textContent = "Day 1";
+    document.getElementById("daysRemaining").textContent = "39";
+  } else if (feedbackViewed) {
+    document.getElementById("welcomeTitle").textContent = "Day 2 is ready.";
+    document.getElementById("welcomeCopy").textContent = "You have read your mentor’s response to Day 1. The next step of your journey is now open.";
+    document.getElementById("todayEyebrow").textContent = "Continue the Journey";
+    document.getElementById("todayDay").textContent = "Day 2";
+    document.getElementById("todayHeading").textContent = "Day 2 Unlocked";
+    document.getElementById("todayDescription").textContent = "Your mentor interaction has been viewed, so you may now continue into Day 2.";
+    actions.forEach(action => setJourneyAction(action, "Begin Day 2", "day2.html"));
+    document.getElementById("lastCompleted").textContent = "Day 1";
+    document.getElementById("daysRemaining").textContent = "39";
+  }
   document.getElementById("studyPace").textContent = "One study each day";
 }
 applyJourneyState();
