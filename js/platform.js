@@ -148,7 +148,8 @@ document.getElementById("submitLesson").addEventListener("click", () => {
   }
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  window.location.href = "complete.html";
+  modalBackdrop.hidden = false;
+  document.body.style.overflow = "hidden";
 });
 
 function closeModal() {
@@ -158,8 +159,7 @@ function closeModal() {
 
 document.getElementById("closeModal").addEventListener("click", closeModal);
 document.getElementById("beginDayOne").addEventListener("click", () => {
-  alert("Day 1 will be the next experience we design.");
-  closeModal();
+  window.location.href = "path.html";
 });
 modalBackdrop.addEventListener("click", event => {
   if (event.target === modalBackdrop) closeModal();
