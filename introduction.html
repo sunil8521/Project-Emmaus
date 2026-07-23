@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Emmaus | Introduction</title>
+  <link rel="stylesheet" href="css/platform.css">
+  <style>
+    .source-answer {
+      border-radius: 0.22em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .source-answer.is-revealed {
+      background: #f3df9f;
+      box-shadow: 0 0 0 0.16em #f3df9f;
+    }
+
+    .source-answer.is-revealed.is-pulsing {
+      animation: sourceAnswerPulse 900ms ease;
+    }
+
+    @keyframes sourceAnswerPulse {
+      0%, 100% {
+        background: #f3df9f;
+        box-shadow: 0 0 0 0.16em #f3df9f;
+      }
+      50% {
+        background: #e8c75e;
+        box-shadow: 0 0 0 0.28em rgba(232, 199, 94, 0.45);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .source-answer.is-revealed.is-pulsing {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Setting Captives Free Academy">
+        <span class="brand-mark">SCF</span>
+        <span class="brand-copy">
+          <strong>Setting Captives Free Academy</strong>
+          <small>Project Emmaus</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="save-state" id="saveState" aria-live="polite"><span class="save-dot"></span>All changes saved</span>
+        <button class="quiet-button" type="button" id="resetLesson">Reset Lesson</button>
+        <button class="quiet-button" type="button" id="continueLaterTop">Continue Later</button>
+      </div>
+    </header>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-fill" id="readingProgressFill"></div>
+    </div>
+
+    <main>
+      <section class="lesson-hero">
+        <div class="lesson-kicker">40-Day Journey Into Gospel Growth and Freedom</div>
+        <p class="lesson-number">Introduction</p>
+        <h1>Freedom Comes Through Dying,<br>Not Through Trying Harder</h1>
+        <p class="lesson-deck">
+          There is a passage in the New Testament that contains one of the most quietly radical
+          ideas in all of human history. It announces something that has already happened,
+          something that changes everything before you take a single step.
+        </p>
+        <div class="course-progress" aria-label="Course progress">
+          <div class="course-progress-line"><span style="width:2.4%"></span></div>
+          <div class="course-progress-labels"><span>Introduction</span><span>40 days ahead</span></div>
+        </div>
+      </section>
+
+      <article class="book-page" id="lessonContent">
+        <section class="opening-note">
+          <p class="drop-cap">
+            There is a passage in the New Testament that contains one of the most quietly radical
+            ideas in all of human history. It does not tell you to try harder. It does not give you
+            a program to follow or a method to master. It makes an announcement, something that has
+            already happened, something that changes everything before you take a single step.
+          </p>
+          <p class="emphasis-line">Here it is. Read it slowly.</p>
+        </section>
+
+        <aside class="scripture-card">
+          <span class="scripture-rule" aria-hidden="true"></span>
+          <span class="section-label">Read Slowly</span>
+          <span class="scripture-quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            For we know that our old self was crucified with him so that the body ruled by sin
+            might be done away with, that we should no longer be slaves to sin, because anyone who
+            has died has been freed from sin.
+          </blockquote>
+          <cite><span class="scripture-reference">Romans 6:6–7 (NIV)</span></cite>
+          <span class="scripture-rule" aria-hidden="true"></span>
+        </aside>
+
+        <section class="reflection-block warm" data-question="q1">
+          <span class="section-label">Question 1 · True or False</span>
+          <h2>According to Romans 6:6–7</h2>
+          <p class="question-prompt">
+            The primary reason believers remain stuck in sinful patterns is that they have not yet
+            tried hard enough or committed seriously enough to change.
+          </p>
+          <p class="question-help">Consider the passage carefully before answering.</p>
+          <div class="inline-choices">
+            <label><input type="radio" name="q1" value="true"><span>True</span></label>
+            <label><input type="radio" name="q1" value="false"><span>False</span></label>
+          </div>
+          <div class="answer-feedback" id="q1Feedback" hidden></div>
+        </section>
+
+        <div class="ornament" aria-hidden="true"><span></span></div>
+
+        <section class="content-section">
+          <p>
+            Before we go any further, let's be honest about something. Most people who come to a
+            study like this one come because something isn't working. The patterns keep returning.
+            The promises to do better keep breaking. The gap between who you want to be and how you
+            actually live keeps widening, and you are tired of it.
+          </p>
+          <p>
+            Maybe you have struggled for years with pornography, quietly and alone, ashamed every
+            time and resolving every time that it will be the last time. Maybe it is anger, the kind
+            that flares without warning and leaves damage behind it that takes far longer to repair
+            than the moment it took to inflict. Maybe it is fear, a low and constant dread that
+            follows you into ordinary days and steals the peace that others seem to carry naturally.
+            Maybe it is shame, the deep and settled sense that something is fundamentally wrong with
+            you, that if people could see the inside of your life they would turn away. Maybe it is
+            lust, or envy, or the bitterness you carry toward someone who wounded you years ago and
+            has never acknowledged it. Maybe it is pride, the kind that keeps you from asking for
+            help, from admitting weakness, from letting anyone close enough to see the truth. Maybe
+            it is anxiety, the restless turning of the mind that refuses to be still, that rehearses
+            every possible failure before it ever arrives. Maybe it is guilt, the weight of things
+            done and undone that you cannot seem to put down no matter how many times you tell
+            yourself it is over.
+          </p>
+          <p>
+            Maybe it is none of these by name. Maybe it is simply the exhaustion of trying, the
+            weariness of a person who has genuinely wanted to live well and has found, again and
+            again, that wanting is not enough.
+          </p>
+          <p class="emphasis-line">If any of this sounds familiar, this course was built for you.</p>
+        </section>
+
+        <section class="reflection-block spacious" data-question="q2">
+          <span class="section-label">Question 2 · Open-Ended</span>
+          <h2>What do you most want to gain from this study?</h2>
+          <p class="question-help">Be as specific as you can. Name the struggle, the pattern, or the question you are carrying as you begin.</p>
+          <textarea id="q2" rows="8" placeholder="Begin writing here..."></textarea>
+          <p class="question-help">
+            When you submit this lesson, your mentor will read your response and reply. You will be
+            notified by email when your mentor responds. Your mentor is not a therapist or
+            counselor, but a fellow traveler in the gospel whose role is to help you take the truth
+            you are reading and apply it to your own life, offering not only encouragement but
+            honest, loving correction and guidance as you grow.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">You Grow by Going Deeper, Not Moving Beyond</span>
+          <h2 class="section-title">This is how you grow.</h2>
+          <p>
+            Picture a tree planted by streams of water. Its roots don't search for new soil every
+            spring. They don't abandon last year's water source. Instead, season after season, those
+            roots go deeper into the same life-giving stream, drawing what they need to bear fruit in
+            its time.
+          </p>
+          <p>
+            Most people know what they are supposed to do. Trust God. Obey his commands. Walk by the
+            Spirit. Put sin to death. The commands are clear. The struggle is real. And for too many
+            of us, the Christian life feels less like bearing fruit and more like endlessly
+            rearranging branches, working harder, trying new methods, resolving to do better, only
+            to find the same patterns reappearing.
+          </p>
+          <p>There is a reason effort keeps failing. And there is a better way forward.</p>
+          <p id="foundationParagraph" tabindex="-1">
+            The apostle Paul understood this. In Romans 6, 7, and 8, he does not give us techniques
+            for trying harder. He gives us something far more powerful: <span class="source-answer" id="q3SourceAnswer">a solid foundation that does
+            not shift</span>. These three chapters explain why we struggle, why willpower alone never
+            produces lasting freedom, and where real transformation actually comes from.
+          </p>
+        </section>
+
+        <section class="reflection-block" data-question="q3">
+          <span class="section-label">Question 3 · Fill in the Blank</span>
+          <h2>Complete the thought</h2>
+          <p class="question-prompt">
+            According to the introduction, Paul's answer to our struggle is not a new set of
+            techniques for trying harder, but rather
+            <input class="inline-input" type="text" id="q3" autocomplete="off" aria-label="Fill in the blank">.
+          </p>
+          <p class="question-help">Hint: look back at the paragraph just above this question.</p>
+          <div class="answer-feedback" id="q3Feedback" hidden></div>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">What Romans 6:6–7 Is Actually Saying</span>
+          <h2 class="section-title">The old self was crucified with Christ</h2>
+          <p>
+            Now let's return to that passage, because it deserves more than a glance.
+          </p>
+          <p>
+            When Paul writes that "our old self was crucified with him," he is not speaking about
+            physical death. He is speaking about identity. The "old self" is the old way of being,
+            the person defined by sin, ruled by appetite, shaped by every broken pattern inherited
+            and chosen. And Paul says that person died. Not metaphorically. Not as a nice thought to
+            hold onto. He says it as a fact, the kind of fact you build your life on.
+          </p>
+          <p>
+            The reason this matters is that most of us are trying to improve a self that, according
+            to Paul, no longer exists. We are renovating a house that has already been torn down. We
+            are managing an identity that has already been replaced. The person you were before
+            Christ, the one defined entirely by what you wanted and feared and craved, that person
+            was put to death when Christ died. And the life you now live is a new life, drawn from a
+            new source.
+          </p>
+          <p>
+            This is why the course you are about to begin is not a self-improvement program. It is
+            not a recovery plan. It is an invitation to discover who you already are, and to learn
+            how to live from that truth rather than running from it.
+          </p>
+          <p class="emphasis-line">
+            Freedom, Paul says, comes to the one who has died. Not the one who has tried harder. Not
+            the one who has finally found enough discipline. The one who has died with Christ is the
+            one who is free.
+          </p>
+        </section>
+
+        <section class="reflection-block spacious" data-question="q4">
+          <span class="section-label">Question 4 · Open-Ended</span>
+          <h2>In your own words, what do you think Paul means when he says "our old self was crucified with Christ"?</h2>
+          <p class="question-help">What questions does that raise for you personally? Write as much or as little as you like. There are no wrong answers here. This is the beginning of the conversation.</p>
+          <textarea id="q4" rows="8" placeholder="Begin writing here..."></textarea>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">What You Will Discover in These 40 Days</span>
+          <h2 class="section-title">A life-shaping encounter with the most freeing truth ever announced</h2>
+          <p>
+            Over the next forty days, you will move verse by verse through Paul's argument in Romans
+            6, 7, and 8. Not as an academic exercise, but as a life-shaping encounter with the most
+            freeing truth ever announced.
+          </p>
+          <p>
+            You will see what the gospel actually is, and why confusing it with good advice keeps
+            people stuck. You will understand why growth comes through applying the good news you
+            will encounter in these pages, not through trying harder, and the mentors at the Setting
+            Captives Free Academy are here to help you do exactly that, to take what you are reading
+            and apply it to your own life and your own struggle. You will learn how freedom from sin
+            comes through death with Christ, not through stronger resolve or better strategies. You
+            will discover why ongoing struggle does not mean you have failed, and how to move forward
+            from a place of settled confidence rather than anxious striving. You will see what the
+            law can and cannot do, why it exposes the problem but cannot produce the life you are
+            longing for. You will understand how a power greater than your own empowers what effort
+            never could, real transformation that begins from the inside. And you will find that
+            nothing, not your worst failure, not your longest struggle, not your darkest moment, can
+            separate you from the love of God in Christ Jesus.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">How These 40 Days Are Structured</span>
+          <h2 class="section-title">Four stages through Romans 6, 7, and 8</h2>
+          <div class="discovery-list">
+            <div><strong>Days 1–10</strong><p>The first ten days are diagnostic. Before we move into Paul's argument, we need to understand what is happening in the heart, why effort keeps failing, and what the gospel actually is and is not.</p></div>
+            <div><strong>Days 11–20</strong><p>Move verse by verse through Romans 6, where Paul shows how freedom comes through death with Christ, not through stronger resolve.</p></div>
+            <div><strong>Days 21–30</strong><p>Work through Romans 7, where Paul gives honest words to the inner conflict every serious believer knows, and explains why the law cannot produce the life we long for.</p></div>
+            <div><strong>Days 31–40</strong><p>Romans 8 is the climax of Paul's argument, where the Spirit's power, the assurance of adoption, and the unshakable love of God in Christ become the foundation for everything.</p></div>
+          </div>
+        </section>
+
+        <section class="reflection-block warm" data-question="q5">
+          <span class="section-label">Question 5 · True or False</span>
+          <h2>This 40-day study promises that if you follow it carefully enough, you will reach a place where you no longer struggle with sin.</h2>
+          <div class="inline-choices">
+            <label><input type="radio" name="q5" value="true"><span>True</span></label>
+            <label><input type="radio" name="q5" value="false"><span>False</span></label>
+          </div>
+          <div class="answer-feedback" id="q5Feedback" hidden></div>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">This Study Offers No Shortcuts, But Something Better</span>
+          <h2 class="section-title">The truth will do the reshaping work</h2>
+          <p>
+            You will not find quick fixes here. No self-improvement plans dressed up in spiritual
+            language. No program that promises transformation in exchange for enough effort.
+          </p>
+          <p>
+            Instead, you will discover how Paul saw the human condition and the divine answer to it.
+            Grounded in what God has declared true about you, not in what you have managed to achieve.
+            Shaped by your union with Christ, not by your ability to manage yourself. Honest about
+            inner conflict, without collapsing into despair. Confident in a power greater than your
+            own, not in human effort. Anchored in an assurance that does not waver with your
+            performance.
+          </p>
+          <p>
+            Each day is designed to be read slowly and thoughtfully. The truth will do the reshaping
+            work, changing how you think about sin, freedom, struggle, and hope.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">Is This Journey for You?</span>
+          <h2 class="section-title">This journey is for you.</h2>
+          <div class="invitation-lines">
+            <p>If you have ever wondered why effort has not produced the freedom you long for, this journey is for you.</p>
+            <p>If you have tried to change and found that trying is not enough, this journey is for you.</p>
+            <p>If you carry guilt that will not lift, or shame that will not quiet, or anger that will not settle, this journey is for you.</p>
+            <p>If you have wondered whether real change is even possible for someone like you, this journey is for you.</p>
+          </div>
+          <p>
+            You do not grow by moving past the truth that set you free. You grow by going deeper
+            into it. The same good news that begins a life of freedom is the same good news that
+            sustains it. And these forty days will show you how.
+          </p>
+        </section>
+
+        <section class="reflection-block" data-question="q6">
+          <span class="section-label">Question 6 · Multiple Choice</span>
+          <h2>According to what you have read so far, which of the following best describes what this 40-day journey offers?</h2>
+          <div class="stacked-choices">
+            <label><input type="radio" name="q6" value="a"><span>A. A proven method for eliminating sinful habits through disciplined effort.</span></label>
+            <label><input type="radio" name="q6" value="b"><span>B. A motivational program for people who are ready to commit to serious change.</span></label>
+            <label><input type="radio" name="q6" value="c"><span>C. A deeper understanding of who you already are in Christ, and how to live from that truth.</span></label>
+            <label><input type="radio" name="q6" value="d"><span>D. A theological education designed primarily for people with seminary training.</span></label>
+          </div>
+          <div class="answer-feedback" id="q6Feedback" hidden></div>
+        </section>
+
+        <section class="welcome-section">
+          <span class="section-label">Welcome</span>
+          <h2>A 40-day walk through the heart of what it means to be human, to be broken, and to be made new.</h2>
+          <p>
+            Welcome to a 40-day walk through the heart of what it means to be human, to be broken,
+            and to be made new. May the truth in these pages do what effort alone never could. May
+            it find you where you are, name what you have been carrying, and point you to the one
+            who has already done everything necessary to set you free.
+          </p>
+          <p>
+            The good news of Jesus Christ, his death for your sins and his resurrection from the
+            dead, is not just where freedom begins. It is the stream your roots return to, going
+            deeper every season, drawing the life that makes lasting change possible. As you
+            complete the days ahead, may that truth take root in you in ways that go deeper than
+            effort ever reached.
+          </p>
+        </section>
+
+        <section class="completion-card" id="completionCard">
+          <div>
+            <span class="section-label">Introduction Complete</span>
+            <h2>Review your responses, then submit the introduction.</h2>
+            <p>Your progress is saved automatically. Once submitted, your mentor will be able to read your responses.</p>
+          </div>
+          <div class="completion-meter">
+            <div class="meter-ring" id="meterRing"><span id="completionPercent">0%</span></div>
+            <small>Responses complete</small>
+          </div>
+        </section>
+
+        <div class="lesson-actions">
+          <button class="secondary-button" type="button" id="continueLaterBottom">Continue Later</button>
+          <button class="primary-button" type="button" id="submitLesson">Submit Introduction</button>
+        </div>
+        <p class="submission-note">You can review and change your responses until you submit.</p>
+      </article>
+    </main>
+
+    <footer>
+      <p>Setting Captives Free Academy</p>
+      <span>Learning to live in the power of the gospel every day.</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-mark">✓</div>
+      <span class="section-label">Introduction Submitted</span>
+      <h2 id="modalTitle">Your introduction has been sent to your mentor.</h2>
+      <p>Your mentor will prayerfully read what you shared and respond inside your course. We’ll send you an email when that response is ready. Day 1 will unlock after you have read your mentor’s response.</p>
+      <div class="modal-actions">
+        <button class="secondary-button" type="button" id="closeModal">Return to introduction</button>
+        <button class="primary-button" type="button" id="returnToDashboard">Return to dashboard</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "project-emmaus-introduction-v3";
+    const saveState = document.getElementById("saveState");
+    const readingProgressFill = document.getElementById("readingProgressFill");
+    const completionPercent = document.getElementById("completionPercent");
+    const meterRing = document.getElementById("meterRing");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const q3Input = document.getElementById("q3");
+    const q3SourceAnswer = document.getElementById("q3SourceAnswer");
+    const inputs = [...document.querySelectorAll('input[type="radio"], textarea, #q3')];
+
+    function readFormState() {
+      return {
+        q1: document.querySelector('input[name="q1"]:checked')?.value || "",
+        q2: document.getElementById("q2").value,
+        q3: document.getElementById("q3").value,
+        q4: document.getElementById("q4").value,
+        q5: document.querySelector('input[name="q5"]:checked')?.value || "",
+        q6: document.querySelector('input[name="q6"]:checked')?.value || ""
+      };
+    }
+
+    function writeFormState(data) {
+      if (!data) return;
+      ["q1", "q5", "q6"].forEach(name => {
+        if (!data[name]) return;
+        const input = document.querySelector(`input[name="${name}"][value="${data[name]}"]`);
+        if (input) input.checked = true;
+      });
+      document.getElementById("q2").value = data.q2 || "";
+      document.getElementById("q3").value = data.q3 || "";
+      document.getElementById("q4").value = data.q4 || "";
+      updateFeedback();
+      updateCompletion();
+    }
+
+    let saveTimer;
+    function showSaving() {
+      saveState.classList.add("saving");
+      saveState.innerHTML = '<span class="save-dot"></span>Saving...';
+    }
+    function showSaved() {
+      saveState.classList.remove("saving");
+      saveState.innerHTML = '<span class="save-dot"></span>All changes saved';
+    }
+    function saveForm() {
+      showSaving();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormState()));
+        showSaved();
+        updateCompletion();
+      }, 450);
+    }
+
+    function setFeedback(id, message, correct) {
+      const box = document.getElementById(id);
+      if (!message) { box.hidden = true; return; }
+      box.hidden = false;
+      box.classList.toggle("is-correct", Boolean(correct));
+      box.classList.toggle("needs-review", !correct);
+      box.textContent = message;
+    }
+
+    function normalize(value) {
+      return value.trim().toLowerCase().replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
+    }
+
+    function q3IsCorrect(value) {
+      const answer = normalize(value);
+      return answer === "a solid foundation that does not shift" || answer === "solid foundation that does not shift" || answer === "a solid foundation" || answer === "solid foundation";
+    }
+
+    function clearQ3SourceHighlight() {
+      q3SourceAnswer.classList.remove("is-revealed", "is-pulsing");
+    }
+
+    function revealQ3SourceAnswer() {
+      const value = q3Input.value;
+      if (!value.trim() || q3IsCorrect(value)) {
+        clearQ3SourceHighlight();
+        return;
+      }
+
+      q3SourceAnswer.classList.add("is-revealed");
+      q3SourceAnswer.classList.remove("is-pulsing");
+      void q3SourceAnswer.offsetWidth;
+      q3SourceAnswer.classList.add("is-pulsing");
+
+      document.getElementById("foundationParagraph").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+      document.getElementById("foundationParagraph").focus({ preventScroll: true });
+    }
+
+    function updateFeedback() {
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      setFeedback("q1Feedback", !q1 ? "" : q1 === "false"
+        ? "Correct. Paul points to death with Christ, not insufficient effort, as the foundation of freedom from sin."
+        : "Look again at Romans 6:6–7. Paul does not say that greater effort is the primary answer; he points to the old self being crucified with Christ.", q1 === "false");
+
+      const q3 = q3Input.value;
+      const q3Correct = q3IsCorrect(q3);
+      setFeedback("q3Feedback", !q3.trim() ? "" : q3Correct
+        ? "Correct. Paul gives us a solid foundation that does not shift."
+        : "Take another look at the paragraph above. The correct words have been highlighted for you.", q3Correct);
+      if (!q3.trim() || q3Correct) clearQ3SourceHighlight();
+
+      const q5 = document.querySelector('input[name="q5"]:checked')?.value;
+      setFeedback("q5Feedback", !q5 ? "" : q5 === "false"
+        ? "Correct. This study offers no promise of a struggle-free life. It teaches you how to move forward from settled confidence in Christ rather than anxious striving."
+        : "Look again at what this study promises. It does not offer a place beyond all struggle, but a gospel-centered way to understand and face the struggle.", q5 === "false");
+
+      const q6 = document.querySelector('input[name="q6"]:checked')?.value;
+      setFeedback("q6Feedback", !q6 ? "" : q6 === "c"
+        ? "Correct. This journey offers a deeper understanding of who you already are in Christ, and how to live from that truth."
+        : "Look again at the central purpose of the introduction. This course is not a method, motivational program, or seminary course; it is an invitation to discover who you already are in Christ and live from that truth.", q6 === "c");
+    }
+
+    function updateCompletion() {
+      const state = readFormState();
+      const completed = [
+        Boolean(state.q1),
+        state.q2.trim().length >= 10,
+        q3IsCorrect(state.q3),
+        state.q4.trim().length >= 10,
+        Boolean(state.q5),
+        Boolean(state.q6)
+      ].filter(Boolean).length;
+      const percent = Math.round((completed / 6) * 100);
+      completionPercent.textContent = `${percent}%`;
+      meterRing.style.setProperty("--completion", `${percent * 3.6}deg`);
+    }
+
+    function updateReadingProgress() {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      readingProgressFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener("input", () => { saveForm(); updateFeedback(); });
+      input.addEventListener("change", () => { saveForm(); updateFeedback(); });
+    });
+
+    q3Input.addEventListener("blur", revealQ3SourceAnswer);
+    q3Input.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        revealQ3SourceAnswer();
+      }
+    });
+
+    function continueLater() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormState()));
+      showSaved();
+      alert("Your progress has been saved. You can close the page and return later.");
+    }
+
+    document.getElementById("resetLesson").addEventListener("click", () => {
+      const confirmed = window.confirm(
+        "Reset this introduction? This will permanently erase every response you have entered on this device."
+      );
+      if (!confirmed) return;
+      localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    });
+
+    document.getElementById("continueLaterTop").addEventListener("click", continueLater);
+    document.getElementById("continueLaterBottom").addEventListener("click", continueLater);
+
+    document.getElementById("submitLesson").addEventListener("click", () => {
+      const state = readFormState();
+      const missing = [];
+      if (!state.q1) missing.push("Question 1");
+      if (state.q2.trim().length < 10) missing.push("Question 2");
+      if (!q3IsCorrect(state.q3)) missing.push("Question 3");
+      if (state.q4.trim().length < 10) missing.push("Question 4");
+      if (!state.q5) missing.push("Question 5");
+      if (!state.q6) missing.push("Question 6");
+      if (missing.length) {
+        alert(`Before submitting, please complete ${missing.join(", ")}.`);
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      modalBackdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeModal() {
+      modalBackdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("returnToDashboard").addEventListener("click", () => { window.location.href = "index.html"; });
+    modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) closeModal(); });
+    window.addEventListener("scroll", updateReadingProgress, { passive: true });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      writeFormState(saved);
+    } catch {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+    updateReadingProgress();
+    updateFeedback();
+    updateCompletion();
+  </script>
+</body>
+</html>

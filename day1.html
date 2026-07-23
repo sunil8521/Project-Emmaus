@@ -5,345 +5,248 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Emmaus | Day 1</title>
   <link rel="stylesheet" href="css/platform.css">
+  <style>
+    .study-audio {
+      margin: 0 auto 3.5rem;
+      padding: 1.35rem 1.5rem;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid rgba(184, 145, 66, 0.35);
+      border-radius: 14px;
+      background: rgba(255, 252, 244, 0.82);
+    }
+    .study-audio-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #173653;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .study-audio-copy h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+    .study-audio-copy p {
+      margin: 0;
+      color: #68737c;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .audio-button {
+      min-width: 104px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.78rem 1.1rem;
+      background: #173653;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-button:hover { filter: brightness(1.08); }
+    .audio-progress-row {
+      grid-column: 2 / 4;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .audio-progress {
+      flex: 1;
+      accent-color: #173653;
+    }
+    .audio-time {
+      min-width: 84px;
+      color: #68737c;
+      font-size: 0.82rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .audio-optional {
+      grid-column: 2 / 4;
+      margin: -0.25rem 0 0;
+      color: #7a7367;
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+    .source-answer {
+      border-radius: 0.22em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-color 220ms ease, box-shadow 220ms ease;
+    }
+    .source-answer.is-revealed {
+      background: #f3df9f;
+      box-shadow: 0 0 0 0.16em #f3df9f;
+    }
+    @media (max-width: 680px) {
+      .study-audio { grid-template-columns: auto 1fr; }
+      .audio-button { grid-column: 1 / 3; width: 100%; }
+      .audio-progress-row, .audio-optional { grid-column: 1 / 3; }
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="index.html" aria-label="Setting Captives Free Academy">
         <span class="brand-mark">SCF</span>
-        <span class="brand-copy">
-          <strong>Setting Captives Free Academy</strong>
-          <small>Project Emmaus</small>
-        </span>
+        <span class="brand-copy"><strong>Setting Captives Free Academy</strong><small>Project Emmaus</small></span>
       </a>
-
       <div class="topbar-actions">
-        <span class="save-state" id="saveState" aria-live="polite">
-          <span class="save-dot"></span>
-          All changes saved
-        </span>
+        <span class="save-state" id="saveState" aria-live="polite"><span class="save-dot"></span>All changes saved</span>
+        <button class="quiet-button" type="button" id="resetLesson">Reset Lesson</button>
         <button class="quiet-button" type="button" id="continueLaterTop">Continue Later</button>
-        <button class="quiet-button prototype-reset-button" type="button" id="resetLesson" style="display:inline-flex !important;">Reset Lesson</button>
       </div>
     </header>
 
-    <div class="reading-progress" aria-hidden="true">
-      <div class="reading-progress-fill" id="readingProgressFill"></div>
-    </div>
+    <div class="reading-progress" aria-hidden="true"><div class="reading-progress-fill" id="readingProgressFill"></div></div>
 
     <main>
       <section class="lesson-hero">
         <div class="lesson-kicker">40-Day Journey Into Gospel Growth and Freedom</div>
         <p class="lesson-number">Day 1</p>
         <h1>The Gospel Is Good News,<br>Not Good Advice</h1>
-        <p class="lesson-deck">
-          The Christian life begins and continues with news about what Jesus Christ has done.
-          Before considering what God calls you to do, pause and receive again what He has already
-          accomplished for you through His Son.
-        </p>
-
+        <p class="lesson-deck">The foundation you need to go deeper, not beyond</p>
         <div class="course-progress" aria-label="Course progress">
-          <div class="course-progress-line">
-            <span style="width: 4.9%"></span>
-          </div>
-          <div class="course-progress-labels">
-            <span>Day 1 of 40</span>
-            <span>39 days ahead</span>
-          </div>
+          <div class="course-progress-line"><span style="width:4.9%"></span></div>
+          <div class="course-progress-labels"><span>Day 1 of 40</span><span>39 days ahead</span></div>
         </div>
       </section>
 
       <article class="book-page" id="lessonContent">
-        <section class="mentor-walk-intro" id="mentorWalkIntro" hidden>
-          <span class="section-label">Your Mentor Has Replied</span>
-          <h2>Read through Day 1 with your mentor’s response.</h2>
-          <p>Your answers remain where you left them. As you reach each reflection, you will find Mike’s response and any notes he wrote beside your words.</p>
-        </section>
-
-        <section class="opening-note mentor-anchored">
-          <button class="margin-marker" type="button" aria-expanded="false" aria-controls="mentorNoteOpening" data-note-target="mentorNoteOpening" title="Open Mike's note">
-            <span class="margin-leaf" aria-hidden="true">◆</span>
-            <span class="sr-only">Open Mike's note beside this paragraph</span>
-          </button>
-          <aside class="margin-note" id="mentorNoteOpening" hidden>
-            <button class="margin-note-close" type="button" aria-label="Close Mike's note">×</button>
-            <span class="margin-note-label">Mike's Note</span>
-            <p>Read this opening slowly. The difference between news and advice will shape the way we approach every remaining day of this journey.</p>
-          </aside>
-          <p class="drop-cap">
-            Imagine opening your door and finding a messenger standing there. He has not come to
-            give you a list of steps for improving your life. He has come to announce that
-            something decisive has already happened, something that changes your situation before
-            you take a single step.
-          </p>
-          <p class="emphasis-line">That is the nature of the gospel.</p>
-        </section>
-
-        <section class="content-section">
-          <p id="gospelGoodNewsParagraph" tabindex="-1">
-            Advice tells you what you should do. News tells you what has been done. Advice may be
-            wise, useful, and even necessary, but it places the decisive action in your hands. The
-            gospel does something entirely different. It announces the saving action of God in the
-            death and resurrection of Jesus Christ.
-          </p>
-          <p>
-            This distinction matters because many believers quietly turn Christianity into a list
-            of instructions. Pray more. Read more. Resist temptation. Serve faithfully. Be a better
-            spouse, parent, friend, or church member. These are good and important responses to
-            grace, but they are not the gospel itself.
-          </p>
-          <p>
-            The gospel is the good news that Jesus Christ died for our sins, was buried, and rose
-            again. He took our guilt, bore the judgment we deserved, defeated death, and now gives
-            new life to all who trust in Him. Christianity does not begin with our movement toward
-            God. It begins with God's movement toward us in Christ.
-          </p>
-        </section>
-
-        <aside class="media-card audio-card">
-          <div class="media-icon" aria-hidden="true">▶</div>
-          <div class="media-copy">
-            <span class="media-eyebrow">A WORD FROM YOUR MENTOR</span>
-            <h2>Begin With What Christ Has Done</h2>
-            <p>
-              A brief encouragement to lay down the pressure to perform and begin this journey by
-              looking away from yourself to Jesus.
-            </p>
+        <section class="study-audio" aria-labelledby="studyAudioTitle">
+          <div class="study-audio-icon" aria-hidden="true">▶</div>
+          <div class="study-audio-copy">
+            <span class="section-label">Optional Audio</span>
+            <h2 id="studyAudioTitle">Study Along with Mike &amp; Jody</h2>
+            <p>Listen as we discuss today's lesson together.</p>
           </div>
-          <button class="media-button" type="button" id="audioButton">
-            Play audio <span>2:31</span>
-          </button>
-        </aside>
-
-        <section class="reflection-block" data-question="q1">
-          <span class="section-label">Pause &amp; Reflect</span>
-          <h2>When you think about growing as a Christian, where does your mind usually go first?</h2>
-          <p class="question-help">Choose the response that comes closest to your experience.</p>
-          <div class="choice-grid">
-            <label class="choice-card">
-              <input type="radio" name="q1" value="try-harder">
-              <span>What I need to do better</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="christ-done">
-              <span>What Christ has done for me</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="both">
-              <span>A mixture of both</span>
-            </label>
-            <label class="choice-card">
-              <input type="radio" name="q1" value="unsure">
-              <span>I am not sure yet</span>
-            </label>
+          <button class="audio-button" type="button" id="audioButton" aria-label="Play Day 1 study conversation">Play</button>
+          <div class="audio-progress-row">
+            <input class="audio-progress" id="audioProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress">
+            <span class="audio-time" id="audioTime">0:00 / 0:00</span>
           </div>
-          <div class="embedded-mentor-response" id="mentorResponseQ1" hidden></div>
+          <p class="audio-optional">Listening is optional, but many students find these conversations helpful as they learn to apply the gospel to everyday life.</p>
+          <audio id="lessonAudio" preload="metadata" src="Podcast Day 1.mp3"></audio>
+        </section>
+
+        <section class="opening-note">
+          <p class="drop-cap">Here is a question worth considering before you read another word: what if the reason so many sincere, well-meaning people never experience the freedom the gospel promises is not that they haven't tried hard enough, but that the message they have been trying to apply is blurry?</p>
+          <p>People come to a study like this one for different reasons. Some are genuinely stuck, worn down by patterns that keep returning no matter how hard they fight. Others are here to grow, to understand the Bible more deeply, to be equipped to help someone else find freedom, or simply to go further in their walk than they have gone before. Whatever brought you here, this day addresses something every one of us needs: a clear, sharp definition of the message that makes everything else possible.</p>
+          <p>Most people who struggle with sin, whether it is anger that won't settle, or lust that keeps returning, or overeating that fills something the food never quite reaches, or bitterness that has calcified over years, are not lazy. They are exhausted. They have tried. And the hard truth is that for many sincere, well-meaning people, the gospel has become so broad, so vague, so stretched to cover everything Jesus ever said or did, that it has lost the sharp edge that makes it powerful.</p>
+          <p>Before you can apply the gospel to your life, you have to be able to see it clearly. You cannot go deeper into something that is blurry. You cannot build on a foundation you cannot find. That changes today.</p>
         </section>
 
         <div class="ornament" aria-hidden="true"><span></span></div>
 
         <section class="content-section">
-          <span class="section-label">The Gospel Paul Received and Passed On</span>
-          <h2 class="section-title">The message at the center of the Christian faith</h2>
-          <p>
-            When the apostle Paul summarized the message he preached, he did not begin with a
-            command. He began with an announcement. He reminded the Corinthians of the gospel they
-            had received, the gospel on which they had taken their stand.
-          </p>
+          <p>Picture yourself walking into a church lobby this Sunday. You approach a hundred different members with one simple question: “What is the gospel?”</p>
+          <p>You will probably hear a hundred different answers.</p>
+          <p>“God loves you.” “Jesus forgives sins.” “It's all the good things Christ did for us.” “You need to repent and believe.” “For God so loved the world that He gave His only Son.” “Love God and love your neighbor.” “Accept Jesus into your heart.” “Be a good person and follow Christ's example.”</p>
+          <p>Every answer sounds Christian. Every answer includes Jesus. But the confusion reveals something serious: we have lost the sharp, clear definition of the message that has the power to save us, transform us, and grow us into maturity. We have made the gospel so broad, so inclusive of everything Jesus said and did, that it has lost its ability to cut through to the heart. Like taking a surgeon's scalpel and grinding it down to a butter knife, we still have something with Jesus's name on it, but it can no longer do the surgery our souls desperately need.</p>
+          <p>This confusion is not just a theological problem. It is the reason many believers stay trapped in patterns of sin, striving and failing, exhausted by trying harder but never experiencing the freedom Christ promises. You cannot grow deep in something you cannot define clearly.</p>
+        </section>
+
+        <section class="reflection-block warm" data-question="q1">
+          <span class="section-label">Question 1 · Multiple Choice</span>
+          <h2>Paul says in 1 Corinthians 15:3 that he passed on the gospel “as of first importance.” Based on what you know so far, which of the following comes closest to what he means?</h2>
+          <div class="stacked-choices">
+            <label><input type="radio" name="q1" value="a"><span>A. The gospel is the most important message for unbelievers, but mature believers need to move on to deeper teaching.</span></label>
+            <label><input type="radio" name="q1" value="b"><span>B. The gospel is one of several equally important truths that Christians should hold in balance with one another.</span></label>
+            <label><input type="radio" name="q1" value="c"><span>C. The gospel is first in priority, first in rank, and first in power, the message that everything else in the Christian life depends on.</span></label>
+            <label><input type="radio" name="q1" value="d"><span>D. The gospel is primarily important as a summary of what Christians believe, rather than as a source of ongoing power for living.</span></label>
+          </div>
+          <div class="answer-feedback" id="q1Feedback" hidden></div>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">The Gospel Is News, Not Advice</span>
+          <h2 class="section-title">The most important message Paul ever received or delivered</h2>
+          <p>The apostle Paul could not have been more precise. Read this passage slowly. It contains what Paul called the most important message he ever received or delivered.</p>
         </section>
 
         <aside class="scripture-card">
-          <span class="scripture-rule" aria-hidden="true"></span>
-          <span class="section-label">Read Slowly</span>
-          <span class="scripture-quote-mark" aria-hidden="true">“</span>
-          <blockquote>
-            For what I received I passed on to you as of first importance: that Christ died for
-            our sins according to the Scriptures, that he was buried, that he was raised on the
-            third day according to the Scriptures.
-          </blockquote>
-          <cite><span class="scripture-reference">1 Corinthians 15:3–4</span></cite>
-          <span class="scripture-rule" aria-hidden="true"></span>
+          <span class="scripture-rule" aria-hidden="true"></span><span class="section-label">Read Slowly</span><span class="scripture-quote-mark" aria-hidden="true">“</span>
+          <blockquote>Now, brothers and sisters, I want to remind you of the gospel I preached to you, which you received and on which you have taken your stand. By this gospel you are saved, if you hold firmly to the word I preached to you. Otherwise, you have believed in vain. For what I received I passed on to you as of first importance: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures. After that, he appeared to more than five hundred of the brothers and sisters at the same time, most of whom are still living, though some have fallen asleep.</blockquote>
+          <cite><span class="scripture-reference">1 Corinthians 15:1–6 (NIV)</span></cite><span class="scripture-rule" aria-hidden="true"></span>
         </aside>
 
-        <section class="content-section">
-          <p>
-            Notice Paul's words: <em>of first importance</em>. Many truths matter. Many commands
-            deserve our obedience. But the death and resurrection of Jesus stand at the center.
-            Everything else in the Christian life flows from this finished work.
-          </p>
-          <p>
-            Christ died <em>for our sins</em>. His death was not merely an example of courage or
-            love. It was substitution. Jesus willingly stood in the place of guilty people and
-            bore sin's penalty. At the cross, God did not ignore sin or pretend it did not matter.
-            He judged it fully in His Son.
-          </p>
-          <p>
-            Christ was raised. The resurrection is God's public declaration that Jesus' sacrifice
-            was accepted, death was defeated, and a new creation had begun. The risen Christ does
-            not merely forgive His people and leave them unchanged. He joins them to Himself and
-            gives them His life.
-          </p>
-        </section>
-
-        <section class="reflection-block warm" data-question="q2">
-          <span class="section-label">Check Your Understanding</span>
-          <h2>True or false</h2>
-          <p class="question-prompt">
-            The gospel is primarily a set of instructions showing us how to improve ourselves and
-            earn a right relationship with God.
-          </p>
-          <div class="inline-choices">
-            <label>
-              <input type="radio" name="q2" value="true">
-              <span>True</span>
-            </label>
-            <label>
-              <input type="radio" name="q2" value="false">
-              <span>False</span>
-            </label>
+        <section class="reflection-block" data-question="q2">
+          <span class="section-label">Question 2 · Inductive Multiple Choice</span>
+          <h2>When Paul says he passed on this message “as of first importance,” what does he mean?</h2>
+          <div class="stacked-choices">
+            <label><input type="radio" name="q2" value="a"><span>A. That this message is one of several equally important truths believers should know.</span></label>
+            <label><input type="radio" name="q2" value="b"><span>B. That this message is first in priority, first in rank, and first in power above everything else Paul taught.</span></label>
+            <label><input type="radio" name="q2" value="c"><span>C. That this message is mainly for new believers who have not yet moved on to deeper teaching.</span></label>
+            <label><input type="radio" name="q2" value="d"><span>D. That this message is important primarily for evangelism but less relevant for personal growth.</span></label>
           </div>
           <div class="answer-feedback" id="q2Feedback" hidden></div>
-          <div class="embedded-mentor-response" id="mentorResponseQ2" hidden></div>
         </section>
 
         <section class="content-section">
-          <span class="section-label">From Announcement to Response</span>
-          <h2 class="section-title">Obedience grows from grace, not toward it</h2>
-          <p>
-            The gospel does call for a response. We repent, believe, follow Christ, and learn to
-            obey Him. But our response is never the foundation of our acceptance with God. Jesus
-            is the foundation. His obedience, His sacrifice, and His resurrection are the solid
-            ground beneath the believer's feet.
-          </p>
-          <p>
-            This changes the direction of the Christian life. We do not obey so that God will love
-            us. In Christ, we obey because He has loved us. We do not fight sin to create a new
-            identity. We fight because, through faith in Christ, God has already given us one. We
-            do not work our way into grace. Grace comes to us, and then grace begins its
-            transforming work within us.
-          </p>
-
-          <ul class="foundation-list">
-            <li><strong>The gospel announces Christ's work,</strong> not our achievement.</li>
-            <li><strong>Forgiveness rests on His sacrifice,</strong> not our record.</li>
-            <li><strong>New life flows from His resurrection,</strong> not our willpower.</li>
-            <li><strong>Obedience is the fruit of grace,</strong> not the price of grace.</li>
-            <li><strong>Growth begins by looking to Jesus,</strong> not by staring harder at ourselves.</li>
-          </ul>
+          <p>Notice what Paul calls “of first importance,” first in priority, first in rank, first in power. And notice what this first-importance message actually contains. Not a call to action. Not a principle to follow. Not advice on how to live better. The gospel is an announcement about two specific historical events, the death of Jesus for our sins and his resurrection from the dead, that happened outside Jerusalem two thousand years ago.</p>
+          <p>That is the gospel. Full stop. Not God's love in general. Not forgiveness as a concept. Not your response of repentance or faith. Those are responses to the gospel, essential responses, but they are not the gospel itself. The gospel is news, specific, historical, and very good news, about what Christ accomplished on your behalf.</p>
         </section>
 
         <section class="reflection-block" data-question="q3">
-          <span class="section-label">Complete the Thought</span>
-          <h2>Fill in the blank</h2>
-          <p class="question-prompt">
-            The gospel is good
-            <input class="inline-input" type="text" id="q3" autocomplete="off" aria-label="Fill in the blank">
-            about what Jesus Christ has done.
-          </p>
-          <p class="question-help">One word completes the sentence.</p>
-          <div class="answer-feedback" id="q3Feedback" hidden></div>
-          <div class="embedded-mentor-response" id="mentorResponseQ3" hidden></div>
-        </section>
-
-        <section class="content-section mentor-anchored">
-          <button class="margin-marker" type="button" aria-expanded="false" aria-controls="mentorNoteGrace" data-note-target="mentorNoteGrace" title="Open Mike's note">
-            <span class="margin-leaf" aria-hidden="true">◆</span>
-            <span class="sr-only">Open Mike's note beside this paragraph</span>
-          </button>
-          <aside class="margin-note" id="mentorNoteGrace" hidden>
-            <button class="margin-note-close" type="button" aria-label="Close Mike's note">×</button>
-            <span class="margin-note-label">Mike's Note</span>
-            <p>Many of us instinctively return to self-effort. When that happens, do not hide from Christ. Return to the good news of His finished work.</p>
-          </aside>
-          <span class="section-label">The Pattern We Will Follow</span>
-          <h2 class="section-title">Look to Christ before looking at yourself</h2>
-          <p>
-            Throughout these forty days, we will speak honestly about sin, temptation, weakness,
-            and struggle. But we will not begin with those things. We will begin with Jesus. We
-            will look first at His cross, His empty tomb, His present reign, and the gift of His
-            Spirit. Then, from that place of grace, we will learn how to walk in newness of life.
-          </p>
-          <p>
-            This does not make obedience less important. It gives obedience its proper source.
-            Lasting change does not grow from fear that God may reject us. It grows as the Spirit
-            opens our eyes to the love of God displayed in Christ and teaches us to live from what
-            is already true of us in Him.
-          </p>
-          <p class="emphasis-line">The Christian life is not an attempt to complete Christ's work. It is learning to live because His work is complete.</p>
-        </section>
-
-        <section class="reflection-block" data-question="q4">
-          <span class="section-label">Bring This Home</span>
-          <h2>Which truth from today's study do you most need to remember?</h2>
-          <p class="question-help">Select one. You will have an opportunity to explain below.</p>
-          <div class="stacked-choices">
-            <label>
-              <input type="radio" name="q4" value="news">
-              <span>The gospel is news about Christ's finished work, not advice for improving myself.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="substitution">
-              <span>Jesus stood in my place and bore the judgment my sins deserved.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="resurrection">
-              <span>The risen Christ gives new life, not merely a second chance to try harder.</span>
-            </label>
-            <label>
-              <input type="radio" name="q4" value="obedience">
-              <span>Obedience is the fruit of grace, not the price I pay to receive it.</span>
-            </label>
+          <span class="section-label">Question 3 · Fill in the Blank</span>
+          <h2>According to 1 Corinthians 15:3–4, the gospel Paul received and passed on has two parts. Fill in both:</h2>
+          <div class="question-prompt">
+            <p>Part one: Christ <input class="inline-input" type="text" id="q3a" autocomplete="off" aria-label="Christ did what for our sins"> for our sins. Proof that he really died: he was <input class="inline-input" type="text" id="q3b" autocomplete="off" aria-label="Proof Christ really died">.</p>
+            <p>Part two: Christ <input class="inline-input" type="text" id="q3c" autocomplete="off" aria-label="Christ did what on the third day"> on the third day. Proof that he really rose: he was seen by <input class="inline-input" type="text" id="q3d" autocomplete="off" aria-label="Who saw the risen Christ">.</p>
           </div>
-          <div class="embedded-mentor-response" id="mentorResponseQ4" hidden></div>
+          <div class="answer-feedback" id="q3Feedback" hidden></div>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">The Gospel Isn't Just the Door; It's the Foundation</span>
+          <h2 class="section-title">The power of God for everything that follows</h2>
+          <p>Many believers treat the gospel like the shallow end of the pool, the place you start before moving on to deeper truths about holiness, spiritual warfare, and overcoming sin. But Paul writes to the Romans that he is eager to preach the gospel to them, not new teachings, not advanced doctrine, but the gospel itself. As he says in Romans 1:16: “For I am not ashamed of the gospel, because it is the power of God that brings salvation to everyone who believes: first to the Jew, then to the Gentile.” (NIV)</p>
+          <p>The gospel is not just the power of God for initial salvation. It is the power of God for everything that follows. Paul goes further in Romans 16:25 when he speaks of God who “is able to establish you by my gospel.” (NIV) The word “establish” means to stabilize, to set firm, to strengthen. The gospel does not just secure your future, it stabilizes you today. Believing it again and again makes you strong and steady when everything around you shakes.</p>
+          <p>This is why the gospel must remain central, not peripheral. You do not graduate from it. You do not move beyond it to real discipleship. Instead, as the prophet Isaiah declared about the coming Messiah: “He will be the sure foundation for your times, a rich store of salvation and wisdom and knowledge” (Isaiah 33:6, NIV). Jesus Christ, his death and resurrection, is the foundation. And you overcome sin not by moving past this foundation but by going deeper into it, that is, by learning how to apply it to every area of life.</p>
+        </section>
+
+        <section class="reflection-block warm" data-question="q4">
+          <span class="section-label">Question 4 · Multiple Choice</span>
+          <h2>Which of the following best describes how Paul treats the gospel in Romans 1:16 and Romans 16:25?</h2>
+          <div class="stacked-choices">
+            <label><input type="radio" name="q4" value="a"><span>A. As a starting point for new believers that mature Christians eventually move beyond.</span></label>
+            <label><input type="radio" name="q4" value="b"><span>B. As one important truth among many that believers should hold in balance.</span></label>
+            <label><input type="radio" name="q4" value="c"><span>C. As the ongoing power of God that stabilizes, strengthens, and establishes believers.</span></label>
+            <label><input type="radio" name="q4" value="d"><span>D. As a message primarily useful for evangelism rather than personal transformation.</span></label>
+          </div>
+          <div class="answer-feedback" id="q4Feedback" hidden></div>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">Going Deeper, Not Moving On</span>
+          <h2 class="section-title">The gold is found by going deeper</h2>
+          <p>A small company in the early days of gold mining in South Africa sank shaft after shaft in different locations, finding only small amounts of gold in each one. Ultimately, the prospectors discovered that all they needed to do was go deeper in the first shaft, for as they did, they found gold in abundance. Roy Hession writes that he found this to be true in the spiritual life as well. “I testify that although I have tried all sorts of different shafts, hoping for greater results in my life, Christ has become the end of all my searching. Revival for me has meant coming back to the place where I first began, and I intend to stay there. Tell me not of any other way. I need to go deeper at His cross, much deeper.”</p>
+          <p>How many believers have done the same thing? We try different methods, new strategies, better accountability systems, stricter rules, sinking shaft after shaft looking for freedom. But the gold we are searching for is found by going deeper into the gospel we already have. And going deeper does not mean believing more abstractly or holding the gospel as a distant theological fact. It means learning to apply it, taking the specific truth that Christ died for your sins and rose from the dead and bringing it directly into contact with the patterns, the struggles, the moments of temptation and failure that make up your actual life. That is what the mentors at the Setting Captives Free Academy are here to help you do, not to give you a new method, but to help you apply the one message that has the power to change you from the inside.</p>
+          <p class="emphasis-line">Christ died for your sins. Christ rose from the dead. These two truths, when understood clearly and applied directly, contain all the power you need to walk in freedom.</p>
+          <p>This is exactly why Jesus said in Matthew 24:14: “And this gospel of the kingdom will be preached in the whole world as a testimony to all nations, and then the end will come.” (NIV) Before history ends, God will blanket the earth one final time with this specific message. Not because he is running out of things to say, but because this message, and only this message, has the power to do what needs to be done in human hearts.</p>
+        </section>
+
+        <section class="content-section">
+          <span class="section-label">The Clarity We Need for the Freedom We Want</span>
+          <h2 class="section-title">Everything that follows depends on it</h2>
+          <p>If you want to overcome patterns that have held you captive, you must begin here. Not with more effort. Not with better techniques. But with a clear, sharp, unshakable grasp of the gospel itself. Christ died, bearing your sin, absorbing the judgment you deserved, paying the debt you could never pay. Christ rose, proving the payment was accepted, death was defeated, and new life is now available.</p>
+          <p>These forty days will take you deeper into this gospel, showing you how to apply it to your identity, your sin, your inner conflict, and your hope. But it all begins with getting this clear: the gospel is not everything Jesus said and did. It is the specific announcement that he died for your sins and rose from the dead.</p>
+          <p class="emphasis-line">Get this sharp. Get this clear. Because everything that follows depends on it.</p>
         </section>
 
         <section class="reflection-block spacious" data-question="q5">
-          <span class="section-label">Share With Your Mentor</span>
-          <h2>Where are you most tempted to turn the Christian life into good advice rather than good news?</h2>
-          <p class="question-help">
-            You might think about a recurring sin, a strained relationship, prayer, Bible reading,
-            or the way you imagine God sees you after failure. Write honestly so your mentor can
-            walk beside you.
-          </p>
-          <textarea id="q5" rows="8" placeholder="Begin writing here..."></textarea>
-
-          <div class="response-options">
-            <button class="record-button" type="button" id="recordButton">
-              <span class="record-icon"></span>
-              Leave an audio response
-            </button>
-            <span class="response-note">You may use writing, audio, or both.</span>
-          </div>
-          <div class="embedded-mentor-response" id="mentorResponseQ5" hidden></div>
-        </section>
-
-        <aside class="video-card">
-          <div class="video-preview">
-            <button type="button" aria-label="Play Day 1 video">▶</button>
-          </div>
-          <div class="video-copy">
-            <span class="section-label">Day 1 Video</span>
-            <h2>Good News Before Good Works</h2>
-            <p>
-              Mike explains why the order matters: Christ's finished work comes first, and the
-              believer's transformed life follows.
-            </p>
-            <span class="media-duration">4:12</span>
-          </div>
-        </aside>
-
-        <section class="welcome-section">
-          <span class="section-label">Carry This With You</span>
-          <h2>Begin every battle with the gospel.</h2>
-          <p>
-            When you become aware of your weakness today, resist the instinct to begin with a new
-            promise to do better. Begin instead by remembering Jesus Christ: crucified for your
-            sins, raised from the dead, and present with you by His Spirit.
-          </p>
-          <p>
-            Then take your next step of obedience, not as someone trying to earn grace, but as
-            someone who has received it.
-          </p>
+          <span class="section-label">Question 5 · Open-Ended</span>
+          <h2>In your own words, write out the gospel in two sentences based on what you have read in 1 Corinthians 15:3–4. Then add one sentence about why getting this clear matters for your own life or for someone you are hoping to help.</h2>
+          <textarea id="q5" rows="10" placeholder="Begin writing here..."></textarea>
+          <p class="question-help">Your mentor will read this carefully. This is the foundation everything else will be built on.</p>
         </section>
 
         <section class="what-happens-next">
@@ -357,57 +260,139 @@
           </div>
         </section>
 
-        <section class="mentor-review-complete" id="mentorReviewComplete" hidden>
-          <span class="section-label">You Have Walked Through Mike’s Response</span>
-          <h2>Continue your journey.</h2>
-          <p>You have returned to your study, read Mike’s responses, and seen his notes beside your words. Your next study will open when you continue.</p>
-          <button class="primary-button" type="button" id="completeMentorReview">Continue Your Journey</button>
-        </section>
-
         <section class="completion-card" id="completionCard">
-          <div>
-            <span class="section-label">Day 1 Complete</span>
-            <h2>Review your responses, then complete today's study.</h2>
-            <p>
-              Your work is saved automatically on this device. Once submitted, your mentor will be
-              able to read your responses.
-            </p>
-          </div>
-          <div class="completion-meter">
-            <div class="meter-ring" id="meterRing">
-              <span id="completionPercent">0%</span>
-            </div>
-            <small>Responses complete</small>
-          </div>
+          <div><span class="section-label">Day 1 Complete</span><h2>Review your responses, then complete today's study.</h2><p>Your work is saved automatically on this device. Once submitted, your mentor will be able to read your responses.</p></div>
+          <div class="completion-meter"><div class="meter-ring" id="meterRing"><span id="completionPercent">0%</span></div><small>Responses complete</small></div>
         </section>
-
-        <div class="lesson-actions">
-          <button class="secondary-button" type="button" id="continueLaterBottom">Continue Later</button>
-          <button class="primary-button" type="button" id="submitLesson">Complete Day 1</button>
-        </div>
+        <div class="lesson-actions"><button class="secondary-button" type="button" id="continueLaterBottom">Continue Later</button><button class="primary-button" type="button" id="submitLesson">Complete Day 1</button></div>
         <p class="submission-note">You can review and change your responses until you submit.</p>
       </article>
     </main>
 
-    <footer>
-      <p>Setting Captives Free Academy</p>
-      <span>Learning to live in the power of the gospel every day.</span>
-    </footer>
+    <footer><p>Setting Captives Free Academy</p><span>Learning to live in the power of the gospel every day.</span></footer>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-mark">✓</div>
-      <span class="section-label">Day 1 Submitted</span>
+      <div class="modal-mark">✓</div><span class="section-label">Day 1 Submitted</span>
       <h2 id="modalTitle">Today's study is complete.</h2>
-      <p>Your responses have been saved and shared with your mentor.</p>
-      <div class="modal-actions">
-        <button class="primary-button" type="button" id="continueToJourney">Continue</button>
-      </div>
+      <p>Your responses have been saved and shared with your mentor. We’ll send you an email when your mentor replies inside your course.</p>
+      <div class="modal-actions"><button class="secondary-button" type="button" id="closeModal">Return to Day 1</button><button class="primary-button" type="button" id="returnToDashboard">Return to dashboard</button></div>
     </section>
   </div>
 
-  <script src="js/day1.js"></script>
-  <script src="js/reset-prototype.js"></script>
+  <script>
+    const STORAGE_KEY = 'project-emmaus-day-1-v1';
+    const SUBMISSION_KEY = 'project-emmaus-day-1-submission-v1';
+    const saveState = document.getElementById('saveState');
+    const readingProgressFill = document.getElementById('readingProgressFill');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const completionPercent = document.getElementById('completionPercent');
+    const meterRing = document.getElementById('meterRing');
+    const controls = [...document.querySelectorAll('input[type="radio"], input[type="text"], textarea')];
+
+    function readState() {
+      return {
+        q1: document.querySelector('input[name="q1"]:checked')?.value || '',
+        q2: document.querySelector('input[name="q2"]:checked')?.value || '',
+        q3a: document.getElementById('q3a').value,
+        q3b: document.getElementById('q3b').value,
+        q3c: document.getElementById('q3c').value,
+        q3d: document.getElementById('q3d').value,
+        q4: document.querySelector('input[name="q4"]:checked')?.value || '',
+        q5: document.getElementById('q5').value
+      };
+    }
+    function writeState(data) {
+      if (!data) return;
+      ['q1','q2','q4'].forEach(name => {
+        const value = data[name];
+        if (!value) return;
+        const el = document.querySelector(`input[name="${name}"][value="${value}"]`);
+        if (el) el.checked = true;
+      });
+      ['q3a','q3b','q3c','q3d','q5'].forEach(id => document.getElementById(id).value = data[id] || '');
+      updateFeedback(); updateCompletion();
+    }
+    function setFeedback(id, message, correct) {
+      const box = document.getElementById(id);
+      if (!message) { box.hidden = true; return; }
+      box.hidden = false;
+      box.classList.toggle('is-correct', !!correct);
+      box.classList.toggle('needs-review', !correct);
+      box.textContent = message;
+    }
+    function normalize(value) { return value.trim().toLowerCase().replace(/[.,]/g,''); }
+    function updateFeedback() {
+      const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+      const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+      const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+      setFeedback('q1Feedback', q1 ? (q1 === 'c' ? 'Correct. The gospel is first in priority, rank, and power.' : 'Look again at what “first importance” means in the lesson.') : '', q1 === 'c');
+      setFeedback('q2Feedback', q2 ? (q2 === 'b' ? 'Correct. Paul places this message above everything else he taught.' : 'Read Paul’s phrase “as of first importance” once more.') : '', q2 === 'b');
+      setFeedback('q4Feedback', q4 ? (q4 === 'c' ? 'Correct. The gospel continues to stabilize, strengthen, and establish believers.' : 'Look again at Romans 1:16 and Romans 16:25.') : '', q4 === 'c');
+      const vals = ['q3a','q3b','q3c','q3d'].map(id => normalize(document.getElementById(id).value));
+      if (vals.some(Boolean)) {
+        const correct = ['died','buried','raised'].every((v,i) => vals[i] === v) && (vals[3].includes('five hundred') || vals[3] === '500' || vals[3].includes('more than 500'));
+        setFeedback('q3Feedback', correct ? 'Correct. Christ died and was buried; Christ was raised and seen by more than five hundred people.' : 'Compare each blank carefully with 1 Corinthians 15:3–6.', correct);
+      } else setFeedback('q3Feedback','',false);
+    }
+    function updateCompletion() {
+      const s = readState();
+      const complete = [s.q1, s.q2, s.q3a && s.q3b && s.q3c && s.q3d, s.q4, s.q5.trim()].filter(Boolean).length;
+      const pct = Math.round((complete / 5) * 100);
+      completionPercent.textContent = pct + '%';
+      meterRing.style.setProperty('--progress', pct + '%');
+    }
+    let saveTimer;
+    function save() {
+      saveState.classList.add('saving');
+      saveState.innerHTML = '<span class="save-dot"></span>Saving...';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(readState()));
+        saveState.classList.remove('saving');
+        saveState.innerHTML = '<span class="save-dot"></span>All changes saved';
+        updateFeedback(); updateCompletion();
+      }, 350);
+    }
+    controls.forEach(el => { el.addEventListener('input', save); el.addEventListener('change', save); });
+    document.getElementById('submitLesson').addEventListener('click', () => {
+      const state = readState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ lesson:'day1', submittedAt:new Date().toISOString(), responses:state }));
+      localStorage.setItem('project-emmaus-current-completion','day1-submitted');
+      modalBackdrop.hidden = false;
+    });
+    document.getElementById('closeModal').addEventListener('click', () => modalBackdrop.hidden = true);
+    document.getElementById('returnToDashboard').addEventListener('click', () => location.href = 'index.html');
+    ['continueLaterTop','continueLaterBottom'].forEach(id => document.getElementById(id).addEventListener('click', () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(readState())); location.href='index.html'; }));
+    document.getElementById('resetLesson').addEventListener('click', () => {
+      if (!confirm('Reset all answers for Day 1?')) return;
+      localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(SUBMISSION_KEY);
+      controls.forEach(el => { if (el.type === 'radio') el.checked = false; else el.value = ''; });
+      updateFeedback(); updateCompletion();
+    });
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      readingProgressFill.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+    }, {passive:true});
+
+    const audio = document.getElementById('lessonAudio');
+    const audioButton = document.getElementById('audioButton');
+    const audioProgress = document.getElementById('audioProgress');
+    const audioTime = document.getElementById('audioTime');
+    function fmt(seconds) { if (!isFinite(seconds)) return '0:00'; const m=Math.floor(seconds/60), s=Math.floor(seconds%60); return `${m}:${String(s).padStart(2,'0')}`; }
+    function updateAudio() {
+      const duration = audio.duration || 0;
+      audioProgress.value = duration ? (audio.currentTime / duration) * 100 : 0;
+      audioTime.textContent = `${fmt(audio.currentTime)} / ${fmt(duration)}`;
+      audioButton.textContent = audio.paused ? 'Play' : 'Pause';
+    }
+    audioButton.addEventListener('click', async () => { if (audio.paused) { try { await audio.play(); } catch(e) {} } else audio.pause(); updateAudio(); });
+    audio.addEventListener('loadedmetadata', updateAudio); audio.addEventListener('timeupdate', updateAudio); audio.addEventListener('play', updateAudio); audio.addEventListener('pause', updateAudio); audio.addEventListener('ended', updateAudio);
+    audioProgress.addEventListener('input', () => { if (audio.duration) audio.currentTime = (Number(audioProgress.value)/100) * audio.duration; });
+
+    try { writeState(JSON.parse(localStorage.getItem(STORAGE_KEY))); } catch(e) { updateCompletion(); }
+  </script>
 </body>
 </html>
