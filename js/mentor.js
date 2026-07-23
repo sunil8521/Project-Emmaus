@@ -48,15 +48,15 @@ function displayDay1Submission() {
   const summary = document.getElementById('aiSummary');
   if (!summary) return;
   if (!submission) {
-    summary.value = "Complete Day 1 as the student, and Sarah's actual submitted responses will be summarized here.";
+    summary.value = "Complete Day 1 as the student, and Jody's actual submitted responses will be summarized here.";
     return;
   }
 
   summary.value = [
-    `Sarah says her mind first goes to: ${answers.q1}.`,
+    `Jody says her mind first goes to: ${answers.q1}.`,
     `She answered the gospel-understanding question: ${answers.q2}, and completed the statement with “${answers.q3}.”`,
     `The truth she most needs to remember is: ${answers.q4}`,
-    `In her personal reflection, Sarah wrote: ${answers.q5}`
+    `In her personal reflection, Jody wrote: ${answers.q5}`
   ].join(' ');
 }
 
@@ -190,10 +190,10 @@ function draft(type) {
   const q4 = day1ChoiceLabels.q4[submission.q4] || 'the truth you selected';
   const q5 = submission.q5?.trim() || 'what you shared in your personal reflection';
   const drafts = {
-    margin: "Sarah, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the grace He supplies.",
-    1: `Sarah, thank you for your honest opening response. You said your mind first goes to “${q1}.” Day 1 invites us to begin with the announcement of what Christ has done before considering our response. First Corinthians 15:3–4 places His death and resurrection at the center. My prayer is that this order will increasingly shape how you understand growth.`,
-    2: `Sarah, the truth you selected was: “${q4}” This is an important truth to carry forward. Grace does not make obedience unnecessary; it gives obedience its source. We do not work toward acceptance with God. In Christ, we learn to obey from the acceptance He has already secured.`,
-    3: `Sarah, thank you for sharing this personally: “${q5}” I hear the specific place where good advice can begin to eclipse the good news for you. We will not ignore the need for action, but we will keep beginning with Jesus: His cross, His resurrection, and the gift of His Spirit. From there, we can consider together what faithful obedience looks like.`
+    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the grace He supplies.",
+    1: `Jody, thank you for your honest opening response. You said your mind first goes to “${q1}.” Day 1 invites us to begin with the announcement of what Christ has done before considering our response. First Corinthians 15:3–4 places His death and resurrection at the center. My prayer is that this order will increasingly shape how you understand growth.`,
+    2: `Jody, the truth you selected was: “${q4}” This is an important truth to carry forward. Grace does not make obedience unnecessary; it gives obedience its source. We do not work toward acceptance with God. In Christ, we learn to obey from the acceptance He has already secured.`,
+    3: `Jody, thank you for sharing this personally: “${q5}” I hear the specific place where good advice can begin to eclipse the good news for you. We will not ignore the need for action, but we will keep beginning with Jesus: His cross, His resurrection, and the gift of His Spirit. From there, we can consider together what faithful obedience looks like.`
   };
   const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
   target.value = type === 'margin' ? drafts[type] : applyDiscernmentGuidance(drafts[type]);
@@ -368,7 +368,7 @@ function publishPastoralNote() {
     pendingSelection.end > item.start
   );
   if (overlapsExisting) {
-    alert('That selection overlaps an existing pastoral interaction. Please choose a different portion of Sarah’s words.');
+    alert('That selection overlaps an existing pastoral interaction. Please choose a different portion of Jody’s words.');
     return;
   }
 
