@@ -189,8 +189,46 @@ const EMMAUS_LESSONS = [
     id: 'day4',
     order: 4,
     label: 'Day 4',
-    title: 'Day 4 lesson content is not yet written',
-    href: 'day4-unlocked.html',
+    title: 'Peace with God: The War Is Over',
+    href: 'day4.html',
+    questions: [
+      {
+        id: 'q1', kind: 'choice',
+        prompt: 'According to Romans 5:1, when does a believer have peace with God?',
+        choices: {
+          a: 'Immediately upon being justified through faith in Christ',
+          b: 'After demonstrating consistent obedience over time',
+          c: 'Once they have confessed every known sin',
+          d: 'When they feel spiritually close enough to God to be certain of it'
+        }
+      },
+      { id: 'q2', kind: 'boolean', prompt: 'Peace with God is something believers gradually earn as they mature in obedience and consistency.' },
+      { id: 'q3', kind: 'fill-blank', prompt: 'Romans 5:2 says that through Christ we have gained ____ by faith into this grace in which we now stand.' },
+      {
+        id: 'q4', kind: 'choice',
+        prompt: 'According to Romans 5:3\u20135, why can believers glory in their sufferings?',
+        choices: {
+          a: 'Because suffering proves they are spiritually strong enough to handle difficulty',
+          b: 'Because God promises to remove all suffering once faith is mature enough',
+          c: 'Because enduring suffering earns greater standing before God',
+          d: 'Because suffering, when met with peace with God, produces perseverance, character, and hope'
+        }
+      },
+      { id: 'q5', kind: 'text', prompt: 'When anxiety, guilt, or fear whisper that you\u2019re far from God, how does remembering your peace with Him, secured by Christ and active right now, change how you respond?' }
+    ],
+    respondTo: ['q1', 'q4', 'q5'],
+    respondLabels: [
+      'when your peace with God begins',
+      'how you understand suffering and peace',
+      'your personal reflection'
+    ]
+  },
+  {
+    id: 'day5',
+    order: 5,
+    label: 'Day 5',
+    title: 'Day 5 lesson content is not yet written',
+    href: 'day5-unlocked.html',
     isStub: true,
     questions: [],
     respondTo: []

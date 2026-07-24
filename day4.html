@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Project Emmaus | Day 4</title>
+<link href="css/platform.css" rel="stylesheet"/>
+<script src="js/course-data.js?v=20260725-1"></script>
+<style>
+.study-audio{margin:0 auto 3.5rem;padding:1.35rem 1.5rem;max-width:760px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:rgba(255,252,244,.82)}.study-audio-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#173653;color:white}.study-audio-copy h2{margin:0}.audio-button{border:0;border-radius:999px;padding:.78rem 1.1rem;background:#173653;color:white;font-weight:700}.audio-progress-row{grid-column:2/4;display:flex;gap:.75rem}.audio-progress{flex:1}.audio-optional{grid-column:2/4;font-style:italic;color:#7a7367}.lesson-status-notice{margin:-1.5rem auto 3.5rem;padding:1.15rem 1.35rem;max-width:760px;display:flex;gap:.85rem;border:1px solid rgba(23,54,83,.18);border-radius:12px;background:#eff5f8}.lesson-status-notice[hidden]{display:none}.lesson-status-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#173653;color:#fff}body.is-submitted input,body.is-submitted textarea{pointer-events:none}body.is-submitted #continueLaterTop,body.is-submitted #continueLaterBottom,body.is-submitted #submitLesson,body.is-submitted .submission-note,body.is-submitted .completion-card{display:none}.submitted-dashboard-button{display:none}body.is-submitted .submitted-dashboard-button{display:inline-flex}@media(max-width:680px){.study-audio{grid-template-columns:auto 1fr}.audio-button,.audio-progress-row,.audio-optional{grid-column:1/3}}
+.study-audio-copy p{margin:.25rem 0 0;color:#68737c;font-size:.95rem;line-height:1.5}.audio-button:hover{filter:brightness(1.08)}.audio-progress-row{align-items:center}.audio-time{min-width:84px;color:#68737c;font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums}.lesson-status-copy strong{display:block;margin-bottom:.2rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.05rem}.lesson-status-copy p{margin:0;color:#5f6d78;font-size:.93rem;line-height:1.55}.editorial-note{margin:0 auto 3.25rem;padding:1.25rem 1.5rem;max-width:760px;border:1px solid rgba(184,145,66,.35);border-radius:12px;background:rgba(255,252,244,.76);text-align:center}.editorial-note .section-label{display:block;margin-bottom:.45rem}.editorial-note p{margin:0;color:#5f625f;font-size:.98rem;line-height:1.65;font-style:italic}
+
+/* Canonical supporting Scripture component */
+.supporting-scripture{position:relative;margin:2rem auto 2.25rem;padding:1.65rem 2rem 1.45rem;max-width:680px;background:rgba(255,252,244,.82);border:1px solid rgba(169,130,53,.24);border-left:3px solid rgba(169,130,53,.52);border-radius:8px}
+.supporting-scripture::before{content:"“";position:absolute;top:.52rem;left:1.05rem;color:rgba(169,130,53,.42);font-family:Georgia,'Times New Roman',serif;font-size:3.6rem;line-height:1}
+.supporting-scripture blockquote{margin:0 0 .8rem;padding-left:1.6rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.28rem;font-style:italic;line-height:1.62}
+.supporting-scripture cite{display:block;padding-left:1.6rem;color:#5f6d78;font-family:Georgia,'Times New Roman',serif;font-size:.94rem;font-style:normal;letter-spacing:0}
+.scripture-card cite,.scripture-card .scripture-reference,.supporting-scripture .scripture-reference{color:#5f6d78;font-weight:400;text-transform:none;letter-spacing:0}
+@media(max-width:680px){.supporting-scripture{padding:1.45rem 1.35rem 1.3rem}.supporting-scripture blockquote,.supporting-scripture cite{padding-left:1.2rem}}
+
+/* Returned mentor response */
+.mentor-return-intro,.mentor-return-complete{margin:0 auto 3rem;padding:1.5rem 1.65rem;max-width:760px;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:#fffaf0}
+.mentor-return-intro h2,.mentor-return-complete h2{margin:.25rem 0 .5rem;color:#173653;font-family:Georgia,'Times New Roman',serif}
+.mentor-return-intro p,.mentor-return-complete p{margin:0;color:#5f6d78;line-height:1.65}
+.mentor-return-complete{text-align:center}.mentor-return-complete .primary-button{margin-top:1rem}
+body.mentor-review-mode .what-happens-next,body.mentor-review-mode .lesson-actions,body.mentor-review-mode .submission-note,body.mentor-review-mode .completion-card{display:none}
+
+.inline-mentor-response{margin:1.5rem 0 3rem;padding:1.5rem 1.65rem;border:1px solid rgba(23,54,83,.14);border-radius:14px;background:#f8fafb}
+.inline-mentor-response[hidden]{display:none}.inline-mentor-response .section-label{display:block;margin-bottom:.45rem}.inline-mentor-response h3{margin:.15rem 0 .65rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.45rem}.inline-mentor-response .mentor-inline-copy{margin:0;padding:1.2rem 1.35rem;border-left:3px solid rgba(169,130,53,.55);background:#fffdf8;color:#314555;font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.75}
+.inline-margin-note{margin-top:.75rem}.inline-margin-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border:1px solid rgba(169,130,53,.32);border-radius:10px;background:#fffaf0;color:#173653;font-weight:700;cursor:pointer;text-align:left}.inline-margin-toggle:hover,.inline-margin-toggle:focus-visible{background:#fff6e3}.inline-margin-toggle .note-caret{transition:transform .18s ease}.inline-margin-note.is-open .note-caret{transform:rotate(180deg)}.inline-margin-panel{margin-top:.65rem;padding:1.1rem 1.2rem;border:1px solid rgba(169,130,53,.28);border-radius:10px;background:#fffdf8}.inline-margin-panel blockquote{margin:0 0 .65rem;color:#66727c;font-style:italic}.inline-margin-panel p{margin:0;color:#314555;line-height:1.7}
+.student-reply-box{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(169,130,53,.22)}.student-reply-box label{display:block;margin-bottom:.5rem;font-weight:700;color:#173653;font-size:.92rem}.student-reply-input{width:100%;box-sizing:border-box;padding:.75rem .9rem;border:1px solid rgba(23,54,83,.18);border-radius:8px;font-family:inherit;font-size:.95rem;color:#314555;resize:vertical}.student-reply-save{margin-top:.5rem;color:#173653;font-weight:700}.student-reply-saved{margin-left:.6rem;color:#1d6b3c;font-size:.85rem;font-weight:700}
+
+/* Living Margin: full-width, expand-in-place */
+.lesson-living-margin{margin:1rem 0 0}
+.lesson-living-margin[hidden]{display:none}
+.lesson-living-margin .inline-margin-note{margin:0 0 .75rem}
+.lesson-living-margin .inline-margin-note:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">SCF</span><span class="brand-copy"><strong>Setting Captives Free Academy</strong><small>Project Emmaus</small></span></a>
+<div class="topbar-actions"><span class="save-state" id="saveState"><span class="save-dot"></span>All changes saved</span><button class="quiet-button" id="resetLesson" type="button">Reset Lesson</button><button class="quiet-button" id="continueLaterTop" type="button">Continue Later</button></div>
+</header>
+<div class="reading-progress"><div class="reading-progress-fill" id="readingProgressFill"></div></div>
+<main>
+<section class="lesson-hero">
+<div class="lesson-kicker">40-Day Journey Into Gospel Growth and Freedom</div>
+<p class="lesson-number">Day 4</p>
+<h1>Peace with God<br>The War Is Over</h1>
+<p class="lesson-deck">The war between you and God is over, and that changes every conflict that remains</p>
+<div class="course-progress"><div class="course-progress-line"><span style="width:10%"></span></div><div class="course-progress-labels"><span>Day 4 of 40</span><span>36 days ahead</span></div></div>
+</section>
+<article class="book-page" id="lessonContent">
+<section class="study-audio">
+<div class="study-audio-icon">▶</div>
+<div class="study-audio-copy"><span class="section-label">Optional Audio</span><h2>Study Along with Mike &amp; Jody</h2><p>Listen as we discuss today's lesson together.</p></div>
+<button class="audio-button" id="audioButton" type="button">Play</button>
+<div class="audio-progress-row"><input aria-label="Audio progress" class="audio-progress" id="audioProgress" max="100" min="0" type="range" value="0"/><span class="audio-time" id="audioTime">0:00 / 0:00</span></div>
+<p class="audio-optional">Listening is optional, but many students find these conversations helpful as they learn to apply the gospel to everyday life.</p>
+<audio id="lessonAudio" preload="metadata" src="Podcast Day 4.mp3"></audio>
+</section>
+<section class="lesson-status-notice" hidden="" id="lessonStatusNotice"><span class="lesson-status-mark">✓</span><div class="lesson-status-copy"><strong>Your Day 4 study has been submitted.</strong><p>Your responses are now read-only while your mentor prayerfully reviews them.</p></div></section>
+<section class="mentor-return-intro" hidden="" id="mentorReturnIntro"><span class="section-label">Your Mentor Has Replied</span><h2>Walk back through Day 4 with your mentor.</h2><p>Your responses remain read-only. Mike’s written encouragement and Living Margin notes are gathered below so you can receive them carefully before Day 5 unlocks.</p></section>
+<aside class="editorial-note"><span class="section-label">Before We Begin</span><p>This is Day 4 of 10 in the introduction section, where we are building the gospel foundation for everything that follows.</p></aside>
+<section class="opening-note">
+<p class="drop-cap">The notice arrives in the mail. After months of bitter dispute with a neighbor, after legal threats and sleepless nights, after the constant tension every time you pull into your driveway, the conflict is over. The settlement is signed. The case is closed. The hostility can end.</p>
+<p>You feel it immediately. Your shoulders relax. Your breathing slows. The knot in your stomach loosens. Peace isn't just the absence of conflict, it's the presence of resolution. It's knowing the war is over and the terms are settled, not temporarily but permanently.</p>
+<p>But imagine if you kept living as though the dispute were still active. Imagine if you kept checking your mailbox for new legal threats, kept avoiding your neighbor, kept bracing for the next confrontation. The peace would be real, but you wouldn't experience it.</p>
+<p>Yesterday we saw in Romans 3:21–26 that God has declared you righteous through faith in Jesus Christ, not conditionally, but finally. His verdict is complete. The case is closed. Today in Romans 5:1–5, Paul shows us what this justification produces: peace with God. Not peace with God if you maintain certain standards. Peace with God right now, at this very moment, because of what Christ has already accomplished.</p>
+</section>
+<div aria-hidden="true" class="ornament"><span></span></div>
+<aside class="scripture-card">
+<span aria-hidden="true" class="scripture-rule"></span><span class="section-label">Read Slowly</span><span aria-hidden="true" class="scripture-quote-mark">“</span>
+<blockquote>Therefore, since we have been justified through faith, we have peace with God through our Lord Jesus Christ, through whom we have gained access by faith into this grace in which we now stand. And we boast in the hope of the glory of God. Not only so, but we also glory in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope. And hope does not put us to shame, because God's love has been poured out into our hearts through the Holy Spirit, who has been given to us.</blockquote>
+<cite><span class="scripture-reference">Romans 5:1–5 (NIV)</span></cite><span aria-hidden="true" class="scripture-rule"></span>
+</aside>
+
+<section class="reflection-block" data-question="q1"><span class="section-label">Question 1 · Multiple Choice</span><h2>According to Romans 5:1, when does a believer have peace with God?</h2><div class="stacked-choices"><label><input name="q1" type="radio" value="a"/><span>A. Immediately upon being justified through faith in Christ</span></label><label><input name="q1" type="radio" value="b"/><span>B. After demonstrating consistent obedience over time</span></label><label><input name="q1" type="radio" value="c"/><span>C. Once they have confessed every known sin</span></label><label><input name="q1" type="radio" value="d"/><span>D. When they feel spiritually close enough to God to be certain of it</span></label></div><div class="answer-feedback" hidden="" id="q1Feedback"></div></section>
+<aside class="lesson-living-margin" data-passage-id="day4-q1" hidden="" id="livingMarginQ1"></aside>
+<section class="inline-mentor-response" data-response-key="response1" hidden="" id="mentorInlineResponse1"></section>
+
+<div aria-hidden="true" class="ornament"><span></span></div>
+<section class="content-section">
+<span class="section-label">Peace with God Is the Immediate Result of Justification</span>
+<p>Paul doesn't leave any gap between justification and peace. He connects them with one of the most important words in Scripture. Romans 5:1 declares,</p>
+<aside class="supporting-scripture"><blockquote>Therefore, since we have been justified through faith, we have peace with God through our Lord Jesus Christ.</blockquote><cite>Romans 5:1 (NIV)</cite></aside>
+<p>Peace isn't something you work toward after justification. Peace is what you possess the moment you believe and are justified. When God declares you righteous, He simultaneously declares the war over. You are no longer His enemy. You are no longer under His wrath. The hostility between you and your Creator has ended completely.</p>
+<p>Think of two nations at war for decades. The battles have been brutal. The casualties immense. Then one side sends their own son as a peace offering, not to negotiate terms, but to absorb all the punishment the other side deserves. The son dies in place of the guilty nation. A treaty is signed in his blood. The moment that treaty is ratified, the war is over. Not headed toward being over. Not conditionally over. Over.</p>
+<p>This is what happened at the cross. As Paul writes in Colossians 1:19–20,</p>
+<aside class="supporting-scripture"><blockquote>God was pleased to have all his fullness dwell in him, and through him to reconcile to himself all things, whether things on earth or things in heaven, by making peace through his blood, shed on the cross.</blockquote><cite>Colossians 1:19–20 (NIV)</cite></aside>
+<p>The peace treaty was signed in Christ's blood. When you believed, you entered into that peace. You moved from enemy to friend, from condemned to accepted, from war to peace.</p>
+<p>Isaiah prophesied this moment centuries before Christ arrived. He wrote,</p>
+<aside class="supporting-scripture"><blockquote>The punishment that brought us peace was on him, and by his wounds we are healed.</blockquote><cite>Isaiah 53:5 (NIV)</cite></aside>
+<p>Jesus didn't die to start negotiations. He died to end the war. His death and resurrection secured peace, full, final, permanent peace between you and God.</p>
+</section>
+
+<section class="reflection-block" data-question="q2"><span class="section-label">Question 2 · True or False</span><h2>Peace with God is something believers gradually earn as they mature in obedience and consistency.</h2><div class="stacked-choices"><label><input name="q2" type="radio" value="true"/><span>True</span></label><label><input name="q2" type="radio" value="false"/><span>False</span></label></div><div class="answer-feedback" hidden="" id="q2Feedback"></div></section>
+<aside class="lesson-living-margin" data-passage-id="day4-q2" hidden="" id="livingMarginQ2"></aside>
+
+<div aria-hidden="true" class="ornament"><span></span></div>
+<section class="content-section">
+<span class="section-label">Peace Gives Us Access to Grace Where We Now Stand</span>
+<p>Paul immediately shows us what this peace produces. Romans 5:2 tells us,</p>
+<aside class="supporting-scripture"><blockquote>Through him we have gained access by faith into this grace in which we now stand. And we boast in the hope of the glory of God.</blockquote><cite>Romans 5:2 (NIV)</cite></aside>
+<p>Notice the present tense: "we now stand." You're not trying to get into grace. You're not hoping to qualify for grace. You're not on the outside looking in. You stand in grace right now. The door is open. You have access. You belong here.</p>
+<p>Picture a child learning to ride a bicycle. His father runs alongside him, hand on the seat, keeping him steady. The child wobbles, overcorrects, nearly falls, but the father's hand never leaves the seat. The child isn't trying to earn his father's presence; he's learning to ride because his father is already there. That's what it means to stand in grace. God's hand is on you. His favor surrounds you. Not because you're performing well, but because Christ has reconciled you to Him.</p>
+<p>This is why peace with God changes everything about how we face the ongoing battles of life, the conflict with sin, the struggle of the flesh, the daily pull of temptation. When you know you're standing in grace, not standing in judgment, not standing on probation, you can run to God in your weakness instead of hiding from Him in your shame. As Ephesians 3:12 says,</p>
+<aside class="supporting-scripture"><blockquote>In him and through faith in him we may approach God with freedom and confidence.</blockquote><cite>Ephesians 3:12 (NIV)</cite></aside>
+</section>
+
+<section class="reflection-block" data-question="q3"><span class="section-label">Question 3 · Fill in the Blank</span><h2>Romans 5:2 says that through Christ we have gained <input aria-label="Fill in the blank" autocomplete="off" class="inline-input" id="q3" type="text"/> by faith into this grace in which we now stand, meaning the door to God's presence is permanently open to us.</h2><div class="answer-feedback" hidden="" id="q3Feedback"></div></section>
+<aside class="lesson-living-margin" data-passage-id="day4-q3" hidden="" id="livingMarginQ3"></aside>
+
+<div aria-hidden="true" class="ornament"><span></span></div>
+<section class="content-section">
+<span class="section-label">Peace Doesn't Eliminate Suffering, It Transforms How We Experience It</span>
+<p>Here's where Paul takes an unexpected turn. He doesn't say, "Now that you have peace with God, life will be easy." Instead, Romans 5:3–5 says,</p>
+<aside class="supporting-scripture"><blockquote>Not only so, but we also glory in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope. And hope does not put us to shame, because God's love has been poured out into our hearts through the Holy Spirit, who has been given to us.</blockquote><cite>Romans 5:3–5 (NIV)</cite></aside>
+<p>Notice Paul doesn't say we glory in spite of suffering. He says we glory in suffering itself, not because suffering is good, but because we know where it's leading. When you have peace with God, suffering is not a sign that God is against you. It's a refining process in which God is shaping you into the image of His Son.</p>
+<p>Think of a surgeon's work. The scalpel cuts. The procedure hurts. But the patient doesn't panic because he trusts the surgeon. He knows the pain has a purpose. He knows skilled hands are at work. He knows healing is the goal. That's what peace with God does, it lets you trust God's hands even when His tools hurt.</p>
+<p>Job understood this. After losing everything, he declared,</p>
+<aside class="supporting-scripture"><blockquote>But he knows the way that I take; when he has tested me, I will come forth as gold.</blockquote><cite>Job 23:10 (NIV)</cite></aside>
+<p>Job had peace with God even when his circumstances were chaos. He knew God's purposes were not malicious but refining. And that is exactly what Paul maps out: suffering produces perseverance, the ability to endure. Perseverance produces character, proven faithfulness under pressure. Character produces hope, the confident expectation of future glory.</p>
+</section>
+
+<section class="reflection-block" data-question="q4"><span class="section-label">Question 4 · Multiple Choice</span><h2>According to Romans 5:3–5, why can believers glory in their sufferings?</h2><div class="stacked-choices"><label><input name="q4" type="radio" value="a"/><span>A. Because suffering proves they are spiritually strong enough to handle difficulty</span></label><label><input name="q4" type="radio" value="b"/><span>B. Because God promises to remove all suffering once faith is mature enough</span></label><label><input name="q4" type="radio" value="c"/><span>C. Because enduring suffering earns greater standing before God</span></label><label><input name="q4" type="radio" value="d"/><span>D. Because suffering, when met with peace with God, produces perseverance, character, and hope</span></label></div><div class="answer-feedback" hidden="" id="q4Feedback"></div></section>
+<aside class="lesson-living-margin" data-passage-id="day4-q4" hidden="" id="livingMarginQ4"></aside>
+<section class="inline-mentor-response" data-response-key="response2" hidden="" id="mentorInlineResponse2"></section>
+
+<div aria-hidden="true" class="ornament"><span></span></div>
+<section class="content-section">
+<span class="section-label">God's Love Proves Our Peace Is Permanent</span>
+<p>Paul grounds our peace in something unshakable, God's own love. Romans 5:5 declares,</p>
+<aside class="supporting-scripture"><blockquote>And hope does not put us to shame, because God's love has been poured out into our hearts through the Holy Spirit, who has been given to us.</blockquote><cite>Romans 5:5 (NIV)</cite></aside>
+<p>Your peace with God isn't based on your love for Him, which fluctuates, weakens, and fails. It's based on His love for you, which is constant, powerful, and permanent. God has poured His love into your heart through His Spirit. You didn't generate this love. God gave it. You didn't earn this love. God lavished it.</p>
+<p>This is why peace with God enables you to fight the battles that remain. When temptation comes, when the flesh pulls, when sin crouches at the door, you're not fighting to earn God's love or maintain His favor. You're fighting from the security of knowing you already possess both. You're not trying to make peace with God through your obedience. You're living out the peace Christ has already secured through His death and resurrection.</p>
+<p>As Romans 8:38–39 will later declare, nothing</p>
+<aside class="supporting-scripture"><blockquote>will be able to separate us from the love of God that is in Christ Jesus our Lord.</blockquote><cite>Romans 8:38–39 (NIV)</cite></aside>
+<p>The peace is permanent because the love is permanent. The war between you and God is over because Christ won it. You stand in grace because grace holds you.</p>
+</section>
+
+<section class="reflection-block spacious" data-question="q5"><span class="section-label">Question 5 · Reflection</span><h2>When anxiety, guilt, or fear whisper that you're far from God, how does remembering your peace with Him, secured by Christ and active right now, change how you respond?</h2><textarea id="q5" placeholder="Begin writing here..." rows="10"></textarea><p class="question-help">Your mentor will read this carefully and respond inside your course.</p></section>
+<aside class="lesson-living-margin" data-passage-id="day4-q5" hidden="" id="livingMarginQ5"></aside>
+<section class="inline-mentor-response" data-response-key="response3" hidden="" id="mentorInlineResponse3"></section>
+
+<section class="mentor-return-complete" hidden="" id="mentorReturnComplete"><span class="section-label">After You Have Read</span><h2>Continue when you are ready.</h2><p>Opening and reading this response completes the mentor interaction for Day 4 and unlocks Day 5.</p><button class="primary-button" id="completeMentorReview" type="button">I Have Read My Mentor’s Response</button></section>
+<section class="what-happens-next"><span class="section-label">What Happens Next</span><h2>Your mentor will meet you in what you have shared.</h2><div class="next-steps-list"><p><span>✓</span>Your mentor will prayerfully read your response.</p><p><span>✓</span>Your mentor may write beside a specific part of your reflection.</p><p><span>✓</span>You will receive Scripture-centered encouragement and guidance.</p><p><span>✓</span>You will be notified when your mentor replies.</p></div></section>
+<section class="completion-card"><div><span class="section-label">Day 4 Complete</span><h2>Review your responses, then complete today's study.</h2><p>Your work is saved automatically on this device.</p></div><div class="completion-meter"><div class="meter-ring" id="meterRing"><span id="completionPercent">0%</span></div><small>Responses complete</small></div></section>
+<div class="lesson-actions"><button class="secondary-button" id="continueLaterBottom" type="button">Continue Later</button><button class="primary-button" id="submitLesson" type="button">Complete Day 4</button><button class="primary-button submitted-dashboard-button" id="submittedDashboard" type="button">Return to dashboard</button></div>
+<p class="submission-note">You can review and change your responses until you submit.</p>
+</article>
+</main>
+<footer><p>Setting Captives Free Academy</p><span>Learning to live in the power of the gospel every day.</span></footer>
+</div>
+<div class="modal-backdrop" hidden="" id="modalBackdrop"><section class="modal"><div class="modal-mark">✓</div><span class="section-label">Day 4 Submitted</span><h2>Today's study is complete.</h2><p>Your responses have been saved and shared with your mentor. We’ll send you an email when your mentor replies inside your course.</p><div class="modal-actions"><button class="primary-button" id="returnToDashboard" type="button">Return to dashboard</button></div></section></div>
+<script>
+const LESSON_ID = 'day4';
+const STORAGE_KEY = emmausKeys(LESSON_ID).draft;
+const SUBMISSION_KEY = emmausKeys(LESSON_ID).submission;
+const MENTOR_RESPONSE_KEY = emmausKeys(LESSON_ID).mentorResponse;
+const STUDENT_REPLY_KEY = emmausKeys(LESSON_ID).studentReply;
+const controls = [...document.querySelectorAll('input, textarea')];
+const saveState = document.getElementById('saveState');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const completionPercent = document.getElementById('completionPercent');
+const meterRing = document.getElementById('meterRing');
+
+function readState(){return{q1:document.querySelector('input[name="q1"]:checked')?.value||'',q2:document.querySelector('input[name="q2"]:checked')?.value||'',q3:document.getElementById('q3')?.value||'',q4:document.querySelector('input[name="q4"]:checked')?.value||'',q5:document.getElementById('q5')?.value||''};}
+function writeState(state){if(!state)return;['q1','q2','q4'].forEach(name=>{const input=document.querySelector(`input[name="${name}"][value="${state[name]||''}"]`);if(input)input.checked=true;});q3.value=state.q3||'';q5.value=state.q5||'';update();}
+function feedback(id,message,correct){const el=document.getElementById(id);if(!el)return;if(!message){el.hidden=true;return;}el.hidden=false;el.classList.toggle('is-correct',correct);el.classList.toggle('needs-review',!correct);el.textContent=message;}
+function update(){
+  const state=readState();
+  feedback('q1Feedback',state.q1?(state.q1==='a'?'Correct. Peace with God begins the moment you are justified through faith \u2014 not gradually, but immediately.':'Look again at Romans 5:1. Peace with God is not something you work toward after justification.'):'',state.q1==='a');
+  feedback('q2Feedback',state.q2?(state.q2==='false'?'Correct. Peace with God is the immediate result of justification through faith, not something earned through obedience.':'Review the opening section. Paul connects justification and peace with the word "since" \u2014 there is no gap to close through effort.'):'',state.q2==='false');
+  const q3Correct=state.q3.trim().toLowerCase()==='access';
+  feedback('q3Feedback',state.q3?(q3Correct?'Correct. Through Christ we have gained access by faith into this grace in which we now stand.':'Read Romans 5:2 again \u2014 the word describes an open door, not a distant hope.'):'',q3Correct);
+  feedback('q4Feedback',state.q4?(state.q4==='d'?'Correct. Suffering met with peace with God produces perseverance, character, and hope.':'Review the section on suffering and peace \u2014 Paul is not saying suffering itself is the point, but what it produces when peace with God is already secure.'):'',state.q4==='d');
+  const completed=[state.q1,state.q2,state.q3.trim(),state.q4,state.q5.trim()].filter(Boolean).length;
+  const percent=Math.round((completed/5)*100);
+  completionPercent.textContent=`${percent}%`;
+  meterRing.style.setProperty('--progress',`${percent}%`);
+}
+let saveTimer;controls.forEach(control=>['input','change'].forEach(eventName=>control.addEventListener(eventName,()=>{saveState.innerHTML='<span class="save-dot"></span>Saving...';clearTimeout(saveTimer);saveTimer=setTimeout(()=>{localStorage.setItem(STORAGE_KEY,JSON.stringify(readState()));emmausSetLessonStatus(LESSON_ID,EMMAUS_STATUS.IN_PROGRESS);saveState.innerHTML='<span class="save-dot"></span>All changes saved';update();},350);})));
+function applySubmittedState(){const submitted=Boolean(localStorage.getItem(SUBMISSION_KEY));document.body.classList.toggle('is-submitted',submitted);lessonStatusNotice.hidden=!submitted;controls.forEach(control=>control.disabled=submitted);}
+submitLesson.onclick=()=>{const state=readState();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));localStorage.setItem(SUBMISSION_KEY,JSON.stringify({lesson:LESSON_ID,submittedAt:new Date().toISOString(),responses:state}));emmausSetLessonStatus(LESSON_ID,EMMAUS_STATUS.SUBMITTED);applySubmittedState();modalBackdrop.hidden=false;};
+returnToDashboard.onclick=submittedDashboard.onclick=()=>location.href='index.html';
+[continueLaterTop,continueLaterBottom].forEach(button=>button.onclick=()=>{localStorage.setItem(STORAGE_KEY,JSON.stringify(readState()));emmausSetLessonStatus(LESSON_ID,EMMAUS_STATUS.IN_PROGRESS);location.href='index.html';});
+resetLesson.onclick=()=>{if(confirm('Reset all answers for Day 4?')){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(SUBMISSION_KEY);controls.forEach(control=>{if(control.type==='radio')control.checked=false;else control.value='';});update();applySubmittedState();}};
+window.addEventListener('scroll',()=>{const maxScroll=document.documentElement.scrollHeight-innerHeight;readingProgressFill.style.width=`${maxScroll>0?(scrollY/maxScroll)*100:0}%`;});
+const audio=lessonAudio;function formatTime(seconds){if(!isFinite(seconds))return'0:00';return`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;}function updateAudio(){audioProgress.value=audio.duration?(audio.currentTime/audio.duration)*100:0;audioTime.textContent=`${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;audioButton.textContent=audio.paused?'Play':'Pause';}audioButton.onclick=()=>audio.paused?audio.play().catch(()=>{}):audio.pause();['loadedmetadata','timeupdate','play','pause','ended'].forEach(name=>audio.addEventListener(name,updateAudio));audioProgress.oninput=()=>{if(audio.duration)audio.currentTime=(audioProgress.value/100)*audio.duration;};
+let savedState=null;try{savedState=JSON.parse(localStorage.getItem(STORAGE_KEY));}catch{}writeState(savedState);applySubmittedState();update();
+
+function escapeMentorHtml(value){return String(value||'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#039;'}[ch]));}
+function readStudentReplies(){try{return JSON.parse(localStorage.getItem(STUDENT_REPLY_KEY))||{responses:{},margin:{}};}catch{return{responses:{},margin:{}};}}
+function saveStudentReply(kind,key,text){const data=readStudentReplies();data[kind][key]=text;data.savedAt=new Date().toISOString();localStorage.setItem(STUDENT_REPLY_KEY,JSON.stringify(data));}
+function replyBoxHtml(kind,key,savedReplies){
+  const boxId=`reply-${kind}-${key}`;
+  const existing=escapeMentorHtml((savedReplies[kind]&&savedReplies[kind][key])||'');
+  return `<div class="student-reply-box">
+    <label for="${boxId}">Reply to your mentor</label>
+    <textarea id="${boxId}" class="student-reply-input" data-kind="${kind}" data-key="${key}" rows="3" placeholder="Write your reply here...">${existing}</textarea>
+    <button type="button" class="text-button student-reply-save" data-kind="${kind}" data-key="${key}">Save Reply</button>
+    <span class="student-reply-saved" hidden>Saved</span>
+  </div>`;
+}
+function wireReplyBoxes(container){
+  container.querySelectorAll('.student-reply-save').forEach(button=>button.addEventListener('click',()=>{
+    const kind=button.dataset.kind;const key=button.dataset.key;
+    const textarea=container.querySelector(`.student-reply-input[data-kind="${kind}"][data-key="${key}"]`);
+    saveStudentReply(kind,key,textarea.value.trim());
+    const savedLabel=button.nextElementSibling;
+    if(savedLabel){savedLabel.hidden=false;setTimeout(()=>{savedLabel.hidden=true;},2000);}
+  }));
+}
+function mentorInlineNoteHtml(item,index){
+  const noteId=`day4-inline-note-${index}-${String(item.id||index).replace(/[^a-zA-Z0-9_-]/g,'')}`;
+  const marginKey=String(item.id||`${item.passageId||'passage'}-${index}`);
+  const savedReplies=readStudentReplies();
+  return `<article class="inline-margin-note">
+    <button class="inline-margin-toggle" type="button" aria-expanded="false" aria-controls="${noteId}">
+      <span>Read Mike's note</span><span class="note-caret" aria-hidden="true">⌄</span>
+    </button>
+    <div class="inline-margin-panel" id="${noteId}" hidden>
+      <blockquote>“${escapeMentorHtml(item.quote||'The words you shared')}”</blockquote>
+      <p>${escapeMentorHtml(item.note||'')}</p>
+      ${replyBoxHtml('margin',marginKey,savedReplies)}
+    </div>
+  </article>`;
+}
+function wireMarginToggles(container){
+  container.querySelectorAll('.inline-margin-toggle').forEach(button=>button.addEventListener('click',()=>{
+    const note=button.closest('.inline-margin-note');
+    const panel=note.querySelector('.inline-margin-panel');
+    const open=button.getAttribute('aria-expanded')==='true';
+    button.setAttribute('aria-expanded',String(!open));
+    panel.hidden=open;
+    note.classList.toggle('is-open',!open);
+  }));
+  wireReplyBoxes(container);
+}
+function renderLessonLivingMargin(container,interactions){
+  if(!container||!interactions.length)return;
+  container.innerHTML=interactions.map((item,index)=>mentorInlineNoteHtml(item,index)).join('');
+  container.hidden=false;
+  wireMarginToggles(container);
+}
+function renderInlineMentorResponse(container,text,title,responseKey){
+  if(!container||!text)return;
+  const savedReplies=readStudentReplies();
+  container.innerHTML=`<span class="section-label">A Word From Your Mentor</span><h3>${escapeMentorHtml(title)}</h3><p class="mentor-inline-copy">${escapeMentorHtml(text)}</p>${replyBoxHtml('responses',responseKey,savedReplies)}`;
+  container.hidden=false;
+  wireReplyBoxes(container);
+}
+function showReturnedMentorResponse(){
+  let responsePackage=null;
+  try{responsePackage=JSON.parse(localStorage.getItem(MENTOR_RESPONSE_KEY));}catch{}
+  const status=emmausGetLessonStatus(LESSON_ID);
+  if(!responsePackage||(status!==EMMAUS_STATUS.MENTOR_REPLIED&&status!==EMMAUS_STATUS.COMPLETED))return;
+  document.body.classList.add('mentor-review-mode','is-submitted');
+  controls.forEach(control=>control.disabled=true);
+  lessonStatusNotice.hidden=true;
+  mentorReturnIntro.hidden=false;
+  mentorReturnComplete.hidden=false;
+  const responses=responsePackage.responses||{};
+  const interactions=Array.isArray(responsePackage.interactions)?responsePackage.interactions:[];
+  const normalizePassageId=value=>String(value||'').trim().toLowerCase();
+  const byPassage=(...passageIds)=>{
+    const accepted=new Set(passageIds.map(normalizePassageId));
+    return interactions.filter(item=>accepted.has(normalizePassageId(item.passageId)));
+  };
+
+  renderLessonLivingMargin(document.getElementById('livingMarginQ1'), byPassage('day4-q1'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse1'), responses.response1, 'Mike’s response to when your peace with God begins', 'response1');
+  renderLessonLivingMargin(document.getElementById('livingMarginQ2'), byPassage('day4-q2'));
+  renderLessonLivingMargin(document.getElementById('livingMarginQ3'), byPassage('day4-q3'));
+  renderLessonLivingMargin(document.getElementById('livingMarginQ4'), byPassage('day4-q4'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse2'), responses.response2, 'Mike’s response to how you understand suffering and peace', 'response2');
+  renderLessonLivingMargin(document.getElementById('livingMarginQ5'), byPassage('day4-q5'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse3'), responses.response3, 'Mike’s response to your personal reflection', 'response3');
+
+  completeMentorReview.onclick=()=>{emmausSetLessonStatus(LESSON_ID,EMMAUS_STATUS.COMPLETED);location.href='index.html';};
+  window.scrollTo({top:0,behavior:'auto'});
+}
+showReturnedMentorResponse();
+</script>
+</body>
+</html>

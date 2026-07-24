@@ -169,7 +169,22 @@ function renderDashboard() {
       }
       if (hasOrientation) {
         renderCardForLesson(lesson, null, prevLesson);
+        return;
       }
+      // No orientation completed yet (e.g. fresh start, or all test
+      // data was just cleared) — send the student to the orientation
+      // walkthrough rather than leaving the page unchanged.
+      setCard({
+        kicker: 'Welcome',
+        title: 'Let\u2019s begin.',
+        copy: 'Take a moment to see what\u2019s ahead before you begin.',
+        eyebrow: 'Start Here',
+        day: 'Orientation',
+        heading: 'A brief walkthrough before you begin',
+        description: 'This short orientation prepares you for the forty-day journey ahead.',
+        action: 'Begin Orientation',
+        href: 'path.html'
+      });
       return;
     }
 
