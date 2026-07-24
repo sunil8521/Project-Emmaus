@@ -1,74 +1,160 @@
-const DAY3_KEY = 'project-emmaus-day-3-v1';
-const DAY3_SUBMISSION_KEY = 'project-emmaus-day-3-submission-v1';
-const MENTOR_RESPONSE_KEY = 'project-emmaus-day-3-mentor-response-v1';
-const JOURNEY_STATUS_KEY = 'project-emmaus-journey-status-v1';
-const DAY3_MENTOR_STATUS_KEY = 'project-emmaus-day-3-mentor-status-v1';
+/*
+  Project Emmaus — Mentor Tool (mentor.js)
+  =========================================
+  Generalized to work for ANY lesson (Introduction, Day 1, Day 2, Day 3,
+  and every future day) via a ?lesson=<id> URL parameter, reading
+  question data from course-data.js instead of hardcoding one day's
+  content. mentor-dashboard.html links here with the correct lesson id
+  for whichever submission is pending.
 
-const day3ChoiceLabels = {
-  q1: { true: 'True', false: 'False' },
-  q2: {
-    a: 'God lowered His standards so that ordinary obedience would be enough.',
-    b: 'The righteousness we need comes through faith in Christ, not through our own rule-keeping.',
-    c: 'The Old Testament law is no longer relevant to the Christian life.',
-    d: 'God grades on a curve, accounting for our sincere effort.'
-  },
-  q4: {
-    a: 'God decided mercy was more important than justice and set the penalty aside.',
-    b: 'Christ’s perfect life earned enough credit to balance out humanity’s sin.',
-    c: 'God’s standards were adjusted to account for human weakness.',
-    d: 'Christ absorbed the full punishment for sin so that God’s justice was satisfied and sinners could go free.'
-  }
-};
+  The passage-selection / Living Margin anchoring logic (capturing a
+  text selection, publishing a note beside it) is unchanged from the
+  original Day 3 implementation — it already worked generically on any
+  .selectable-passage element regardless of content.
+*/
 
-function readDay3Submission() {
+const params = new URLSearchParams(window.location.search);
+const pendingLessons = emmausPendingLessons();
+const LESSON_ID = params.get('lesson') || (pendingLessons[0] && pendingLessons[0].id) || 'introduction';
+const LESSON = emmausGetLessonById(LESSON_ID) || emmausGetLessonById('introduction');
+
+const KEYS = emmausKeys(LESSON.id);
+const SUBMISSION_KEY = KEYS.submission;
+const MENTOR_RESPONSE_KEY = KEYS.mentorResponse;
+const MENTOR_KEY = KEYS.mentorDraft;
+const INTERACTION_KEY = KEYS.interactions;
+const STUDENT_REPLY_KEY = KEYS.studentReply;
+const LEGACY_INTERACTION_KEY = `project-emmaus-${LESSON.id}-pastoral-interaction-legacy`;
+
+/* ---------- Set the page chrome for this lesson ---------- */
+document.getElementById('mentorSubmissionLine').textContent = `${LESSON.label} submission`;
+document.getElementById('mentorCourseLine').textContent = EMMAUS_COURSE_TITLE;
+document.getElementById('readHeading').textContent = `What Jody Shared in ${LESSON.label}`;
+document.title = `Project Emmaus | Mentor View \u2014 ${LESSON.label}`;
+
+/* ---------- Reading and formatting the student's submission ---------- */
+
+function readSubmission() {
   try {
-    const raw = JSON.parse(localStorage.getItem(DAY3_SUBMISSION_KEY));
-    if (raw?.responses) return raw.responses;
-    return raw || JSON.parse(localStorage.getItem(DAY3_KEY)) || null;
+    const raw = JSON.parse(localStorage.getItem(SUBMISSION_KEY));
+    if (raw && raw.responses) return raw.responses;
+    return raw || null;
   } catch {
     return null;
   }
 }
 
-function displayDay3Submission() {
-  const submission = readDay3Submission();
-  const answers = {
-    q1: submission?.q1 ? day3ChoiceLabels.q1[submission.q1] : '',
-    q2: submission?.q2 ? day3ChoiceLabels.q2[submission.q2] : '',
-    q3: submission?.q3?.trim() || '',
-    q4: submission?.q4 ? day3ChoiceLabels.q4[submission.q4] : '',
-    q5: submission?.q5?.trim() || ''
-  };
-
-  Object.entries(answers).forEach(([key, value]) => {
-    const target = document.getElementById(`studentAnswer${key.toUpperCase()}`);
-    if (target) target.textContent = value || 'No Day Three response has been submitted yet.';
-  });
-
-  const summary = document.getElementById('aiSummary');
-  if (!summary) return;
-  if (!submission) {
-    summary.value = "Complete Day 3 as the student, and Jody's actual submitted responses will be summarized here.";
-    return;
+function formatAnswer(question, rawValue) {
+  if (!rawValue && rawValue !== false) return '';
+  if (question.kind === 'boolean') return rawValue === 'true' ? 'True' : rawValue === 'false' ? 'False' : '';
+  if (question.kind === 'choice') {
+    const label = question.choices && question.choices[rawValue];
+    return label ? `${String(rawValue).toUpperCase()}. ${label}` : String(rawValue);
   }
-
-  summary.value = [
-    `Jody answered the opening true-or-false question: ${answers.q1}.`,
-    `She understands righteousness apart from the law as: ${answers.q2}`,
-    `She completed Romans 3:24 with “${answers.q3}.”`,
-    `She understands the cross this way: ${answers.q4}`,
-    `In her personal reflection, Jody wrote: ${answers.q5}`
-  ].join(' ');
+  // text / fill-blank: Day 1's q3 is stored as four separate sub-fields
+  // (q3a-q3d); everything else is a plain string.
+  if (typeof rawValue === 'object') {
+    return Object.values(rawValue).filter(Boolean).join(' / ');
+  }
+  return String(rawValue).trim();
 }
 
-displayDay3Submission();
+function readAnswersForDisplay() {
+  const submission = readSubmission() || {};
+  const answers = {};
+  LESSON.questions.forEach(q => {
+    if (q.id === 'q3' && LESSON.id === 'day1') {
+      answers[q.id] = formatAnswer(q, { a: submission.q3a, b: submission.q3b, c: submission.q3c, d: submission.q3d });
+    } else if (q.id === 'q3' && LESSON.id === 'introduction') {
+      answers[q.id] = formatAnswer(q, { a: submission.q3a, b: submission.q3b });
+    } else {
+      answers[q.id] = formatAnswer(q, submission[q.id]);
+    }
+  });
+  return answers;
+}
 
-const MENTOR_KEY = 'project-emmaus-mentor-view-day3-v1';
-const INTERACTION_KEY = 'project-emmaus-day-3-pastoral-interactions-v1';
-const LEGACY_INTERACTION_KEY = 'project-emmaus-day-3-pastoral-interaction-legacy';
+const NO_SUBMISSION_TEXT = `No ${LESSON.label} response has been submitted yet.`;
+
+/* ---------- Render "What They Shared Today" ---------- */
+
+function passageIdFor(questionId) {
+  return `${LESSON.id}-${questionId}`;
+}
+
+function renderJournalResponses() {
+  const container = document.getElementById('journalResponses');
+  const answers = readAnswersForDisplay();
+  container.innerHTML = LESSON.questions.map((q, index) => {
+    const value = answers[q.id] || NO_SUBMISSION_TEXT;
+    return `<div class="journal-response" data-response="${index + 1}">
+      <div class="question-number">${q.kind === 'text' ? 'Reflection' : 'Understanding'} ${index + 1}</div>
+      <h3>${escapeHtml(q.prompt)}</h3>
+      <blockquote class="selectable-passage" data-passage-id="${passageIdFor(q.id)}" id="studentAnswer${q.id.toUpperCase()}">${escapeHtml(value)}</blockquote>
+    </div>`;
+  }).join('');
+}
+
+function buildSummary() {
+  const submission = readSubmission();
+  if (!submission) {
+    return `Complete ${LESSON.label} as the student, and Jody's actual submitted responses will be summarized here.`;
+  }
+  const answers = readAnswersForDisplay();
+  return LESSON.questions.map(q => {
+    const value = answers[q.id];
+    if (!value) return '';
+    return `On "${q.prompt.length > 60 ? q.prompt.slice(0, 60) + '\u2026' : q.prompt}" Jody shared: ${value}`;
+  }).filter(Boolean).join(' ');
+}
+
+/* ---------- Render response composers ---------- */
+
+function renderResponseComposers() {
+  const container = document.getElementById('responseComposers');
+  const labels = LESSON.respondLabels || LESSON.respondTo.map(() => 'Jody\u2019s reflection');
+  const suggested = LESSON.suggestedScripture || {};
+  const answers = readAnswersForDisplay();
+  const studentReplies = readStudentReplies();
+  container.innerHTML = LESSON.respondTo.map((qId, index) => {
+    const num = index + 1;
+    const label = labels[index] || 'Jody\u2019s reflection';
+    const scripture = suggested[qId];
+    const studentAnswer = answers[qId] || '';
+    const replyText = studentReplies.responses && studentReplies.responses[`response${num}`];
+    const replyBlock = replyText
+      ? `<div class="student-reply-received"><span class="student-reply-label">Jody replied</span><p>${escapeHtml(replyText)}</p></div>`
+      : '';
+    return `<div class="response-composer">
+      <div class="composer-heading"><span>Response to ${escapeHtml(label)}</span>${scripture ? `<span class="scripture-suggestion">Suggested: ${escapeHtml(scripture)}</span>` : ''}</div>
+      <p class="composer-prefill-note">Jody\u2019s answer is shown below so you know what you\u2019re responding to. Begin typing to write your response \u2014 it will replace her words.</p>
+      <textarea id="response${num}" data-original-answer="${escapeHtml(studentAnswer)}" placeholder="Respond to ${escapeHtml(label)}..." rows="8">${escapeHtml(studentAnswer)}</textarea>
+      <button class="draft-button" data-draft="${num}" type="button">Help Me Draft This</button>
+      ${replyBlock}
+    </div>`;
+  }).join('');
+}
+
+function escapeHtml(value) {
+  return String(value || '').replace(/[&<>'"]/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  })[character]);
+}
+
+function readStudentReplies() {
+  try { return JSON.parse(localStorage.getItem(STUDENT_REPLY_KEY)) || { responses: {}, margin: {} }; }
+  catch { return { responses: {}, margin: {} }; }
+}
+
+renderJournalResponses();
+renderResponseComposers();
+document.getElementById('aiSummary').value = buildSummary();
+
+/* ---------- Persistence of the mentor's in-progress draft ---------- */
+
 const originalSummary = document.getElementById('aiSummary').value;
 const saveState = document.getElementById('mentorSaveState');
-const textFields = ['aiSummary', 'privateObservation', 'response1', 'response2', 'response3'];
+const textFields = ['aiSummary', 'privateObservation', ...LESSON.respondTo.map((_, i) => `response${i + 1}`)];
 const selectablePassages = [...document.querySelectorAll('.selectable-passage')];
 const selectionAction = document.getElementById('selectionAction');
 const beginPastoralNote = document.getElementById('beginPastoralNote');
@@ -141,7 +227,10 @@ function restore() {
     const state = JSON.parse(localStorage.getItem(MENTOR_KEY));
     if (!state) return;
     textFields.forEach(id => {
-      if (state[id] !== undefined) document.getElementById(id).value = state[id];
+      if (state[id] !== undefined) {
+        const el = document.getElementById(id);
+        if (el) el.value = state[id];
+      }
     });
     [...document.querySelectorAll('.discernment-grid input')].forEach((input, index) => {
       if (state.discernment) input.checked = state.discernment[index];
@@ -155,18 +244,21 @@ function restore() {
 }
 
 function updateReview() {
-  const responses = ['response1', 'response2', 'response3']
-    .filter(id => document.getElementById(id).value.trim().length > 20).length;
+  const responses = LESSON.respondTo
+    .map((_, i) => document.getElementById(`response${i + 1}`))
+    .filter(el => el && el.value.trim().length > 20).length;
   document.getElementById('responseCount').textContent = responses;
   document.getElementById('marginCount').textContent = String(savedInteractions.length);
   document.getElementById('audioCount').textContent = recorded ? '1' : '0';
 }
 
+/* ---------- Discernment guidance (generic, not lesson-specific) ---------- */
+
 const discernmentGuidance = {
   'fear-rejection': 'You do not have to earn a welcome from God. In Christ, you are received and brought near by grace.',
   condemnation: 'When condemnation speaks, return to this promise: there is now no condemnation for those who are in Christ Jesus.',
   'self-reliance': 'Growth will not come by carrying this in your own strength. Christ has finished the work that secures your acceptance, and His Spirit supplies what He calls you to do.',
-  'weak-assurance': 'Your assurance rests most securely in God’s promises and Christ’s completed work, not in how strong or successful you feel today.',
+  'weak-assurance': 'Your assurance rests most securely in God\u2019s promises and Christ\u2019s completed work, not in how strong or successful you feel today.',
   sanctification: 'Obedience matters deeply, but it grows from grace and life in Christ. It is never the price you pay to make God receive you.',
   repentance: 'Where the Lord exposes sin, His invitation is not to hide but to turn toward Him, trusting both His mercy and His power to change us.'
 };
@@ -180,28 +272,37 @@ function selectedDiscernmentGuidance() {
 function applyDiscernmentGuidance(baseDraft) {
   const guidance = selectedDiscernmentGuidance();
   if (!guidance.length) return baseDraft;
-  return `${baseDraft}
-
-${guidance.slice(0, 2).join(' ')}`;
+  return `${baseDraft}\n\n${guidance.slice(0, 2).join(' ')}`;
 }
 
+/* ---------- Draft-helper text (DD-011 / DD-020: AI assists expression,
+   never determines the student's needs; the mentor edits every word) ---------- */
+
 function draft(type) {
-  const submission = readDay3Submission() || {};
-  const q1 = day3ChoiceLabels.q1[submission.q1] || 'what you recognized about justification';
-  const q2 = day3ChoiceLabels.q2[submission.q2] || 'what you selected about righteousness apart from the law';
-  const q4 = day3ChoiceLabels.q4[submission.q4] || 'what you selected about the cross satisfying justice and grace';
-  const q5 = submission.q5?.trim() || 'what you shared about resting in God’s final verdict';
-  const drafts = {
-    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. Your standing before God rests securely in Christ's finished work.",
-    1: `Jody, you recognized this truth about justification: “${q1}” Our right standing before God is never based on being good enough. It is a gift of grace received through faith in Jesus Christ.`,
-    2: `Jody, you identified this gospel truth: “${q2}” You also recognized that “${q4}” The cross shows that God remains just while freely justifying those who trust in Jesus.`,
-    3: `Jody, thank you for sharing this personally: “${q5}” I will be praying that the Lord helps you rest more deeply in His final verdict and grow from security rather than fear.`
-  };
-  const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
-  target.value = type === 'margin' ? drafts[type] : applyDiscernmentGuidance(drafts[type]);
+  if (type === 'margin') {
+    const quote = pendingSelection ? pendingSelection.quote : 'what you shared';
+    const text = `Jody, thank you for putting this into words. I want to pause beside this because it helps me understand where you are: "${quote}" I\u2019m praying for you as you take this to heart.`;
+    marginNote.value = text;
+    marginNote.focus();
+    persist();
+    return;
+  }
+  const index = Number(type) - 1;
+  const qId = LESSON.respondTo[index];
+  const question = LESSON.questions.find(q => q.id === qId);
+  const answers = readAnswersForDisplay();
+  const answer = answers[qId] || 'what you shared';
+  const label = (LESSON.respondLabels && LESSON.respondLabels[index]) || 'your reflection';
+  const baseDraft = `Jody, thank you for sharing your thoughts on ${label}. You wrote or selected: "${answer}" I want to affirm what\u2019s true here and gently point you further into what Scripture says about this.`;
+  const target = document.getElementById(`response${type}`);
+  if (!target) return;
+  target.value = applyDiscernmentGuidance(baseDraft);
   target.focus();
   persist();
 }
+
+/* ---------- Text-selection and Living Margin anchoring (unchanged logic) ---------- */
+
 function getTextOffset(root, node, offset) {
   const range = document.createRange();
   range.selectNodeContents(root);
@@ -262,7 +363,7 @@ function captureSelection() {
 function openComposer() {
   if (!pendingSelection) return;
   hideSelectionAction();
-  selectedPastoralQuote.textContent = `“${pendingSelection.quote}”`;
+  selectedPastoralQuote.textContent = `\u201c${pendingSelection.quote}\u201d`;
   marginNote.value = '';
   pastoralComposer.hidden = false;
   document.body.classList.add('composer-open');
@@ -311,12 +412,18 @@ function makePastoralNote(interaction, number) {
   const note = document.createElement('article');
   note.className = 'published-pastoral-note';
   note.dataset.interactionId = interaction.id;
+  const studentReplies = readStudentReplies();
+  const replyText = studentReplies.margin && studentReplies.margin[interaction.id];
+  const replyBlock = replyText
+    ? `<div class="student-reply-received"><span class="student-reply-label">Jody replied</span><p>${escapeHtml(replyText)}</p></div>`
+    : '';
   note.innerHTML = `
     <div class="published-note-heading">
       <span class="published-note-mark" aria-hidden="true">◆</span>
       <div><span>Pastoral Interaction ${number}</span><strong>${escapeHtml(interaction.mentor || 'Mike Cleveland')}</strong></div>
     </div>
     <p>${escapeHtml(interaction.note)}</p>
+    ${replyBlock}
     <button type="button" class="remove-interaction">Remove this note</button>
   `;
   note.querySelector('.remove-interaction').addEventListener('click', () => {
@@ -350,12 +457,6 @@ function renderInteractions(interactions) {
   });
 }
 
-function escapeHtml(value) {
-  return value.replace(/[&<>'"]/g, character => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-  })[character]);
-}
-
 function publishPastoralNote() {
   const note = marginNote.value.trim();
   if (!pendingSelection || note.length < 10) {
@@ -369,7 +470,7 @@ function publishPastoralNote() {
     pendingSelection.end > item.start
   );
   if (overlapsExisting) {
-    alert('That selection overlaps an existing pastoral interaction. Please choose a different portion of Jody’s words.');
+    alert('That selection overlaps an existing pastoral interaction. Please choose a different portion of Jody\u2019s words.');
     return;
   }
 
@@ -455,26 +556,33 @@ document.getElementById('shareResponse').addEventListener('click', () => {
     alert('Before sharing, please complete all four final review confirmations.');
     return;
   }
-  if (['response1', 'response2', 'response3'].some(id => document.getElementById(id).value.trim().length < 20)) {
-    alert('Please prepare a personal response to all three reflections before sharing.');
+  const responseIds = LESSON.respondTo.map((_, i) => `response${i + 1}`);
+  if (responseIds.some(id => (document.getElementById(id)?.value || '').trim().length < 20)) {
+    alert('Please prepare a personal response to each reflection before sharing.');
+    return;
+  }
+  const unchanged = responseIds.some(id => {
+    const el = document.getElementById(id);
+    if (!el) return false;
+    return el.value.trim() === (el.dataset.originalAnswer || '').trim();
+  });
+  if (unchanged) {
+    alert('One of your responses still shows only Jody\u2019s original answer. Please write your own personal response before sharing.');
     return;
   }
 
   clearTimeout(timer);
   localStorage.setItem(MENTOR_KEY, JSON.stringify(collectState()));
+  const responses = {};
+  responseIds.forEach(id => { responses[id] = document.getElementById(id).value.trim(); });
   localStorage.setItem(MENTOR_RESPONSE_KEY, JSON.stringify({
     mentor: 'Mike Cleveland',
     sharedAt: new Date().toISOString(),
-    responses: {
-      response1: document.getElementById('response1').value.trim(),
-      response2: document.getElementById('response2').value.trim(),
-      response3: document.getElementById('response3').value.trim()
-    },
+    responses,
     interactions: savedInteractions,
     audio: recorded ? { available: true, seconds } : { available: false, seconds: 0 }
   }));
-  localStorage.setItem(DAY3_MENTOR_STATUS_KEY, 'response-shared');
-  localStorage.setItem(JOURNEY_STATUS_KEY, 'day3-mentor-replied');
+  emmausSetLessonStatus(LESSON.id, EMMAUS_STATUS.MENTOR_REPLIED);
   showSaved();
   document.getElementById('mentorModal').hidden = false;
   document.body.style.overflow = 'hidden';

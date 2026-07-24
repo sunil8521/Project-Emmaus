@@ -7,6 +7,7 @@
 <title>Project Emmaus | Mentor Dashboard</title>
 <link href="css/platform.css" rel="stylesheet"/>
 <link href="css/mentor.css" rel="stylesheet"/>
+<script src="js/course-data.js?v=20260725-1"></script>
 </head>
 <body class="mentor-body">
 <div class="app-shell">
@@ -33,42 +34,45 @@
 <div class="student-initials">JC</div>
 <div class="mentor-student-details">
 <strong>Jody Cleveland</strong>
-<span id="mentorLessonLine">Day 1 · 40-Day Journey Into Gospel Growth and Freedom</span>
+<span id="mentorLessonLine">40-Day Journey Into Gospel Growth and Freedom</span>
 <span class="mentor-status" id="mentorStudentStatus">Awaiting student's review</span>
 </div>
-<a class="mentor-dashboard-button" href="mentor-view.html">Open Jody's Journey</a>
+<a class="mentor-dashboard-button" href="mentor-view.html" id="mentorDashboardButton" hidden>Open Jody's Journey</a>
 </section>
 </div>
 </main>
 </div>
 <script>
-const journeyStatus = localStorage.getItem('project-emmaus-journey-status-v1');
-const day3MentorStatus = localStorage.getItem('project-emmaus-day-3-mentor-status-v1');
-const day2MentorStatus = localStorage.getItem('project-emmaus-day-2-mentor-status-v1');
-const hasDay3Submission = Boolean(localStorage.getItem('project-emmaus-day-3-submission-v1'));
-const hasDay2Submission = Boolean(localStorage.getItem('project-emmaus-day-2-submission-v1'));
-const hasDay1Submission = Boolean(localStorage.getItem('project-emmaus-day-1-submission-v1'));
 const lessonLine = document.getElementById('mentorLessonLine');
 const statusLabel = document.getElementById('mentorStudentStatus');
+const dashboardButton = document.getElementById('mentorDashboardButton');
 
-if (day3MentorStatus === 'response-shared' || journeyStatus === 'day3-mentor-replied') {
-  lessonLine.textContent = 'Day 3 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Day 3 response shared · awaiting Jody’s review';
-} else if (hasDay3Submission || journeyStatus === 'day3-waiting-for-mentor') {
-  lessonLine.textContent = 'Day 3 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Day 3 awaiting response';
-} else if (day2MentorStatus === 'response-shared' || journeyStatus === 'day2-mentor-replied') {
-  lessonLine.textContent = 'Day 2 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Day 2 response shared · awaiting Jody’s review';
-} else if (hasDay2Submission || journeyStatus === 'day2-waiting-for-mentor') {
-  lessonLine.textContent = 'Day 2 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Day 2 awaiting response';
-} else if (journeyStatus === 'mentor-replied') {
-  lessonLine.textContent = 'Day 1 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Response shared · awaiting student review';
-} else if (hasDay1Submission || journeyStatus === 'waiting-for-mentor') {
-  lessonLine.textContent = 'Day 1 · 40-Day Journey Into Gospel Growth and Freedom';
-  statusLabel.textContent = 'Day 1 awaiting response';
+/* A lesson is "shared, awaiting student" when its status is
+   MENTOR_REPLIED but not yet COMPLETED (student hasn't read it yet). */
+function findRepliedLesson() {
+  return emmausOrderedLessons().find(lesson => {
+    if (lesson.isStub) return false;
+    return emmausGetLessonStatus(lesson.id) === EMMAUS_STATUS.MENTOR_REPLIED;
+  });
+}
+
+const pending = emmausPendingLessons(); // lessons SUBMITTED, awaiting mentor
+const replied = findRepliedLesson();     // most recent lesson mentor already answered
+
+if (pending.length) {
+  const lesson = pending[0];
+  lessonLine.textContent = `${lesson.label} \u00b7 ${EMMAUS_COURSE_TITLE}`;
+  statusLabel.textContent = `${lesson.label} awaiting response`;
+  dashboardButton.href = `mentor-view.html?lesson=${lesson.id}`;
+  dashboardButton.hidden = false;
+  if (pending.length > 1) {
+    statusLabel.textContent += ` (+${pending.length - 1} more waiting)`;
+  }
+} else if (replied) {
+  lessonLine.textContent = `${replied.label} \u00b7 ${EMMAUS_COURSE_TITLE}`;
+  statusLabel.textContent = `${replied.label} response shared \u00b7 awaiting Jody\u2019s review`;
+  dashboardButton.href = `mentor-view.html?lesson=${replied.id}`;
+  dashboardButton.hidden = false;
 } else {
   statusLabel.textContent = 'No lesson currently awaiting response';
 }

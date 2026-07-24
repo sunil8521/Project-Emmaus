@@ -8,8 +8,27 @@
    Project Emmaus | Day 2
   </title>
 <link href="css/platform.css" rel="stylesheet"/>
+<script src="js/course-data.js?v=20260725-1"></script>
 <style>
-   .study-audio{margin:0 auto 3.5rem;padding:1.35rem 1.5rem;max-width:760px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:rgba(255,252,244,.82)}.study-audio-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#173653;color:white}.study-audio-copy h2{margin:0}.audio-button{border:0;border-radius:999px;padding:.78rem 1.1rem;background:#173653;color:white;font-weight:700}.audio-progress-row{grid-column:2/4;display:flex;gap:.75rem}.audio-progress{flex:1}.audio-optional{grid-column:2/4;font-style:italic;color:#7a7367}.lesson-status-notice{margin:-1.5rem auto 3.5rem;padding:1.15rem 1.35rem;max-width:760px;display:flex;gap:.85rem;border:1px solid rgba(23,54,83,.18);border-radius:12px;background:#eff5f8}.lesson-status-notice[hidden]{display:none}.lesson-status-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#173653;color:#fff}.diagnosis-item,.movement-card{padding:1.1rem 1.2rem;margin:1rem 0;border-left:3px solid rgba(184,145,66,.72);background:rgba(255,252,244,.72)}body.is-submitted input,body.is-submitted textarea{pointer-events:none}body.is-submitted #continueLaterTop,body.is-submitted #continueLaterBottom,body.is-submitted #submitLesson,body.is-submitted .submission-note,body.is-submitted .completion-card{display:none}.submitted-dashboard-button{display:none}body.is-submitted .submitted-dashboard-button{display:inline-flex}@media(max-width:680px){.study-audio{grid-template-columns:auto 1fr}.audio-button,.audio-progress-row,.audio-optional{grid-column:1/3}}
+   .study-audio{margin:0 auto 3.5rem;padding:1.35rem 1.5rem;max-width:760px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:rgba(255,252,244,.82)}.study-audio-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#173653;color:white}.study-audio-copy h2{margin:0}.audio-button{border:0;border-radius:999px;padding:.78rem 1.1rem;background:#173653;color:white;font-weight:700}.audio-progress-row{grid-column:2/4;display:flex;gap:.75rem}.audio-progress{flex:1}.audio-optional{grid-column:2/4;font-style:italic;color:#7a7367}.lesson-status-notice{margin:-1.5rem auto 3.5rem;padding:1.15rem 1.35rem;max-width:760px;display:flex;gap:.85rem;border:1px solid rgba(23,54,83,.18);border-radius:12px;background:#eff5f8}.lesson-status-notice[hidden]{display:none}.lesson-status-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#173653;color:#fff}
+.mentor-return-intro,.mentor-return-complete{margin:0 auto 3rem;padding:1.5rem 1.65rem;max-width:760px;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:#fffaf0}
+.mentor-return-intro h2,.mentor-return-complete h2{margin:.25rem 0 .5rem;color:#173653;font-family:Georgia,'Times New Roman',serif}
+.mentor-return-intro p,.mentor-return-complete p{margin:0;color:#5f6d78;line-height:1.65}
+.mentor-return-complete{text-align:center}.mentor-return-complete .primary-button{margin-top:1rem}
+.inline-mentor-response{margin:1.5rem 0 3rem;padding:1.5rem 1.65rem;border:1px solid rgba(23,54,83,.14);border-radius:14px;background:#f8fafb}
+.inline-mentor-response[hidden]{display:none}
+.inline-mentor-response .section-label{display:block;margin-bottom:.45rem}
+.inline-mentor-response h3{margin:.15rem 0 .65rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.45rem}
+.inline-mentor-response .mentor-inline-copy{margin:0;padding:1.2rem 1.35rem;border-left:3px solid rgba(169,130,53,.55);background:#fffdf8;color:#314555;font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.75}
+.student-reply-box{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(169,130,53,.22)}
+.student-reply-box label{display:block;margin-bottom:.5rem;font-weight:700;color:#173653;font-size:.92rem}
+.student-reply-input{width:100%;box-sizing:border-box;padding:.75rem .9rem;border:1px solid rgba(23,54,83,.18);border-radius:8px;font-family:inherit;font-size:.95rem;color:#314555;resize:vertical}
+.student-reply-save{margin-top:.5rem;color:#173653;font-weight:700}
+.student-reply-saved{margin-left:.6rem;color:#1d6b3c;font-size:.85rem;font-weight:700}
+body.mentor-review-mode .lesson-actions,body.mentor-review-mode .submission-note,body.mentor-review-mode .completion-card{display:none}
+.inline-margin-note{margin-top:.75rem}.inline-margin-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border:1px solid rgba(169,130,53,.32);border-radius:10px;background:#fffaf0;color:#173653;font-weight:700;cursor:pointer;text-align:left}.inline-margin-toggle:hover,.inline-margin-toggle:focus-visible{background:#fff6e3}.inline-margin-toggle .note-caret{transition:transform .18s ease}.inline-margin-note.is-open .note-caret{transform:rotate(180deg)}.inline-margin-panel{margin-top:.65rem;padding:1.1rem 1.2rem;border:1px solid rgba(169,130,53,.28);border-radius:10px;background:#fffdf8}.inline-margin-panel blockquote{margin:0 0 .65rem;color:#66727c;font-style:italic}.inline-margin-panel p{margin:0;color:#314555;line-height:1.7}
+.lesson-living-margin{margin:1rem 0 0}.lesson-living-margin[hidden]{display:none}.lesson-living-margin .inline-margin-note{margin:0 0 .75rem}.lesson-living-margin .inline-margin-note:last-child{margin-bottom:0}
+.diagnosis-item,.movement-card{padding:1.1rem 1.2rem;margin:1rem 0;border-left:3px solid rgba(184,145,66,.72);background:rgba(255,252,244,.72)}body.is-submitted input,body.is-submitted textarea{pointer-events:none}body.is-submitted #continueLaterTop,body.is-submitted #continueLaterBottom,body.is-submitted #submitLesson,body.is-submitted .submission-note,body.is-submitted .completion-card{display:none}.submitted-dashboard-button{display:none}body.is-submitted .submitted-dashboard-button{display:inline-flex}@media(max-width:680px){.study-audio{grid-template-columns:auto 1fr}.audio-button,.audio-progress-row,.audio-optional{grid-column:1/3}}
    .study-audio-copy p{margin:.25rem 0 0;color:#68737c;font-size:.95rem;line-height:1.5}
 .audio-button:hover{filter:brightness(1.08)}
 .audio-progress-row{align-items:center}
@@ -135,6 +154,11 @@
         Your responses are now read-only while your mentor prayerfully reviews them.
        </p>
 </div>
+</section>
+<section class="mentor-return-intro" hidden id="mentorReturnIntro">
+<span class="section-label">Your Mentor Has Replied</span>
+<h2>Walk back through Day 2 with your mentor.</h2>
+<p>Your responses remain read-only. Your mentor’s written encouragement is gathered below so you can receive it carefully before Day 3 unlocks.</p>
 </section>
 <aside class="editorial-note">
 <span class="section-label">
@@ -268,6 +292,8 @@
 <div class="answer-feedback" hidden="" id="q1Feedback">
 </div>
 </section>
+<aside class="lesson-living-margin" data-passage-id="day2-q1" hidden id="livingMarginQ1"></aside>
+<section class="inline-mentor-response" data-response-key="response1" hidden id="mentorInlineResponse1"></section>
 <div aria-hidden="true" class="ornament">
 <span>
 </span>
@@ -300,6 +326,7 @@
 <div class="answer-feedback" hidden="" id="q2Feedback">
 </div>
 </section>
+<aside class="lesson-living-margin" data-passage-id="day2-q2" hidden id="livingMarginQ2"></aside>
 <div aria-hidden="true" class="ornament">
 <span>
 </span>
@@ -398,6 +425,8 @@
 <div class="answer-feedback" hidden="" id="q3Feedback">
 </div>
 </section>
+<aside class="lesson-living-margin" data-passage-id="day2-q3" hidden id="livingMarginQ3"></aside>
+<section class="inline-mentor-response" data-response-key="response2" hidden id="mentorInlineResponse2"></section>
 <section class="reflection-block spacious" data-question="q5">
 <span class="section-label">
            Question 5 · Reflection
@@ -409,6 +438,14 @@
 <p class="question-help">
            Your mentor will read this carefully and respond inside your course.
           </p>
+</section>
+<aside class="lesson-living-margin" data-passage-id="day2-q4" hidden id="livingMarginQ4"></aside>
+<section class="inline-mentor-response" data-response-key="response3" hidden id="mentorInlineResponse3"></section>
+<section class="mentor-return-complete" hidden id="mentorReturnComplete">
+<span class="section-label">After You Have Read</span>
+<h2>Continue when you are ready.</h2>
+<p>Opening and reading this response completes the mentor interaction for Day 2 and unlocks Day 3.</p>
+<button class="primary-button" id="completeMentorReview" type="button">I Have Read My Mentor’s Response</button>
 </section>
 <section class="what-happens-next">
 <span class="section-label">
@@ -523,6 +560,9 @@ const STORAGE_KEY = 'project-emmaus-day-2-v3';
 const LEGACY_STORAGE_KEY = 'project-emmaus-day-2-v2';
 const SUBMISSION_KEY = 'project-emmaus-day-2-submission-v1';
 const JOURNEY_STATUS_KEY = 'project-emmaus-journey-status-v1';
+const LESSON_ID = 'day2';
+const MENTOR_RESPONSE_KEY = emmausKeys(LESSON_ID).mentorResponse;
+const STUDENT_REPLY_KEY = emmausKeys(LESSON_ID).studentReply;
 
 const controls = [...document.querySelectorAll('input, textarea')];
 const saveState = document.getElementById('saveState');
@@ -614,6 +654,7 @@ controls.forEach((control) => {
       saveTimer = setTimeout(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(readState()));
         localStorage.setItem(JOURNEY_STATUS_KEY, 'day2-in-progress');
+        emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.IN_PROGRESS);
         saveState.innerHTML = '<span class="save-dot"></span>All changes saved';
         update();
       }, 350);
@@ -638,6 +679,7 @@ submitLesson.onclick = () => {
     responses: state
   }));
   localStorage.setItem(JOURNEY_STATUS_KEY, 'day2-waiting-for-mentor');
+  emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.SUBMITTED);
   localStorage.setItem('project-emmaus-current-completion', 'day2-submitted');
   applySubmittedState();
   modalBackdrop.hidden = false;
@@ -709,6 +751,123 @@ try {
 } catch {}
 writeState(savedState);
 applySubmittedState();
+
+function escapeMentorHtml(value) {
+  return String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[ch]));
+}
+function readStudentReplies() {
+  try { return JSON.parse(localStorage.getItem(STUDENT_REPLY_KEY)) || { responses: {}, margin: {} }; }
+  catch { return { responses: {}, margin: {} }; }
+}
+function saveStudentReply(kind, key, text) {
+  const data = readStudentReplies();
+  data[kind][key] = text;
+  data.savedAt = new Date().toISOString();
+  localStorage.setItem(STUDENT_REPLY_KEY, JSON.stringify(data));
+}
+function replyBoxHtml(kind, key, savedReplies) {
+  const boxId = `reply-${kind}-${key}`;
+  const existing = escapeMentorHtml((savedReplies[kind] && savedReplies[kind][key]) || '');
+  return `<div class="student-reply-box">
+    <label for="${boxId}">Reply to your mentor</label>
+    <textarea id="${boxId}" class="student-reply-input" data-kind="${kind}" data-key="${key}" rows="3" placeholder="Write your reply here...">${existing}</textarea>
+    <button type="button" class="text-button student-reply-save" data-kind="${kind}" data-key="${key}">Save Reply</button>
+    <span class="student-reply-saved" hidden>Saved</span>
+  </div>`;
+}
+function wireReplyBoxes(container) {
+  container.querySelectorAll('.student-reply-save').forEach(button => button.addEventListener('click', () => {
+    const kind = button.dataset.kind; const key = button.dataset.key;
+    const textarea = container.querySelector(`.student-reply-input[data-kind="${kind}"][data-key="${key}"]`);
+    saveStudentReply(kind, key, textarea.value.trim());
+    const savedLabel = button.nextElementSibling;
+    if (savedLabel) { savedLabel.hidden = false; setTimeout(() => { savedLabel.hidden = true; }, 2000); }
+  }));
+}
+function renderInlineMentorResponse(container, text, title, responseKey) {
+  if (!container || !text) return;
+  const savedReplies = readStudentReplies();
+  container.innerHTML = `<span class="section-label">A Word From Your Mentor</span><h3>${escapeMentorHtml(title)}</h3><p class="mentor-inline-copy">${escapeMentorHtml(text)}</p>${replyBoxHtml('responses', responseKey, savedReplies)}`;
+  container.hidden = false;
+  wireReplyBoxes(container);
+}
+function mentorInlineNoteHtml(item, index) {
+  const noteId = `day2-inline-note-${index}-${String(item.id || index).replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const savedReplies = readStudentReplies();
+  const marginKey = String(item.id || `${item.passageId || 'passage'}-${index}`);
+  return `<article class="inline-margin-note">
+    <button class="inline-margin-toggle" type="button" aria-expanded="false" aria-controls="${noteId}">
+      <span>Read your mentor's note</span><span class="note-caret" aria-hidden="true">\u2304</span>
+    </button>
+    <div class="inline-margin-panel" id="${noteId}" hidden>
+      <blockquote>\u201c${escapeMentorHtml(item.quote || 'The words you shared')}\u201d</blockquote>
+      <p>${escapeMentorHtml(item.note || '')}</p>
+      ${replyBoxHtml('margin', marginKey, savedReplies)}
+    </div>
+  </article>`;
+}
+function wireMarginToggles(container) {
+  container.querySelectorAll('.inline-margin-toggle').forEach(button => button.addEventListener('click', () => {
+    const note = button.closest('.inline-margin-note');
+    const panel = note.querySelector('.inline-margin-panel');
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+    note.classList.toggle('is-open', !open);
+  }));
+  wireReplyBoxes(container);
+}
+function renderLessonLivingMargin(container, interactions) {
+  if (!container || !interactions.length) return;
+  container.innerHTML = interactions.map((item, index) => mentorInlineNoteHtml(item, index)).join('');
+  container.hidden = false;
+  wireMarginToggles(container);
+}
+function showReturnedMentorResponse() {
+  let responsePackage = null;
+  try { responsePackage = JSON.parse(localStorage.getItem(MENTOR_RESPONSE_KEY)); } catch {}
+  const status = emmausGetLessonStatus(LESSON_ID);
+  if (!responsePackage || (status !== EMMAUS_STATUS.MENTOR_REPLIED && status !== EMMAUS_STATUS.COMPLETED)) return;
+
+  document.body.classList.add('mentor-review-mode', 'is-submitted');
+  controls.forEach(control => control.disabled = true);
+  const notice = document.getElementById('lessonStatusNotice');
+  if (notice) notice.hidden = true;
+  document.getElementById('mentorReturnIntro').hidden = false;
+  document.getElementById('mentorReturnComplete').hidden = false;
+  const lessonActions = document.querySelector('.lesson-actions');
+  if (lessonActions) lessonActions.hidden = true;
+  const submissionNote = document.querySelector('.submission-note');
+  if (submissionNote) submissionNote.hidden = true;
+  const completionCard = document.querySelector('.completion-card');
+  if (completionCard) completionCard.hidden = true;
+  const whatHappensNext = document.querySelector('.what-happens-next');
+  if (whatHappensNext) whatHappensNext.hidden = true;
+
+  const responses = responsePackage.responses || {};
+  const interactions = Array.isArray(responsePackage.interactions) ? responsePackage.interactions : [];
+  const normalizePassageId = value => String(value || '').trim().toLowerCase();
+  const byPassage = (...passageIds) => {
+    const accepted = new Set(passageIds.map(normalizePassageId));
+    return interactions.filter(item => accepted.has(normalizePassageId(item.passageId)));
+  };
+
+  renderLessonLivingMargin(document.getElementById('livingMarginQ1'), byPassage('day2-q1'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse1'), responses.response1, 'Your mentor\u2019s response to your understanding of the fall', 'response1');
+  renderLessonLivingMargin(document.getElementById('livingMarginQ2'), byPassage('day2-q2'));
+  renderLessonLivingMargin(document.getElementById('livingMarginQ3'), byPassage('day2-q3'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse2'), responses.response2, 'Your mentor\u2019s response to how spiritual growth happens', 'response2');
+  renderLessonLivingMargin(document.getElementById('livingMarginQ4'), byPassage('day2-q4'));
+  renderInlineMentorResponse(document.getElementById('mentorInlineResponse3'), responses.response3, 'Your mentor\u2019s response to your personal reflection', 'response3');
+
+  document.getElementById('completeMentorReview').onclick = () => {
+    localStorage.setItem(JOURNEY_STATUS_KEY, 'day2-feedback-viewed');
+    emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.COMPLETED);
+    window.location.href = 'index.html';
+  };
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+showReturnedMentorResponse();
 
 </script>
 </body>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Emmaus | Introduction</title>
   <link rel="stylesheet" href="css/platform.css">
+  <script src="js/course-data.js?v=20260725-1"></script>
   <style>
     .introduction-title {
       max-width: 980px;
@@ -54,6 +55,30 @@
         animation: none;
       }
     }
+
+    /* Mentor reply display, matching Day 3's established pattern */
+    .lesson-status-notice{margin:-1.5rem auto 3.5rem;padding:1.15rem 1.35rem;max-width:760px;display:flex;gap:.85rem;border:1px solid rgba(23,54,83,.18);border-radius:12px;background:#eff5f8}
+    .lesson-status-notice[hidden]{display:none}
+    .lesson-status-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#173653;color:#fff}
+    .lesson-status-copy strong{display:block;margin-bottom:.2rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.05rem}
+    .lesson-status-copy p{margin:0;color:#5f6d78;font-size:.93rem;line-height:1.55}
+    .mentor-return-intro,.mentor-return-complete{margin:0 auto 3rem;padding:1.5rem 1.65rem;max-width:760px;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:#fffaf0}
+    .mentor-return-intro h2,.mentor-return-complete h2{margin:.25rem 0 .5rem;color:#173653;font-family:Georgia,'Times New Roman',serif}
+    .mentor-return-intro p,.mentor-return-complete p{margin:0;color:#5f6d78;line-height:1.65}
+    .mentor-return-complete{text-align:center}.mentor-return-complete .primary-button{margin-top:1rem}
+    .inline-mentor-response{margin:1.5rem 0 3rem;padding:1.5rem 1.65rem;border:1px solid rgba(23,54,83,.14);border-radius:14px;background:#f8fafb}
+    .inline-mentor-response[hidden]{display:none}
+    .inline-mentor-response .section-label{display:block;margin-bottom:.45rem}
+    .inline-mentor-response h3{margin:.15rem 0 .65rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.45rem}
+    .inline-mentor-response .mentor-inline-copy{margin:0;padding:1.2rem 1.35rem;border-left:3px solid rgba(169,130,53,.55);background:#fffdf8;color:#314555;font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.75}
+    .student-reply-box{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(169,130,53,.22)}
+    .student-reply-box label{display:block;margin-bottom:.5rem;font-weight:700;color:#173653;font-size:.92rem}
+    .student-reply-input{width:100%;box-sizing:border-box;padding:.75rem .9rem;border:1px solid rgba(23,54,83,.18);border-radius:8px;font-family:inherit;font-size:.95rem;color:#314555;resize:vertical}
+    .student-reply-save{margin-top:.5rem;color:#173653;font-weight:700}
+    .student-reply-saved{margin-left:.6rem;color:#1d6b3c;font-size:.85rem;font-weight:700}
+    body.mentor-review-mode .lesson-actions,body.mentor-review-mode .submission-note,body.mentor-review-mode .completion-card{display:none}
+    .inline-margin-note{margin-top:.75rem}.inline-margin-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border:1px solid rgba(169,130,53,.32);border-radius:10px;background:#fffaf0;color:#173653;font-weight:700;cursor:pointer;text-align:left}.inline-margin-toggle:hover,.inline-margin-toggle:focus-visible{background:#fff6e3}.inline-margin-toggle .note-caret{transition:transform .18s ease}.inline-margin-note.is-open .note-caret{transform:rotate(180deg)}.inline-margin-panel{margin-top:.65rem;padding:1.1rem 1.2rem;border:1px solid rgba(169,130,53,.28);border-radius:10px;background:#fffdf8}.inline-margin-panel blockquote{margin:0 0 .65rem;color:#66727c;font-style:italic}.inline-margin-panel p{margin:0;color:#314555;line-height:1.7}
+    .lesson-living-margin{margin:1rem 0 0}.lesson-living-margin[hidden]{display:none}.lesson-living-margin .inline-margin-note{margin:0 0 .75rem}.lesson-living-margin .inline-margin-note:last-child{margin-bottom:0}
 
     /* Canonical Scripture presentation established in Day 3 */
     .supporting-scripture {
@@ -161,6 +186,18 @@
       </section>
 
       <article class="book-page" id="lessonContent">
+        <section class="lesson-status-notice" hidden id="lessonStatusNotice">
+          <span class="lesson-status-mark">✓</span>
+          <div class="lesson-status-copy">
+            <strong>Your Introduction has been submitted.</strong>
+            <p>Your responses are now read-only while your mentor prayerfully reviews them.</p>
+          </div>
+        </section>
+        <section class="mentor-return-intro" hidden id="mentorReturnIntro">
+          <span class="section-label">Your Mentor Has Replied</span>
+          <h2>Walk back through the Introduction with your mentor.</h2>
+          <p>Your responses remain read-only. Your mentor’s written encouragement is gathered below so you can receive it carefully before Day 1 unlocks.</p>
+        </section>
         <section class="opening-note">
           <p class="drop-cap">
             There is a passage in the New Testament that contains one of the most quietly radical
@@ -198,6 +235,7 @@
           </div>
           <div class="answer-feedback" id="q1Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="introduction-q1" hidden id="livingMarginQ1"></aside>
 
         <div class="ornament" aria-hidden="true"><span></span></div>
 
@@ -245,6 +283,8 @@
             honest, loving correction and guidance as you grow.
           </p>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="introduction-q2" hidden id="livingMarginQ2"></aside>
+        <section class="inline-mentor-response" data-response-key="response1" hidden id="mentorInlineResponse1"></section>
 
         <section class="content-section">
           <span class="section-label">You Grow by Going Deeper, Not Moving Beyond</span>
@@ -276,12 +316,14 @@
           <h2>Complete the thought</h2>
           <p class="question-prompt">
             According to the introduction, Paul's answer to our struggle is not a new set of
-            techniques for trying harder, but rather
-            <input class="inline-input" type="text" id="q3" autocomplete="off" aria-label="Fill in the blank">.
+            techniques for trying harder, but rather a
+            <input class="inline-input" type="text" id="q3a" autocomplete="off" aria-label="First word of the blank" size="8">
+            <input class="inline-input" type="text" id="q3b" autocomplete="off" aria-label="Second word of the blank" size="10">.
           </p>
           <p class="question-help">Hint: look back at the paragraph just above this question.</p>
           <div class="answer-feedback" id="q3Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="introduction-q3" hidden id="livingMarginQ3"></aside>
 
         <section class="content-section">
           <span class="section-label">What Romans 6:6–7 Is Actually Saying</span>
@@ -322,6 +364,8 @@
           <p class="question-help">What questions does that raise for you personally? Write as much or as little as you like. There are no wrong answers here. This is the beginning of the conversation.</p>
           <textarea id="q4" rows="8" placeholder="Begin writing here..."></textarea>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="introduction-q4" hidden id="livingMarginQ4"></aside>
+        <section class="inline-mentor-response" data-response-key="response2" hidden id="mentorInlineResponse2"></section>
 
         <section class="content-section">
           <span class="section-label">What You Will Discover in These 40 Days</span>
@@ -368,6 +412,8 @@
           </div>
           <div class="answer-feedback" id="q5Feedback" hidden></div>
         </section>
+
+        <aside class="lesson-living-margin" data-passage-id="introduction-q5" hidden id="livingMarginQ5"></aside>
 
         <section class="content-section">
           <span class="section-label">This Study Offers No Shortcuts, But Something Better</span>
@@ -416,6 +462,15 @@
             <label><input type="radio" name="q6" value="d"><span>D. A theological education designed primarily for people with seminary training.</span></label>
           </div>
           <div class="answer-feedback" id="q6Feedback" hidden></div>
+        </section>
+        <aside class="lesson-living-margin" data-passage-id="introduction-q6" hidden id="livingMarginQ6"></aside>
+        <section class="inline-mentor-response" data-response-key="response3" hidden id="mentorInlineResponse3"></section>
+
+        <section class="mentor-return-complete" hidden id="mentorReturnComplete">
+          <span class="section-label">After You Have Read</span>
+          <h2>Continue when you are ready.</h2>
+          <p>Opening and reading this response completes the mentor interaction for the Introduction and unlocks Day 1.</p>
+          <button class="primary-button" id="completeMentorReview" type="button">I Have Read My Mentor’s Response</button>
         </section>
 
         <section class="welcome-section">
@@ -469,7 +524,6 @@
       <h2 id="modalTitle">Your introduction has been sent to your mentor.</h2>
       <p>Your mentor will prayerfully read what you shared and respond inside your course. We’ll send you an email when that response is ready. Day 1 will unlock after you have read your mentor’s response.</p>
       <div class="modal-actions">
-        <button class="secondary-button" type="button" id="closeModal">Return to introduction</button>
         <button class="primary-button" type="button" id="returnToDashboard">Return to dashboard</button>
       </div>
     </section>
@@ -477,20 +531,26 @@
 
   <script>
     const STORAGE_KEY = "project-emmaus-introduction-v3";
+    const LESSON_ID = "introduction";
+    const SUBMISSION_KEY = emmausKeys(LESSON_ID).submission;
+    const MENTOR_RESPONSE_KEY = emmausKeys(LESSON_ID).mentorResponse;
+    const STUDENT_REPLY_KEY = emmausKeys(LESSON_ID).studentReply;
     const saveState = document.getElementById("saveState");
     const readingProgressFill = document.getElementById("readingProgressFill");
     const completionPercent = document.getElementById("completionPercent");
     const meterRing = document.getElementById("meterRing");
     const modalBackdrop = document.getElementById("modalBackdrop");
-    const q3Input = document.getElementById("q3");
+    const q3aInput = document.getElementById("q3a");
+    const q3bInput = document.getElementById("q3b");
     const q3SourceAnswer = document.getElementById("q3SourceAnswer");
-    const inputs = [...document.querySelectorAll('input[type="radio"], textarea, #q3')];
+    const inputs = [...document.querySelectorAll('input[type="radio"], textarea, #q3a, #q3b')];
 
     function readFormState() {
       return {
         q1: document.querySelector('input[name="q1"]:checked')?.value || "",
         q2: document.getElementById("q2").value,
-        q3: document.getElementById("q3").value,
+        q3a: q3aInput.value,
+        q3b: q3bInput.value,
         q4: document.getElementById("q4").value,
         q5: document.querySelector('input[name="q5"]:checked')?.value || "",
         q6: document.querySelector('input[name="q6"]:checked')?.value || ""
@@ -505,7 +565,8 @@
         if (input) input.checked = true;
       });
       document.getElementById("q2").value = data.q2 || "";
-      document.getElementById("q3").value = data.q3 || "";
+      q3aInput.value = data.q3a || "";
+      q3bInput.value = data.q3b || "";
       document.getElementById("q4").value = data.q4 || "";
       updateFeedback();
       updateCompletion();
@@ -525,6 +586,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(readFormState()));
+        emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.IN_PROGRESS);
         showSaved();
         updateCompletion();
       }, 450);
@@ -543,9 +605,10 @@
       return value.trim().toLowerCase().replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
     }
 
-    function q3IsCorrect(value) {
-      const answer = normalize(value);
-      return answer === "a solid foundation that does not shift" || answer === "solid foundation that does not shift" || answer === "a solid foundation" || answer === "solid foundation";
+    function q3IsCorrect(a, b) {
+      const wordA = normalize(a || "");
+      const wordB = normalize(b || "");
+      return wordA === "solid" && wordB === "foundation";
     }
 
     function clearQ3SourceHighlight() {
@@ -553,8 +616,9 @@
     }
 
     function revealQ3SourceAnswer() {
-      const value = q3Input.value;
-      if (!value.trim() || q3IsCorrect(value)) {
+      const a = q3aInput.value;
+      const b = q3bInput.value;
+      if ((!a.trim() && !b.trim()) || q3IsCorrect(a, b)) {
         clearQ3SourceHighlight();
         return;
       }
@@ -577,12 +641,14 @@
         ? "Correct. Paul points to death with Christ, not insufficient effort, as the foundation of freedom from sin."
         : "Look again at Romans 6:6–7. Paul does not say that greater effort is the primary answer; he points to the old self being crucified with Christ.", q1 === "false");
 
-      const q3 = q3Input.value;
-      const q3Correct = q3IsCorrect(q3);
-      setFeedback("q3Feedback", !q3.trim() ? "" : q3Correct
+      const q3a = q3aInput.value;
+      const q3b = q3bInput.value;
+      const q3Correct = q3IsCorrect(q3a, q3b);
+      const q3HasInput = Boolean(q3a.trim() || q3b.trim());
+      setFeedback("q3Feedback", !q3HasInput ? "" : q3Correct
         ? "Correct. Paul gives us a solid foundation that does not shift."
         : "Take another look at the paragraph above. The correct words have been highlighted for you.", q3Correct);
-      if (!q3.trim() || q3Correct) clearQ3SourceHighlight();
+      if (!q3HasInput || q3Correct) clearQ3SourceHighlight();
 
       const q5 = document.querySelector('input[name="q5"]:checked')?.value;
       setFeedback("q5Feedback", !q5 ? "" : q5 === "false"
@@ -600,7 +666,7 @@
       const completed = [
         Boolean(state.q1),
         state.q2.trim().length >= 10,
-        q3IsCorrect(state.q3),
+        q3IsCorrect(state.q3a, state.q3b),
         state.q4.trim().length >= 10,
         Boolean(state.q5),
         Boolean(state.q6)
@@ -622,12 +688,14 @@
       input.addEventListener("change", () => { saveForm(); updateFeedback(); });
     });
 
-    q3Input.addEventListener("blur", revealQ3SourceAnswer);
-    q3Input.addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        revealQ3SourceAnswer();
-      }
+    [q3aInput, q3bInput].forEach(input => {
+      input.addEventListener("blur", revealQ3SourceAnswer);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          revealQ3SourceAnswer();
+        }
+      });
     });
 
     function continueLater() {
@@ -653,7 +721,7 @@
       const missing = [];
       if (!state.q1) missing.push("Question 1");
       if (state.q2.trim().length < 10) missing.push("Question 2");
-      if (!q3IsCorrect(state.q3)) missing.push("Question 3");
+      if (!q3IsCorrect(state.q3a, state.q3b)) missing.push("Question 3");
       if (state.q4.trim().length < 10) missing.push("Question 4");
       if (!state.q5) missing.push("Question 5");
       if (!state.q6) missing.push("Question 6");
@@ -662,18 +730,141 @@
         return;
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ lesson: LESSON_ID, submittedAt: new Date().toISOString(), responses: state }));
+      emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.SUBMITTED);
+      applySubmittedState();
       modalBackdrop.hidden = false;
       document.body.style.overflow = "hidden";
     });
 
-    function closeModal() {
-      modalBackdrop.hidden = true;
-      document.body.style.overflow = "";
+    function applySubmittedState() {
+      const submitted = Boolean(localStorage.getItem(SUBMISSION_KEY));
+      document.body.classList.toggle('is-submitted', submitted);
+      const notice = document.getElementById('lessonStatusNotice');
+      if (notice) notice.hidden = !submitted;
+      inputs.forEach(input => input.disabled = submitted);
+      if (submitted) {
+        const lessonActions = document.querySelector('.lesson-actions');
+        if (lessonActions) lessonActions.hidden = true;
+        const submissionNote = document.querySelector('.submission-note');
+        if (submissionNote) submissionNote.hidden = true;
+      }
     }
 
-    document.getElementById("closeModal").addEventListener("click", closeModal);
+    function escapeMentorHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[ch]));
+    }
+    function readStudentReplies() {
+      try { return JSON.parse(localStorage.getItem(STUDENT_REPLY_KEY)) || { responses: {}, margin: {} }; }
+      catch { return { responses: {}, margin: {} }; }
+    }
+    function saveStudentReply(kind, key, text) {
+      const data = readStudentReplies();
+      data[kind][key] = text;
+      data.savedAt = new Date().toISOString();
+      localStorage.setItem(STUDENT_REPLY_KEY, JSON.stringify(data));
+    }
+    function replyBoxHtml(kind, key, savedReplies) {
+      const boxId = `reply-${kind}-${key}`;
+      const existing = escapeMentorHtml((savedReplies[kind] && savedReplies[kind][key]) || '');
+      return `<div class="student-reply-box">
+        <label for="${boxId}">Reply to your mentor</label>
+        <textarea id="${boxId}" class="student-reply-input" data-kind="${kind}" data-key="${key}" rows="3" placeholder="Write your reply here...">${existing}</textarea>
+        <button type="button" class="text-button student-reply-save" data-kind="${kind}" data-key="${key}">Save Reply</button>
+        <span class="student-reply-saved" hidden>Saved</span>
+      </div>`;
+    }
+    function wireReplyBoxes(container) {
+      container.querySelectorAll('.student-reply-save').forEach(button => button.addEventListener('click', () => {
+        const kind = button.dataset.kind; const key = button.dataset.key;
+        const textarea = container.querySelector(`.student-reply-input[data-kind="${kind}"][data-key="${key}"]`);
+        saveStudentReply(kind, key, textarea.value.trim());
+        const savedLabel = button.nextElementSibling;
+        if (savedLabel) { savedLabel.hidden = false; setTimeout(() => { savedLabel.hidden = true; }, 2000); }
+      }));
+    }
+    function renderInlineMentorResponse(container, text, title, responseKey) {
+      if (!container || !text) return;
+      const savedReplies = readStudentReplies();
+      container.innerHTML = `<span class="section-label">A Word From Your Mentor</span><h3>${escapeMentorHtml(title)}</h3><p class="mentor-inline-copy">${escapeMentorHtml(text)}</p>${replyBoxHtml('responses', responseKey, savedReplies)}`;
+      container.hidden = false;
+      wireReplyBoxes(container);
+    }
+    function mentorInlineNoteHtml(item, index) {
+      const noteId = `intro-inline-note-${index}-${String(item.id || index).replace(/[^a-zA-Z0-9_-]/g, '')}`;
+      const savedReplies = readStudentReplies();
+      const marginKey = String(item.id || `${item.passageId || 'passage'}-${index}`);
+      return `<article class="inline-margin-note">
+        <button class="inline-margin-toggle" type="button" aria-expanded="false" aria-controls="${noteId}">
+          <span>Read your mentor's note</span><span class="note-caret" aria-hidden="true">\u2304</span>
+        </button>
+        <div class="inline-margin-panel" id="${noteId}" hidden>
+          <blockquote>\u201c${escapeMentorHtml(item.quote || 'The words you shared')}\u201d</blockquote>
+          <p>${escapeMentorHtml(item.note || '')}</p>
+          ${replyBoxHtml('margin', marginKey, savedReplies)}
+        </div>
+      </article>`;
+    }
+    function wireMarginToggles(container) {
+      container.querySelectorAll('.inline-margin-toggle').forEach(button => button.addEventListener('click', () => {
+        const note = button.closest('.inline-margin-note');
+        const panel = note.querySelector('.inline-margin-panel');
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+        note.classList.toggle('is-open', !open);
+      }));
+      wireReplyBoxes(container);
+    }
+    function renderLessonLivingMargin(container, interactions) {
+      if (!container || !interactions.length) return;
+      container.innerHTML = interactions.map((item, index) => mentorInlineNoteHtml(item, index)).join('');
+      container.hidden = false;
+      wireMarginToggles(container);
+    }
+    function showReturnedMentorResponse() {
+      let responsePackage = null;
+      try { responsePackage = JSON.parse(localStorage.getItem(MENTOR_RESPONSE_KEY)); } catch {}
+      const status = emmausGetLessonStatus(LESSON_ID);
+      if (!responsePackage || (status !== EMMAUS_STATUS.MENTOR_REPLIED && status !== EMMAUS_STATUS.COMPLETED)) return;
+
+      document.body.classList.add('mentor-review-mode', 'is-submitted');
+      inputs.forEach(input => input.disabled = true);
+      const notice = document.getElementById('lessonStatusNotice');
+      if (notice) notice.hidden = true;
+      document.getElementById('mentorReturnIntro').hidden = false;
+      document.getElementById('mentorReturnComplete').hidden = false;
+      const lessonActions = document.querySelector('.lesson-actions');
+      if (lessonActions) lessonActions.hidden = true;
+      const submissionNote = document.querySelector('.submission-note');
+      if (submissionNote) submissionNote.hidden = true;
+
+      const responses = responsePackage.responses || {};
+      const interactions = Array.isArray(responsePackage.interactions) ? responsePackage.interactions : [];
+      const normalizePassageId = value => String(value || '').trim().toLowerCase();
+      const byPassage = (...passageIds) => {
+        const accepted = new Set(passageIds.map(normalizePassageId));
+        return interactions.filter(item => accepted.has(normalizePassageId(item.passageId)));
+      };
+
+      renderLessonLivingMargin(document.getElementById('livingMarginQ1'), byPassage('introduction-q1'));
+      renderLessonLivingMargin(document.getElementById('livingMarginQ2'), byPassage('introduction-q2'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse1'), responses.response1, 'Your mentor\u2019s response to what you want to gain from this study', 'response1');
+      renderLessonLivingMargin(document.getElementById('livingMarginQ3'), byPassage('introduction-q3'));
+      renderLessonLivingMargin(document.getElementById('livingMarginQ4'), byPassage('introduction-q4'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse2'), responses.response2, 'Your mentor\u2019s response to your understanding of dying with Christ', 'response2');
+      renderLessonLivingMargin(document.getElementById('livingMarginQ5'), byPassage('introduction-q5'));
+      renderLessonLivingMargin(document.getElementById('livingMarginQ6'), byPassage('introduction-q6'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse3'), responses.response3, 'Your mentor\u2019s response to what you understood about this journey', 'response3');
+
+      document.getElementById('completeMentorReview').onclick = () => {
+        emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.COMPLETED);
+        window.location.href = 'index.html';
+      };
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
     document.getElementById("returnToDashboard").addEventListener("click", () => { window.location.href = "index.html"; });
-    modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) closeModal(); });
     window.addEventListener("scroll", updateReadingProgress, { passive: true });
 
     try {
@@ -685,6 +876,8 @@
     updateReadingProgress();
     updateFeedback();
     updateCompletion();
+    applySubmittedState();
+    showReturnedMentorResponse();
   </script>
 </body>
 </html>

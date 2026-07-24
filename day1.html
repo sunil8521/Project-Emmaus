@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Emmaus | Day 1</title>
   <link rel="stylesheet" href="css/platform.css">
+  <script src="js/course-data.js?v=20260725-1"></script>
   <style>
     .study-audio {
       margin: 0 auto 3.5rem;
@@ -87,6 +88,23 @@
       background: rgba(239, 245, 248, 0.82);
     }
     .lesson-status-notice[hidden] { display: none; }
+    .mentor-return-intro,.mentor-return-complete{margin:0 auto 3rem;padding:1.5rem 1.65rem;max-width:760px;border:1px solid rgba(184,145,66,.35);border-radius:14px;background:#fffaf0}
+    .mentor-return-intro h2,.mentor-return-complete h2{margin:.25rem 0 .5rem;color:#173653;font-family:Georgia,'Times New Roman',serif}
+    .mentor-return-intro p,.mentor-return-complete p{margin:0;color:#5f6d78;line-height:1.65}
+    .mentor-return-complete{text-align:center}.mentor-return-complete .primary-button{margin-top:1rem}
+    .inline-mentor-response{margin:1.5rem 0 3rem;padding:1.5rem 1.65rem;border:1px solid rgba(23,54,83,.14);border-radius:14px;background:#f8fafb}
+    .inline-mentor-response[hidden]{display:none}
+    .inline-mentor-response .section-label{display:block;margin-bottom:.45rem}
+    .inline-mentor-response h3{margin:.15rem 0 .65rem;color:#173653;font-family:Georgia,'Times New Roman',serif;font-size:1.45rem}
+    .inline-mentor-response .mentor-inline-copy{margin:0;padding:1.2rem 1.35rem;border-left:3px solid rgba(169,130,53,.55);background:#fffdf8;color:#314555;font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.75}
+    .student-reply-box{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(169,130,53,.22)}
+    .student-reply-box label{display:block;margin-bottom:.5rem;font-weight:700;color:#173653;font-size:.92rem}
+    .student-reply-input{width:100%;box-sizing:border-box;padding:.75rem .9rem;border:1px solid rgba(23,54,83,.18);border-radius:8px;font-family:inherit;font-size:.95rem;color:#314555;resize:vertical}
+    .student-reply-save{margin-top:.5rem;color:#173653;font-weight:700}
+    .student-reply-saved{margin-left:.6rem;color:#1d6b3c;font-size:.85rem;font-weight:700}
+    body.mentor-review-mode .lesson-actions,body.mentor-review-mode .submission-note,body.mentor-review-mode .completion-card{display:none}
+    .inline-margin-note{margin-top:.75rem}.inline-margin-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border:1px solid rgba(169,130,53,.32);border-radius:10px;background:#fffaf0;color:#173653;font-weight:700;cursor:pointer;text-align:left}.inline-margin-toggle:hover,.inline-margin-toggle:focus-visible{background:#fff6e3}.inline-margin-toggle .note-caret{transition:transform .18s ease}.inline-margin-note.is-open .note-caret{transform:rotate(180deg)}.inline-margin-panel{margin-top:.65rem;padding:1.1rem 1.2rem;border:1px solid rgba(169,130,53,.28);border-radius:10px;background:#fffdf8}.inline-margin-panel blockquote{margin:0 0 .65rem;color:#66727c;font-style:italic}.inline-margin-panel p{margin:0;color:#314555;line-height:1.7}
+    .lesson-living-margin{margin:1rem 0 0}.lesson-living-margin[hidden]{display:none}.lesson-living-margin .inline-margin-note{margin:0 0 .75rem}.lesson-living-margin .inline-margin-note:last-child{margin-bottom:0}
     .lesson-status-mark {
       width: 28px;
       height: 28px;
@@ -216,6 +234,11 @@
             <p id="lessonStatusText">Your responses are now read-only, but you may return to this lesson and listen to the conversation at any time.</p>
           </div>
         </section>
+        <section class="mentor-return-intro" hidden id="mentorReturnIntro">
+          <span class="section-label">Your Mentor Has Replied</span>
+          <h2>Walk back through Day 1 with your mentor.</h2>
+          <p>Your responses remain read-only. Your mentor’s written encouragement is gathered below so you can receive it carefully before Day 2 unlocks.</p>
+        </section>
 
         <section class="opening-note">
           <p class="drop-cap">Here is a question worth considering before you read another word: what if the reason so many sincere, well-meaning people never experience the freedom the gospel promises is not that they haven't tried hard enough, but that the message they have been trying to apply is blurry?</p>
@@ -245,6 +268,8 @@
           </div>
           <div class="answer-feedback" id="q1Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="day1-q1" hidden id="livingMarginQ1"></aside>
+        <section class="inline-mentor-response" data-response-key="response1" hidden id="mentorInlineResponse1"></section>
 
         <section class="content-section">
           <span class="section-label">The Gospel Is News, Not Advice</span>
@@ -269,6 +294,7 @@
           </div>
           <div class="answer-feedback" id="q2Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="day1-q2" hidden id="livingMarginQ2"></aside>
 
         <section class="content-section">
           <p>Notice what Paul calls “of first importance,” first in priority, first in rank, first in power. And notice what this first-importance message actually contains. Not a call to action. Not a principle to follow. Not advice on how to live better. The gospel is an announcement about two specific historical events, the death of Jesus for our sins and his resurrection from the dead, that happened outside Jerusalem two thousand years ago.</p>
@@ -284,6 +310,7 @@
           </div>
           <div class="answer-feedback" id="q3Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="day1-q3" hidden id="livingMarginQ3"></aside>
 
         <section class="content-section">
           <span class="section-label">The Gospel Isn't Just the Door; It's the Foundation</span>
@@ -304,6 +331,8 @@
           </div>
           <div class="answer-feedback" id="q4Feedback" hidden></div>
         </section>
+        <aside class="lesson-living-margin" data-passage-id="day1-q4" hidden id="livingMarginQ4"></aside>
+        <section class="inline-mentor-response" data-response-key="response2" hidden id="mentorInlineResponse2"></section>
 
         <section class="content-section">
           <span class="section-label">Going Deeper, Not Moving On</span>
@@ -327,6 +356,15 @@
           <h2>In your own words, write out the gospel in two sentences based on what you have read in 1 Corinthians 15:3–4. Then add one sentence about why getting this clear matters for your own life or for someone you are hoping to help.</h2>
           <textarea id="q5" rows="10" placeholder="Begin writing here..."></textarea>
           <p class="question-help">Your mentor will read this carefully. This is the foundation everything else will be built on.</p>
+        </section>
+        <aside class="lesson-living-margin" data-passage-id="day1-q5" hidden id="livingMarginQ5"></aside>
+        <section class="inline-mentor-response" data-response-key="response3" hidden id="mentorInlineResponse3"></section>
+
+        <section class="mentor-return-complete" hidden id="mentorReturnComplete">
+          <span class="section-label">After You Have Read</span>
+          <h2>Continue when you are ready.</h2>
+          <p>Opening and reading this response completes the mentor interaction for Day 1 and unlocks Day 2.</p>
+          <button class="primary-button" id="completeMentorReview" type="button">I Have Read My Mentor’s Response</button>
         </section>
 
         <section class="what-happens-next">
@@ -357,13 +395,16 @@
       <div class="modal-mark">✓</div><span class="section-label">Day 1 Submitted</span>
       <h2 id="modalTitle">Today's study is complete.</h2>
       <p>Your responses have been saved and shared with your mentor. We’ll send you an email when your mentor replies inside your course.</p>
-      <div class="modal-actions"><button class="secondary-button" type="button" id="closeModal">Return to Day 1</button><button class="primary-button" type="button" id="returnToDashboard">Return to dashboard</button></div>
+      <div class="modal-actions"><button class="primary-button" type="button" id="returnToDashboard">Return to dashboard</button></div>
     </section>
   </div>
 
   <script>
     const STORAGE_KEY = 'project-emmaus-day-1-v1';
     const SUBMISSION_KEY = 'project-emmaus-day-1-submission-v1';
+    const LESSON_ID = 'day1';
+    const MENTOR_RESPONSE_KEY = emmausKeys(LESSON_ID).mentorResponse;
+    const STUDENT_REPLY_KEY = emmausKeys(LESSON_ID).studentReply;
     const saveState = document.getElementById('saveState');
     const readingProgressFill = document.getElementById('readingProgressFill');
     const modalBackdrop = document.getElementById('modalBackdrop');
@@ -482,6 +523,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(readState()));
+        emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.IN_PROGRESS);
         saveState.classList.remove('saving');
         saveState.innerHTML = '<span class="save-dot"></span>All changes saved';
         updateFeedback(); updateCompletion();
@@ -493,10 +535,10 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ lesson:'day1', submittedAt:new Date().toISOString(), responses:state }));
       localStorage.setItem('project-emmaus-current-completion','day1-submitted');
+      emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.SUBMITTED);
       applySubmittedState();
       modalBackdrop.hidden = false;
     });
-    document.getElementById('closeModal').addEventListener('click', () => modalBackdrop.hidden = true);
     document.getElementById('returnToDashboard').addEventListener('click', () => location.href = 'index.html');
     document.getElementById('submittedDashboard').addEventListener('click', () => location.href = 'index.html');
     ['continueLaterTop','continueLaterBottom'].forEach(id => document.getElementById(id).addEventListener('click', () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(readState())); location.href='index.html'; }));
@@ -528,6 +570,122 @@
 
     try { writeState(JSON.parse(localStorage.getItem(STORAGE_KEY))); } catch(e) { updateCompletion(); }
     applySubmittedState();
+
+    function escapeMentorHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[ch]));
+    }
+    function readStudentReplies() {
+      try { return JSON.parse(localStorage.getItem(STUDENT_REPLY_KEY)) || { responses: {}, margin: {} }; }
+      catch { return { responses: {}, margin: {} }; }
+    }
+    function saveStudentReply(kind, key, text) {
+      const data = readStudentReplies();
+      data[kind][key] = text;
+      data.savedAt = new Date().toISOString();
+      localStorage.setItem(STUDENT_REPLY_KEY, JSON.stringify(data));
+    }
+    function replyBoxHtml(kind, key, savedReplies) {
+      const boxId = `reply-${kind}-${key}`;
+      const existing = escapeMentorHtml((savedReplies[kind] && savedReplies[kind][key]) || '');
+      return `<div class="student-reply-box">
+        <label for="${boxId}">Reply to your mentor</label>
+        <textarea id="${boxId}" class="student-reply-input" data-kind="${kind}" data-key="${key}" rows="3" placeholder="Write your reply here...">${existing}</textarea>
+        <button type="button" class="text-button student-reply-save" data-kind="${kind}" data-key="${key}">Save Reply</button>
+        <span class="student-reply-saved" hidden>Saved</span>
+      </div>`;
+    }
+    function wireReplyBoxes(container) {
+      container.querySelectorAll('.student-reply-save').forEach(button => button.addEventListener('click', () => {
+        const kind = button.dataset.kind; const key = button.dataset.key;
+        const textarea = container.querySelector(`.student-reply-input[data-kind="${kind}"][data-key="${key}"]`);
+        saveStudentReply(kind, key, textarea.value.trim());
+        const savedLabel = button.nextElementSibling;
+        if (savedLabel) { savedLabel.hidden = false; setTimeout(() => { savedLabel.hidden = true; }, 2000); }
+      }));
+    }
+    function renderInlineMentorResponse(container, text, title, responseKey) {
+      if (!container || !text) return;
+      const savedReplies = readStudentReplies();
+      container.innerHTML = `<span class="section-label">A Word From Your Mentor</span><h3>${escapeMentorHtml(title)}</h3><p class="mentor-inline-copy">${escapeMentorHtml(text)}</p>${replyBoxHtml('responses', responseKey, savedReplies)}`;
+      container.hidden = false;
+      wireReplyBoxes(container);
+    }
+    function mentorInlineNoteHtml(item, index) {
+      const noteId = `day1-inline-note-${index}-${String(item.id || index).replace(/[^a-zA-Z0-9_-]/g, '')}`;
+      const savedReplies = readStudentReplies();
+      const marginKey = String(item.id || `${item.passageId || 'passage'}-${index}`);
+      return `<article class="inline-margin-note">
+        <button class="inline-margin-toggle" type="button" aria-expanded="false" aria-controls="${noteId}">
+          <span>Read your mentor's note</span><span class="note-caret" aria-hidden="true">\u2304</span>
+        </button>
+        <div class="inline-margin-panel" id="${noteId}" hidden>
+          <blockquote>\u201c${escapeMentorHtml(item.quote || 'The words you shared')}\u201d</blockquote>
+          <p>${escapeMentorHtml(item.note || '')}</p>
+          ${replyBoxHtml('margin', marginKey, savedReplies)}
+        </div>
+      </article>`;
+    }
+    function wireMarginToggles(container) {
+      container.querySelectorAll('.inline-margin-toggle').forEach(button => button.addEventListener('click', () => {
+        const note = button.closest('.inline-margin-note');
+        const panel = note.querySelector('.inline-margin-panel');
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+        note.classList.toggle('is-open', !open);
+      }));
+      wireReplyBoxes(container);
+    }
+    function renderLessonLivingMargin(container, interactions) {
+      if (!container || !interactions.length) return;
+      container.innerHTML = interactions.map((item, index) => mentorInlineNoteHtml(item, index)).join('');
+      container.hidden = false;
+      wireMarginToggles(container);
+    }
+    function showReturnedMentorResponse() {
+      let responsePackage = null;
+      try { responsePackage = JSON.parse(localStorage.getItem(MENTOR_RESPONSE_KEY)); } catch {}
+      const status = emmausGetLessonStatus(LESSON_ID);
+      if (!responsePackage || (status !== EMMAUS_STATUS.MENTOR_REPLIED && status !== EMMAUS_STATUS.COMPLETED)) return;
+
+      document.body.classList.add('mentor-review-mode', 'is-submitted');
+      controls.forEach(control => control.disabled = true);
+      lessonStatusNotice.hidden = true;
+      document.getElementById('mentorReturnIntro').hidden = false;
+      document.getElementById('mentorReturnComplete').hidden = false;
+      const lessonActions = document.querySelector('.lesson-actions');
+      if (lessonActions) lessonActions.hidden = true;
+      const submissionNote = document.querySelector('.submission-note');
+      if (submissionNote) submissionNote.hidden = true;
+      const completionCard = document.querySelector('.completion-card');
+      if (completionCard) completionCard.hidden = true;
+      const whatHappensNext = document.querySelector('.what-happens-next');
+      if (whatHappensNext) whatHappensNext.hidden = true;
+
+      const responses = responsePackage.responses || {};
+      const interactions = Array.isArray(responsePackage.interactions) ? responsePackage.interactions : [];
+      const normalizePassageId = value => String(value || '').trim().toLowerCase();
+      const byPassage = (...passageIds) => {
+        const accepted = new Set(passageIds.map(normalizePassageId));
+        return interactions.filter(item => accepted.has(normalizePassageId(item.passageId)));
+      };
+
+      renderLessonLivingMargin(document.getElementById('livingMarginQ1'), byPassage('day1-q1'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse1'), responses.response1, 'Your mentor\u2019s response to your understanding of the gospel\u2019s priority', 'response1');
+      renderLessonLivingMargin(document.getElementById('livingMarginQ2'), byPassage('day1-q2'));
+      renderLessonLivingMargin(document.getElementById('livingMarginQ3'), byPassage('day1-q3'));
+      renderLessonLivingMargin(document.getElementById('livingMarginQ4'), byPassage('day1-q4'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse2'), responses.response2, 'Your mentor\u2019s response to how the gospel sustains believers', 'response2');
+      renderLessonLivingMargin(document.getElementById('livingMarginQ5'), byPassage('day1-q5'));
+      renderInlineMentorResponse(document.getElementById('mentorInlineResponse3'), responses.response3, 'Your mentor\u2019s response to your own words on the gospel', 'response3');
+
+      document.getElementById('completeMentorReview').onclick = () => {
+        emmausSetLessonStatus(LESSON_ID, EMMAUS_STATUS.COMPLETED);
+        window.location.href = 'index.html';
+      };
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    showReturnedMentorResponse();
   </script>
 </body>
 </html>

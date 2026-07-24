@@ -58,7 +58,32 @@
       <p>Setting Captives Free Academy</p>
       <span>Learning to live in the power of the gospel every day.</span>
     </footer>
+    <div style="text-align:center; padding: 1.5rem 0; opacity: 0.6;">
+      <button type="button" id="clearTestDataButton" style="background:none; border:1px solid #999; border-radius:6px; padding:.4rem .8rem; font-size:.8rem; cursor:pointer; color:#555;">
+        Testing Only &mdash; Clear All Saved Data
+      </button>
+    </div>
   </div>
-  <script src="js/journey.js?v=20260722-3"></script>
+  <script src="js/course-data.js?v=20260725-1"></script>
+  <script src="js/journey.js?v=20260725-1"></script>
+  <script>
+    document.getElementById('clearTestDataButton').addEventListener('click', () => {
+      const confirmed = window.confirm(
+        'Clear ALL saved Project Emmaus test data?\n\n' +
+        'This wipes every student answer, mentor response, and progress state in this browser, ' +
+        'for every lesson, so testing can start over from a blank slate. This cannot be undone.'
+      );
+      if (!confirmed) return;
+      const projectKeys = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (key && (key.startsWith('project-emmaus-') || key.startsWith('emmaus-'))) {
+          projectKeys.push(key);
+        }
+      }
+      projectKeys.forEach(key => localStorage.removeItem(key));
+      window.location.replace(`index.html?reset=${Date.now()}`);
+    });
+  </script>
 </body>
 </html>

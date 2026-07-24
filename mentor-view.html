@@ -7,6 +7,7 @@
 <title>Project Emmaus | Mentor View</title>
 <link href="css/platform.css" rel="stylesheet"/>
 <link href="css/mentor.css" rel="stylesheet"/>
+<script src="js/course-data.js?v=20260725-1"></script>
 </head>
 <body class="mentor-body">
 <div class="app-shell">
@@ -26,9 +27,9 @@
 <main class="mentor-main">
 <section class="mentor-hero">
 <span class="mentor-eyebrow">The Emmaus Conversation</span>
-<p class="mentor-submission">Day 3 submission</p>
+<p class="mentor-submission" id="mentorSubmissionLine">Submission</p>
 <h1>Jody Cleveland</h1>
-<p class="mentor-course">40-Day Journey Into Gospel Growth and Freedom</p>
+<p class="mentor-course" id="mentorCourseLine">40-Day Journey Into Gospel Growth and Freedom</p>
 <div class="prayer-invitation">
 <span aria-hidden="true" class="prayer-leaf">◆</span>
 <p><strong>Before you begin</strong><br/>Read slowly. Pray for wisdom. Listen carefully. Respond with truth and love.</p>
@@ -37,15 +38,15 @@
 <div class="mentor-layout">
 <aside aria-label="Mentor review navigation" class="mentor-sidebar">
 <div class="student-card">
-<div class="student-initials">SJ</div>
+<div class="student-initials">JC</div>
 <div>
 <strong>Jody Cleveland</strong>
 <span>Student since July 2026</span>
 </div>
 </div>
 <nav class="mentor-nav">
-<a href="#read">1. Read Jody's lesson</a>
-<a href="#summary">2. What Jody shared</a>
+<a href="#read">1. Read the lesson</a>
+<a href="#summary">2. What was shared</a>
 <a href="#discernment">3. Spiritual discernment</a>
 <a href="#responses">4. Respond personally</a>
 <a href="#audio">5. Record audio</a>
@@ -56,40 +57,15 @@
 <article class="mentor-page">
 <section class="mentor-section" id="read">
 <span class="section-label">Read First</span>
-<h2>What Jody Shared Today</h2>
-<p class="section-intro">Her words are presented as a personal journal, not an assignment to grade. Read all five before beginning your response.</p>
-<div class="journal-response" data-response="1">
-<div class="question-number">Understanding 1</div>
-<h3>True or False: Justification means God looked at your life and determined you were good enough to be declared righteous.</h3>
-<blockquote class="selectable-passage" data-passage-id="day3-q1" id="studentAnswerQ1">No Day Three response has been submitted yet.</blockquote>
-</div>
-<div class="journal-response" data-response="2">
-<div class="question-number">Understanding 2</div>
-<h3>When Paul says righteousness comes “apart from the law,” what does he mean?</h3>
-<blockquote class="selectable-passage" data-passage-id="day3-q2" id="studentAnswerQ2">No Day Three response has been submitted yet.</blockquote>
-</div>
-<div class="journal-response" data-response="3">
-<div class="question-number">Understanding 3</div>
-<h3>According to Romans 3:24, we are justified __________ by His grace.</h3>
-<blockquote class="selectable-passage" data-passage-id="day3-q3" id="studentAnswerQ3">No Day Three response has been submitted yet.</blockquote>
-</div>
-<div class="journal-response" data-response="4">
-<div class="question-number">Understanding 4</div>
-<h3>How does the cross satisfy both God's justice and His grace at the same time?</h3>
-<blockquote class="selectable-passage" data-passage-id="day3-q4" id="studentAnswerQ4">No Day Three response has been submitted yet.</blockquote>
-</div>
-<div class="journal-response" data-response="5">
-<div class="question-number">Reflection 5</div>
-<h3>Where in your life do you most need to stop living as though you are on probation with God, and what would it look like to rest in His final verdict instead?</h3>
-<blockquote class="selectable-passage" data-passage-id="day3-q5" id="studentAnswerQ5">No Day Three response has been submitted yet.</blockquote>
-</div>
-
+<h2 id="readHeading">What Jody Shared Today</h2>
+<p class="section-intro">Her words are presented as a personal journal, not an assignment to grade. Read each one before beginning your response.</p>
+<div id="journalResponses"></div>
 </section>
 <section class="mentor-section private-section" id="summary">
 <div class="private-heading"><span class="private-pill">Private</span><span class="section-label">AI-Assisted Summary</span></div>
 <h2>What Jody shared</h2>
 <p class="section-intro">This summary helps you listen carefully. Edit anything that does not accurately reflect Jody's words.</p>
-<textarea class="large-editor" id="aiSummary" rows="8">Complete Day 3 as the student, and Jody's actual submitted responses will be summarized here.</textarea>
+<textarea class="large-editor" id="aiSummary" rows="8"></textarea>
 <div class="editor-foot"><span>Generated from Jody's submitted responses</span><button class="text-button" id="restoreSummary" type="button">Restore original summary</button></div>
 </section>
 <section class="mentor-section private-section" id="discernment">
@@ -112,21 +88,7 @@
 <span class="section-label">Respond Personally</span>
 <h2>Reflect, then instruct from Scripture</h2>
 <p class="section-intro">Each draft begins with Jody's own words so she knows she has been heard. You remain responsible for every word shared.</p>
-<div class="response-composer">
-<div class="composer-heading"><span>Response to Jody’s understanding of justification</span><span class="scripture-suggestion">Suggested: Romans 3:21–26; 2 Corinthians 5:21</span></div>
-<textarea id="response1" placeholder="Respond to Jody’s understanding of justification..." rows="8"></textarea>
-<button class="draft-button" data-draft="1" type="button">Help Me Draft This</button>
-</div>
-<div class="response-composer">
-<div class="composer-heading"><span>Response to the gospel truth Jody identified</span><span class="scripture-suggestion">Suggested: Romans 5:1–2; Ephesians 2:8–9</span></div>
-<textarea id="response2" placeholder="Respond to the gospel truth Jody identified..." rows="8"></textarea>
-<button class="draft-button" data-draft="2" type="button">Help Me Draft This</button>
-</div>
-<div class="response-composer">
-<div class="composer-heading"><span>Response to Jody’s personal reflection</span><span class="scripture-suggestion">Suggested: Romans 8:1; Hebrews 10:19–23</span></div>
-<textarea id="response3" placeholder="Respond to Jody’s personal reflection..." rows="8"></textarea>
-<button class="draft-button" data-draft="3" type="button">Help Me Draft This</button>
-</div>
+<div id="responseComposers"></div>
 </section>
 <section class="mentor-section" id="audio">
 <span class="section-label">A Personal Word</span>
