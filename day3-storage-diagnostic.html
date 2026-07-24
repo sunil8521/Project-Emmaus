@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Emmaus | Day 3 Storage Diagnostic</title>
+<style>
+body{margin:0;background:#f6f3ec;color:#173653;font-family:Arial,sans-serif}
+main{max-width:900px;margin:40px auto;padding:0 20px}
+h1{font-family:Georgia,serif}
+.card{background:white;border:1px solid #d9d2c4;border-radius:12px;padding:20px;margin:18px 0}
+.status{font-weight:700;margin-bottom:10px}
+.ok{color:#1d6b3c}.missing{color:#9b2c2c}
+pre{white-space:pre-wrap;word-break:break-word;background:#f7f8fa;border-radius:8px;padding:14px;overflow:auto}
+button{background:#173653;color:white;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+small{color:#68737c}
+</style>
+</head>
+<body>
+<main>
+<h1>Day 3 Saved-Data Diagnostic</h1>
+<p>This page does not change or delete anything. It only shows whether the Day 3 mentor response and Living Margin note exist in this browser location.</p>
+<button onclick="location.reload()">Refresh Results</button>
+<div id="results"></div>
+</main>
+<script>
+const keys = [
+  ['Day 3 mentor response package','project-emmaus-day-3-mentor-response-v1'],
+  ['Day 3 separate Living Margin notes','project-emmaus-day-3-pastoral-interactions-v1'],
+  ['Day 3 mentor draft','project-emmaus-mentor-view-day3-v1'],
+  ['Day 3 mentor status','project-emmaus-day-3-mentor-status-v1'],
+  ['Journey status','project-emmaus-journey-status-v1'],
+  ['Day 3 submission','project-emmaus-day-3-submission-v1']
+];
+const results=document.getElementById('results');
+keys.forEach(([label,key])=>{
+  const raw=localStorage.getItem(key);
+  const card=document.createElement('section');
+  card.className='card';
+  let formatted=raw;
+  if(raw){
+    try{formatted=JSON.stringify(JSON.parse(raw),null,2)}catch{}
+  }
+  card.innerHTML=`
+    <h2>${label}</h2>
+    <div class="status ${raw?'ok':'missing'}">${raw?'FOUND':'NOT FOUND'}</div>
+    <small>${key}</small>
+    <pre>${raw ? formatted.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])) : 'No saved value exists under this key.'}</pre>`;
+  results.appendChild(card);
+});
+</script>
+</body>
+</html>

@@ -1,68 +1,71 @@
-const DAY2_KEY = 'project-emmaus-day-2-v3';
-const DAY2_SUBMISSION_KEY = 'project-emmaus-day-2-submission-v1';
-const MENTOR_RESPONSE_KEY = 'project-emmaus-day-2-mentor-response-v1';
+const DAY3_KEY = 'project-emmaus-day-3-v1';
+const DAY3_SUBMISSION_KEY = 'project-emmaus-day-3-submission-v1';
+const MENTOR_RESPONSE_KEY = 'project-emmaus-day-3-mentor-response-v1';
 const JOURNEY_STATUS_KEY = 'project-emmaus-journey-status-v1';
-const DAY2_MENTOR_STATUS_KEY = 'project-emmaus-day-2-mentor-status-v1';
+const DAY3_MENTOR_STATUS_KEY = 'project-emmaus-day-3-mentor-status-v1';
 
-const day2ChoiceLabels = {
-  q1: {
-    a: 'We were spiritually dead, under enemy influence, and under God’s righteous judgment.',
-    b: 'We lacked moral guidance and needed clearer instruction from God.',
-    c: 'We were spiritually weak but still capable of turning toward God on our own.',
-    d: 'We were created good but gradually corrupted by poor choices over time.'
+const day3ChoiceLabels = {
+  q1: { true: 'True', false: 'False' },
+  q2: {
+    a: 'God lowered His standards so that ordinary obedience would be enough.',
+    b: 'The righteousness we need comes through faith in Christ, not through our own rule-keeping.',
+    c: 'The Old Testament law is no longer relevant to the Christian life.',
+    d: 'God grades on a curve, accounting for our sincere effort.'
   },
-  q3: {
-    a: 'By moving past the gospel into deeper doctrinal study.',
-    b: 'By developing stronger habits of prayer and self-discipline.',
-    c: 'By finding accountability partners who will keep us on track.',
-    d: 'By learning to apply the gospel more widely to every area of life.'
+  q4: {
+    a: 'God decided mercy was more important than justice and set the penalty aside.',
+    b: 'Christ’s perfect life earned enough credit to balance out humanity’s sin.',
+    c: 'God’s standards were adjusted to account for human weakness.',
+    d: 'Christ absorbed the full punishment for sin so that God’s justice was satisfied and sinners could go free.'
   }
 };
 
-function readDay2Submission() {
+function readDay3Submission() {
   try {
-    const raw = JSON.parse(localStorage.getItem(DAY2_SUBMISSION_KEY));
+    const raw = JSON.parse(localStorage.getItem(DAY3_SUBMISSION_KEY));
     if (raw?.responses) return raw.responses;
-    return raw || JSON.parse(localStorage.getItem(DAY2_KEY)) || null;
+    return raw || JSON.parse(localStorage.getItem(DAY3_KEY)) || null;
   } catch {
     return null;
   }
 }
 
-function displayDay2Submission() {
-  const submission = readDay2Submission();
+function displayDay3Submission() {
+  const submission = readDay3Submission();
   const answers = {
-    q1: submission?.q1 ? day2ChoiceLabels.q1[submission.q1] : '',
-    q2: submission?.q2?.trim() || '',
-    q3: submission?.q3 ? day2ChoiceLabels.q3[submission.q3] : '',
-    q4: submission?.q4?.trim() || ''
+    q1: submission?.q1 ? day3ChoiceLabels.q1[submission.q1] : '',
+    q2: submission?.q2 ? day3ChoiceLabels.q2[submission.q2] : '',
+    q3: submission?.q3?.trim() || '',
+    q4: submission?.q4 ? day3ChoiceLabels.q4[submission.q4] : '',
+    q5: submission?.q5?.trim() || ''
   };
 
   Object.entries(answers).forEach(([key, value]) => {
     const target = document.getElementById(`studentAnswer${key.toUpperCase()}`);
-    if (target) target.textContent = value || 'No Day Two response has been submitted yet.';
+    if (target) target.textContent = value || 'No Day Three response has been submitted yet.';
   });
 
   const summary = document.getElementById('aiSummary');
   if (!summary) return;
   if (!submission) {
-    summary.value = "Complete Day 2 as the student, and Jody's actual submitted responses will be summarized here.";
+    summary.value = "Complete Day 3 as the student, and Jody's actual submitted responses will be summarized here.";
     return;
   }
 
   summary.value = [
-    `Jody identified humanity’s condition before Christ as: ${answers.q1}`,
-    `She completed Jesus’ statement with “${answers.q2}.”`,
-    `She understands ongoing growth as: ${answers.q3}`,
-    `In her personal reflection, Jody wrote: ${answers.q4}`
+    `Jody answered the opening true-or-false question: ${answers.q1}.`,
+    `She understands righteousness apart from the law as: ${answers.q2}`,
+    `She completed Romans 3:24 with “${answers.q3}.”`,
+    `She understands the cross this way: ${answers.q4}`,
+    `In her personal reflection, Jody wrote: ${answers.q5}`
   ].join(' ');
 }
 
-displayDay2Submission();
+displayDay3Submission();
 
-const MENTOR_KEY = 'project-emmaus-mentor-view-day2-v1';
-const INTERACTION_KEY = 'project-emmaus-pastoral-interactions-v2';
-const LEGACY_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
+const MENTOR_KEY = 'project-emmaus-mentor-view-day3-v1';
+const INTERACTION_KEY = 'project-emmaus-day-3-pastoral-interactions-v1';
+const LEGACY_INTERACTION_KEY = 'project-emmaus-day-3-pastoral-interaction-legacy';
 const originalSummary = document.getElementById('aiSummary').value;
 const saveState = document.getElementById('mentorSaveState');
 const textFields = ['aiSummary', 'privateObservation', 'response1', 'response2', 'response3'];
@@ -183,22 +186,22 @@ ${guidance.slice(0, 2).join(' ')}`;
 }
 
 function draft(type) {
-  const submission = readDay2Submission() || {};
-  const q1 = day2ChoiceLabels.q1[submission.q1] || 'what you recognized about our condition before Christ';
-  const q3 = day2ChoiceLabels.q3[submission.q3] || 'what you selected about ongoing spiritual growth';
-  const q4 = submission.q4?.trim() || 'what you shared in your personal reflection';
+  const submission = readDay3Submission() || {};
+  const q1 = day3ChoiceLabels.q1[submission.q1] || 'what you recognized about justification';
+  const q2 = day3ChoiceLabels.q2[submission.q2] || 'what you selected about righteousness apart from the law';
+  const q4 = day3ChoiceLabels.q4[submission.q4] || 'what you selected about the cross satisfying justice and grace';
+  const q5 = submission.q5?.trim() || 'what you shared about resting in God’s final verdict';
   const drafts = {
-    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the resurrection life He supplies.",
-    1: `Jody, you recognized this truth about our condition before Christ: “${q1}” Ephesians 2 does not present us as people who merely needed better advice, but as those whom God made alive with Christ. That gives all the glory to His mercy and power.`,
-    2: `Jody, you identified ongoing growth this way: “${q3}” That is central to Day 2. We never graduate from the gospel. We grow as the Spirit teaches us to apply Christ's death and resurrection more deeply and widely.`,
-    3: `Jody, thank you for sharing this personally: “${q4}” I will be praying with you about this particular area. The same God who made us alive with Christ continues to work in us by His Spirit, and we can bring this need to Him with hope.`
+    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. Your standing before God rests securely in Christ's finished work.",
+    1: `Jody, you recognized this truth about justification: “${q1}” Our right standing before God is never based on being good enough. It is a gift of grace received through faith in Jesus Christ.`,
+    2: `Jody, you identified this gospel truth: “${q2}” You also recognized that “${q4}” The cross shows that God remains just while freely justifying those who trust in Jesus.`,
+    3: `Jody, thank you for sharing this personally: “${q5}” I will be praying that the Lord helps you rest more deeply in His final verdict and grow from security rather than fear.`
   };
   const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
   target.value = type === 'margin' ? drafts[type] : applyDiscernmentGuidance(drafts[type]);
   target.focus();
   persist();
 }
-
 function getTextOffset(root, node, offset) {
   const range = document.createRange();
   range.selectNodeContents(root);
@@ -470,8 +473,8 @@ document.getElementById('shareResponse').addEventListener('click', () => {
     interactions: savedInteractions,
     audio: recorded ? { available: true, seconds } : { available: false, seconds: 0 }
   }));
-  localStorage.setItem(DAY2_MENTOR_STATUS_KEY, 'response-shared');
-  localStorage.setItem(JOURNEY_STATUS_KEY, 'day2-mentor-replied');
+  localStorage.setItem(DAY3_MENTOR_STATUS_KEY, 'response-shared');
+  localStorage.setItem(JOURNEY_STATUS_KEY, 'day3-mentor-replied');
   showSaved();
   document.getElementById('mentorModal').hidden = false;
   document.body.style.overflow = 'hidden';

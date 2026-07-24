@@ -43,13 +43,21 @@
 </div>
 <script>
 const journeyStatus = localStorage.getItem('project-emmaus-journey-status-v1');
+const day3MentorStatus = localStorage.getItem('project-emmaus-day-3-mentor-status-v1');
 const day2MentorStatus = localStorage.getItem('project-emmaus-day-2-mentor-status-v1');
+const hasDay3Submission = Boolean(localStorage.getItem('project-emmaus-day-3-submission-v1'));
 const hasDay2Submission = Boolean(localStorage.getItem('project-emmaus-day-2-submission-v1'));
 const hasDay1Submission = Boolean(localStorage.getItem('project-emmaus-day-1-submission-v1'));
 const lessonLine = document.getElementById('mentorLessonLine');
 const statusLabel = document.getElementById('mentorStudentStatus');
 
-if (day2MentorStatus === 'response-shared' || journeyStatus === 'day2-mentor-replied') {
+if (day3MentorStatus === 'response-shared' || journeyStatus === 'day3-mentor-replied') {
+  lessonLine.textContent = 'Day 3 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Day 3 response shared · awaiting Jody’s review';
+} else if (hasDay3Submission || journeyStatus === 'day3-waiting-for-mentor') {
+  lessonLine.textContent = 'Day 3 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Day 3 awaiting response';
+} else if (day2MentorStatus === 'response-shared' || journeyStatus === 'day2-mentor-replied') {
   lessonLine.textContent = 'Day 2 · 40-Day Journey Into Gospel Growth and Freedom';
   statusLabel.textContent = 'Day 2 response shared · awaiting Jody’s review';
 } else if (hasDay2Submission || journeyStatus === 'day2-waiting-for-mentor') {
