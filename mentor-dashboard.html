@@ -1,51 +1,69 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Emmaus | Mentor Dashboard</title>
-  <link rel="stylesheet" href="css/platform.css">
-  <link rel="stylesheet" href="css/mentor.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Emmaus | Mentor Dashboard</title>
+<link href="css/platform.css" rel="stylesheet"/>
+<link href="css/mentor.css" rel="stylesheet"/>
 </head>
 <body class="mentor-body">
-  <div class="app-shell">
-    <header class="topbar mentor-topbar">
-      <a class="brand" href="mentor-dashboard.html" aria-label="Setting Captives Free Academy">
-        <span class="brand-mark">SCF</span>
-        <span class="brand-copy">
-          <strong>Setting Captives Free Academy</strong>
-          <small>Project Emmaus</small>
-        </span>
-      </a>
-      <div class="topbar-actions">
-        <a class="quiet-button mentor-link" href="index.html">Student Reader</a>
-      </div>
-    </header>
+<div class="app-shell">
+<header class="topbar mentor-topbar">
+<a aria-label="Setting Captives Free Academy" class="brand" href="mentor-dashboard.html">
+<span class="brand-mark">SCF</span>
+<span class="brand-copy">
+<strong>Setting Captives Free Academy</strong>
+<small>Project Emmaus</small>
+</span>
+</a>
+<div class="topbar-actions">
+<a class="quiet-button mentor-link" href="index.html">Student Reader</a>
+</div>
+</header>
+<main class="mentor-dashboard-main">
+<div class="mentor-dashboard-wrap">
+<div class="mentor-dashboard-heading">
+<span class="mentor-eyebrow">Your Shepherding Today</span>
+<h1>Mentor Dashboard</h1>
+<p>One student, one conversation, one faithful response at a time.</p>
+</div>
+<section aria-label="Jody Cleveland mentoring status" class="mentor-student-panel">
+<div class="student-initials">JC</div>
+<div class="mentor-student-details">
+<strong>Jody Cleveland</strong>
+<span id="mentorLessonLine">Day 1 · 40-Day Journey Into Gospel Growth and Freedom</span>
+<span class="mentor-status" id="mentorStudentStatus">Awaiting student's review</span>
+</div>
+<a class="mentor-dashboard-button" href="mentor-view.html">Open Jody's Journey</a>
+</section>
+</div>
+</main>
+</div>
+<script>
+const journeyStatus = localStorage.getItem('project-emmaus-journey-status-v1');
+const day2MentorStatus = localStorage.getItem('project-emmaus-day-2-mentor-status-v1');
+const hasDay2Submission = Boolean(localStorage.getItem('project-emmaus-day-2-submission-v1'));
+const hasDay1Submission = Boolean(localStorage.getItem('project-emmaus-day-1-submission-v1'));
+const lessonLine = document.getElementById('mentorLessonLine');
+const statusLabel = document.getElementById('mentorStudentStatus');
 
-    <main class="mentor-dashboard-main">
-      <div class="mentor-dashboard-wrap">
-        <div class="mentor-dashboard-heading">
-          <span class="mentor-eyebrow">Your Shepherding Today</span>
-          <h1>Mentor Dashboard</h1>
-          <p>One student, one conversation, one faithful response at a time.</p>
-        </div>
-
-        <section class="mentor-student-panel" aria-label="Jody Cleveland mentoring status">
-          <div class="student-initials">JC</div>
-          <div class="mentor-student-details">
-            <strong>Jody Cleveland</strong>
-            <span>Day 1 · 40-Day Journey Into Gospel Growth and Freedom</span>
-            <span class="mentor-status" id="mentorStudentStatus">Awaiting student's review</span>
-          </div>
-          <a class="mentor-dashboard-button" href="mentor-view.html">Open Jody's Journey</a>
-        </section>
-      </div>
-    </main>
-  </div>
-  <script>
-    const status = localStorage.getItem('project-emmaus-journey-status-v1');
-    const label = document.getElementById('mentorStudentStatus');
-    if (status !== 'mentor-replied') label.textContent = 'Day 1 awaiting response';
-  </script>
+if (day2MentorStatus === 'response-shared' || journeyStatus === 'day2-mentor-replied') {
+  lessonLine.textContent = 'Day 2 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Day 2 response shared · awaiting Jody’s review';
+} else if (hasDay2Submission || journeyStatus === 'day2-waiting-for-mentor') {
+  lessonLine.textContent = 'Day 2 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Day 2 awaiting response';
+} else if (journeyStatus === 'mentor-replied') {
+  lessonLine.textContent = 'Day 1 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Response shared · awaiting student review';
+} else if (hasDay1Submission || journeyStatus === 'waiting-for-mentor') {
+  lessonLine.textContent = 'Day 1 · 40-Day Journey Into Gospel Growth and Freedom';
+  statusLabel.textContent = 'Day 1 awaiting response';
+} else {
+  statusLabel.textContent = 'No lesson currently awaiting response';
+}
+</script>
 </body>
 </html>

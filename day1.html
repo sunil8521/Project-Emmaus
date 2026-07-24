@@ -75,6 +75,74 @@
       font-size: 0.84rem;
       font-style: italic;
     }
+    .lesson-status-notice {
+      margin: -1.5rem auto 3.5rem;
+      padding: 1.15rem 1.35rem;
+      max-width: 760px;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      border: 1px solid rgba(23, 54, 83, 0.18);
+      border-radius: 12px;
+      background: rgba(239, 245, 248, 0.82);
+    }
+    .lesson-status-notice[hidden] { display: none; }
+    .lesson-status-mark {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #173653;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .lesson-status-copy strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: #173653;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+    }
+    .lesson-status-copy p {
+      margin: 0;
+      color: #5f6d78;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    body.is-submitted .reflection-block input,
+    body.is-submitted .reflection-block textarea {
+      pointer-events: none;
+    }
+    body.is-submitted .reflection-block textarea,
+    body.is-submitted .reflection-block .inline-input {
+      background: rgba(247, 245, 239, 0.78);
+      color: inherit;
+    }
+    body.is-submitted .stacked-choices label {
+      cursor: default;
+    }
+    body.is-submitted #resetLesson,
+    body.is-submitted #continueLaterTop,
+    body.is-submitted #continueLaterBottom,
+    body.is-submitted #submitLesson,
+    body.is-submitted .submission-note {
+      display: none;
+    }
+    body.is-submitted .completion-card {
+      display: none;
+    }
+    body.is-submitted .lesson-actions {
+      justify-content: center;
+    }
+    .submitted-dashboard-button {
+      display: none;
+    }
+    body.is-submitted .submitted-dashboard-button {
+      display: inline-flex;
+    }
     .source-answer {
       border-radius: 0.22em;
       box-decoration-break: clone;
@@ -135,6 +203,14 @@
           </div>
           <p class="audio-optional">Listening is optional, but many students find these conversations helpful as they learn to apply the gospel to everyday life.</p>
           <audio id="lessonAudio" preload="metadata" src="Podcast Day 1.mp3"></audio>
+        </section>
+
+        <section class="lesson-status-notice" id="lessonStatusNotice" hidden aria-live="polite">
+          <span class="lesson-status-mark" aria-hidden="true">✓</span>
+          <div class="lesson-status-copy">
+            <strong id="lessonStatusTitle">Your Day 1 study has been submitted.</strong>
+            <p id="lessonStatusText">Your responses are now read-only, but you may return to this lesson and listen to the conversation at any time.</p>
+          </div>
         </section>
 
         <section class="opening-note">
@@ -264,7 +340,7 @@
           <div><span class="section-label">Day 1 Complete</span><h2>Review your responses, then complete today's study.</h2><p>Your work is saved automatically on this device. Once submitted, your mentor will be able to read your responses.</p></div>
           <div class="completion-meter"><div class="meter-ring" id="meterRing"><span id="completionPercent">0%</span></div><small>Responses complete</small></div>
         </section>
-        <div class="lesson-actions"><button class="secondary-button" type="button" id="continueLaterBottom">Continue Later</button><button class="primary-button" type="button" id="submitLesson">Complete Day 1</button></div>
+        <div class="lesson-actions"><button class="secondary-button" type="button" id="continueLaterBottom">Continue Later</button><button class="primary-button" type="button" id="submitLesson">Complete Day 1</button><button class="primary-button submitted-dashboard-button" type="button" id="submittedDashboard">Return to dashboard</button></div>
         <p class="submission-note">You can review and change your responses until you submit.</p>
       </article>
     </main>
@@ -290,6 +366,58 @@
     const completionPercent = document.getElementById('completionPercent');
     const meterRing = document.getElementById('meterRing');
     const controls = [...document.querySelectorAll('input[type="radio"], input[type="text"], textarea')];
+    const lessonStatusNotice = document.getElementById('lessonStatusNotice');
+    const lessonStatusTitle = document.getElementById('lessonStatusTitle');
+    const lessonStatusText = document.getElementById('lessonStatusText');
+
+    function hasMentorResponse() {
+      const explicitKeys = [
+        'project-emmaus-day-1-mentor-response-v1',
+        'project-emmaus-day1-mentor-response',
+        'project-emmaus-day-1-feedback-v1',
+        'project-emmaus-day1-feedback'
+      ];
+      if (explicitKeys.some(key => {
+        const value = localStorage.getItem(key);
+        return value && value !== 'null' && value !== 'false' && value !== '{}';
+      })) return true;
+
+      const submissionRaw = localStorage.getItem(SUBMISSION_KEY);
+      if (submissionRaw) {
+        try {
+          const submission = JSON.parse(submissionRaw);
+          if (submission.mentorResponse || submission.mentorReply || submission.feedback || submission.respondedAt || submission.status === 'responded') return true;
+        } catch (e) {}
+      }
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = (localStorage.key(i) || '').toLowerCase();
+        if (!key.includes('day1') && !key.includes('day-1')) continue;
+        if (!/(mentor|reply|response|feedback|annotation|living-margin)/.test(key)) continue;
+        const value = localStorage.getItem(localStorage.key(i));
+        if (value && value !== 'null' && value !== 'false' && value !== '{}' && value !== '[]') return true;
+      }
+      return false;
+    }
+
+    function applySubmittedState() {
+      const submitted = !!localStorage.getItem(SUBMISSION_KEY);
+      document.body.classList.toggle('is-submitted', submitted);
+      lessonStatusNotice.hidden = !submitted;
+      controls.forEach(control => {
+        control.disabled = submitted;
+        control.setAttribute('aria-readonly', submitted ? 'true' : 'false');
+      });
+      if (!submitted) return;
+
+      if (hasMentorResponse()) {
+        lessonStatusTitle.textContent = 'Your mentor has responded.';
+        lessonStatusText.textContent = 'As you review today’s study, you’ll see your mentor’s notes in the Living Margin. You may also listen to the conversation again at any time.';
+      } else {
+        lessonStatusTitle.textContent = 'Your Day 1 study has been submitted.';
+        lessonStatusText.textContent = 'Your responses are now read-only while your mentor prayerfully reviews them. You may return to this lesson and listen to the conversation at any time.';
+      }
+    }
 
     function readState() {
       return {
@@ -361,16 +489,18 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ lesson:'day1', submittedAt:new Date().toISOString(), responses:state }));
       localStorage.setItem('project-emmaus-current-completion','day1-submitted');
+      applySubmittedState();
       modalBackdrop.hidden = false;
     });
     document.getElementById('closeModal').addEventListener('click', () => modalBackdrop.hidden = true);
     document.getElementById('returnToDashboard').addEventListener('click', () => location.href = 'index.html');
+    document.getElementById('submittedDashboard').addEventListener('click', () => location.href = 'index.html');
     ['continueLaterTop','continueLaterBottom'].forEach(id => document.getElementById(id).addEventListener('click', () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(readState())); location.href='index.html'; }));
     document.getElementById('resetLesson').addEventListener('click', () => {
       if (!confirm('Reset all answers for Day 1?')) return;
       localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(SUBMISSION_KEY);
       controls.forEach(el => { if (el.type === 'radio') el.checked = false; else el.value = ''; });
-      updateFeedback(); updateCompletion();
+      updateFeedback(); updateCompletion(); applySubmittedState();
     });
     window.addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - innerHeight;
@@ -393,6 +523,7 @@
     audioProgress.addEventListener('input', () => { if (audio.duration) audio.currentTime = (Number(audioProgress.value)/100) * audio.duration; });
 
     try { writeState(JSON.parse(localStorage.getItem(STORAGE_KEY))); } catch(e) { updateCompletion(); }
+    applySubmittedState();
   </script>
 </body>
 </html>

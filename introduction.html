@@ -6,6 +6,22 @@
   <title>Project Emmaus | Introduction</title>
   <link rel="stylesheet" href="css/platform.css">
   <style>
+    .introduction-title {
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .introduction-title span {
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .introduction-title {
+        max-width: 100%;
+      }
+    }
+
     .source-answer {
       border-radius: 0.22em;
       box-decoration-break: clone;
@@ -65,7 +81,11 @@
       <section class="lesson-hero">
         <div class="lesson-kicker">40-Day Journey Into Gospel Growth and Freedom</div>
         <p class="lesson-number">Introduction</p>
-        <h1>Freedom Comes Through Dying,<br>Not Through Trying Harder</h1>
+        <h1 class="introduction-title">
+          <span>Freedom Comes</span>
+          <span>Not Through Trying,</span>
+          <span>But Through Dying</span>
+        </h1>
         <p class="lesson-deck">
           There is a passage in the New Testament that contains one of the most quietly radical
           ideas in all of human history. It announces something that has already happened,

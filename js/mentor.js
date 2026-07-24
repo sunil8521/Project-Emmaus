@@ -1,68 +1,66 @@
-const DAY1_KEY = 'project-emmaus-day-1-v1';
-const DAY1_SUBMISSION_KEY = 'project-emmaus-day-1-submission-v1';
-const MENTOR_RESPONSE_KEY = 'project-emmaus-day-1-mentor-response-v1';
+const DAY2_KEY = 'project-emmaus-day-2-v3';
+const DAY2_SUBMISSION_KEY = 'project-emmaus-day-2-submission-v1';
+const MENTOR_RESPONSE_KEY = 'project-emmaus-day-2-mentor-response-v1';
 const JOURNEY_STATUS_KEY = 'project-emmaus-journey-status-v1';
+const DAY2_MENTOR_STATUS_KEY = 'project-emmaus-day-2-mentor-status-v1';
 
-const day1ChoiceLabels = {
+const day2ChoiceLabels = {
   q1: {
-    'try-harder': 'What I need to do better',
-    'christ-done': 'What Christ has done for me',
-    'both': 'A mixture of both',
-    'unsure': 'I am not sure yet'
+    a: 'We were spiritually dead, under enemy influence, and under God’s righteous judgment.',
+    b: 'We lacked moral guidance and needed clearer instruction from God.',
+    c: 'We were spiritually weak but still capable of turning toward God on our own.',
+    d: 'We were created good but gradually corrupted by poor choices over time.'
   },
-  q2: {
-    true: 'True',
-    false: 'False'
-  },
-  q4: {
-    news: "The gospel is news about Christ's finished work, not advice for improving myself.",
-    substitution: 'Jesus stood in my place and bore the judgment my sins deserved.',
-    resurrection: 'The risen Christ gives new life, not merely a second chance to try harder.',
-    obedience: 'Obedience is the fruit of grace, not the price I pay to receive it.'
+  q3: {
+    a: 'By moving past the gospel into deeper doctrinal study.',
+    b: 'By developing stronger habits of prayer and self-discipline.',
+    c: 'By finding accountability partners who will keep us on track.',
+    d: 'By learning to apply the gospel more widely to every area of life.'
   }
 };
 
-function readDay1Submission() {
+function readDay2Submission() {
   try {
-    return JSON.parse(localStorage.getItem(DAY1_SUBMISSION_KEY)) || JSON.parse(localStorage.getItem(DAY1_KEY)) || null;
+    const raw = JSON.parse(localStorage.getItem(DAY2_SUBMISSION_KEY));
+    if (raw?.responses) return raw.responses;
+    return raw || JSON.parse(localStorage.getItem(DAY2_KEY)) || null;
   } catch {
     return null;
   }
 }
 
-function displayDay1Submission() {
-  const submission = readDay1Submission();
+function displayDay2Submission() {
+  const submission = readDay2Submission();
   const answers = {
-    q1: submission?.q1 ? day1ChoiceLabels.q1[submission.q1] : '',
-    q2: submission?.q2 ? day1ChoiceLabels.q2[submission.q2] : '',
-    q3: submission?.q3?.trim() || '',
-    q4: submission?.q4 ? day1ChoiceLabels.q4[submission.q4] : '',
-    q5: submission?.q5?.trim() || ''
+    q1: submission?.q1 ? day2ChoiceLabels.q1[submission.q1] : '',
+    q2: submission?.q2?.trim() || '',
+    q3: submission?.q3 ? day2ChoiceLabels.q3[submission.q3] : '',
+    q4: submission?.q4?.trim() || ''
   };
 
   Object.entries(answers).forEach(([key, value]) => {
     const target = document.getElementById(`studentAnswer${key.toUpperCase()}`);
-    if (target) target.textContent = value || 'No Day One response has been submitted yet.';
+    if (target) target.textContent = value || 'No Day Two response has been submitted yet.';
   });
 
   const summary = document.getElementById('aiSummary');
   if (!summary) return;
   if (!submission) {
-    summary.value = "Complete Day 1 as the student, and Jody's actual submitted responses will be summarized here.";
+    summary.value = "Complete Day 2 as the student, and Jody's actual submitted responses will be summarized here.";
     return;
   }
 
   summary.value = [
-    `Jody says her mind first goes to: ${answers.q1}.`,
-    `She answered the gospel-understanding question: ${answers.q2}, and completed the statement with “${answers.q3}.”`,
-    `The truth she most needs to remember is: ${answers.q4}`,
-    `In her personal reflection, Jody wrote: ${answers.q5}`
+    `Jody identified humanity’s condition before Christ as: ${answers.q1}`,
+    `She completed Jesus’ statement with “${answers.q2}.”`,
+    `She understands ongoing growth as: ${answers.q3}`,
+    `In her personal reflection, Jody wrote: ${answers.q4}`
   ].join(' ');
 }
 
-displayDay1Submission();
+displayDay2Submission();
 
-const MENTOR_KEY = 'project-emmaus-mentor-view-v3';
+const MENTOR_KEY = 'project-emmaus-mentor-view-day2-v1';
 const INTERACTION_KEY = 'project-emmaus-pastoral-interactions-v2';
 const LEGACY_INTERACTION_KEY = 'project-emmaus-pastoral-interaction-v1';
 const originalSummary = document.getElementById('aiSummary').value;
@@ -185,15 +183,15 @@ ${guidance.slice(0, 2).join(' ')}`;
 }
 
 function draft(type) {
-  const submission = readDay1Submission() || {};
-  const q1 = day1ChoiceLabels.q1[submission.q1] || 'the answer you selected';
-  const q4 = day1ChoiceLabels.q4[submission.q4] || 'the truth you selected';
-  const q5 = submission.q5?.trim() || 'what you shared in your personal reflection';
+  const submission = readDay2Submission() || {};
+  const q1 = day2ChoiceLabels.q1[submission.q1] || 'what you recognized about our condition before Christ';
+  const q3 = day2ChoiceLabels.q3[submission.q3] || 'what you selected about ongoing spiritual growth';
+  const q4 = submission.q4?.trim() || 'what you shared in your personal reflection';
   const drafts = {
-    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the grace He supplies.",
-    1: `Jody, thank you for your honest opening response. You said your mind first goes to “${q1}.” Day 1 invites us to begin with the announcement of what Christ has done before considering our response. First Corinthians 15:3–4 places His death and resurrection at the center. My prayer is that this order will increasingly shape how you understand growth.`,
-    2: `Jody, the truth you selected was: “${q4}” This is an important truth to carry forward. Grace does not make obedience unnecessary; it gives obedience its source. We do not work toward acceptance with God. In Christ, we learn to obey from the acceptance He has already secured.`,
-    3: `Jody, thank you for sharing this personally: “${q5}” I hear the specific place where good advice can begin to eclipse the good news for you. We will not ignore the need for action, but we will keep beginning with Jesus: His cross, His resurrection, and the gift of His Spirit. From there, we can consider together what faithful obedience looks like.`
+    margin: "Jody, thank you for putting this into words. I want to pause beside this sentence because it helps me understand where you are. We will keep returning together to Christ's finished work and the resurrection life He supplies.",
+    1: `Jody, you recognized this truth about our condition before Christ: “${q1}” Ephesians 2 does not present us as people who merely needed better advice, but as those whom God made alive with Christ. That gives all the glory to His mercy and power.`,
+    2: `Jody, you identified ongoing growth this way: “${q3}” That is central to Day 2. We never graduate from the gospel. We grow as the Spirit teaches us to apply Christ's death and resurrection more deeply and widely.`,
+    3: `Jody, thank you for sharing this personally: “${q4}” I will be praying with you about this particular area. The same God who made us alive with Christ continues to work in us by His Spirit, and we can bring this need to Him with hope.`
   };
   const target = type === 'margin' ? marginNote : document.getElementById(`response${type}`);
   target.value = type === 'margin' ? drafts[type] : applyDiscernmentGuidance(drafts[type]);
@@ -472,7 +470,8 @@ document.getElementById('shareResponse').addEventListener('click', () => {
     interactions: savedInteractions,
     audio: recorded ? { available: true, seconds } : { available: false, seconds: 0 }
   }));
-  localStorage.setItem(JOURNEY_STATUS_KEY, 'mentor-replied');
+  localStorage.setItem(DAY2_MENTOR_STATUS_KEY, 'response-shared');
+  localStorage.setItem(JOURNEY_STATUS_KEY, 'day2-mentor-replied');
   showSaved();
   document.getElementById('mentorModal').hidden = false;
   document.body.style.overflow = 'hidden';
