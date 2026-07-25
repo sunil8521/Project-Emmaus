@@ -1,12 +1,5 @@
 # Project Emmaus — Backend Architecture Proposal
 
-**By:** Sunil Maharana  
-**Date:** July 25, 2026
-
-Hi Mike & Jody, I've gone through both your documents — the Developer Handoff Package and all 33 Design Decisions. I also walked through the live prototype at mikejody777.github.io/Project-Emmaus. Here's how I understand the platform and how I'd build the backend.
-
----
-
 ## How The Platform Works (The Full Flow)
 
 ### 1. Student Signs Up
@@ -77,22 +70,6 @@ Admin can reassign a student anytime with a reason (DD-018). The system keeps a 
 
 ---
 
-## Database Schema
-
-```mermaid
-erDiagram
-    users ||--o| mentor_profiles : "mentors have profile"
-    users ||--o{ enrollments : "student enrolls"
-    users ||--o{ enrollments : "mentor assigned"
-    courses ||--o{ lessons : "has lessons"
-    courses ||--o{ enrollments : "students enroll"
-    enrollments ||--o{ lesson_progress : "tracks each lesson"
-    lessons ||--o{ lesson_progress : "progress for"
-    lesson_progress ||--o| mentor_responses : "mentor writes response"
-    lesson_progress ||--o{ margin_notes : "Living Margin notes"
-    lesson_progress ||--o{ student_replies : "student replies"
-    enrollments ||--o{ mentor_assignment_log : "reassignment audit"
-```
 
 ### Tables:
 
